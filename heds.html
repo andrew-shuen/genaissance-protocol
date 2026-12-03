@@ -178,6 +178,10 @@
 
 
   :root{--sticky-offset:70px;}
+  .toc-anchor{
+    display:block; width:0; height:0; overflow:hidden;
+    scroll-margin-top:calc(var(--sticky-offset) + 10px);
+  }
 
   .toc-chrome{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
   .toc-open{
@@ -332,6 +336,7 @@
 
 <!-- ============================ ENGLISH ============================ -->
 <div class="wrap lang-en" id="content-en">
+  <span id="en-toc" class="toc-anchor"></span>
 
   <header class="masthead">
     <div class="brand-logo" style="display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin:0 0 22px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;"><span style="font-size:20px; font-weight:800; letter-spacing:-.01em; color:var(--brand-dark);">Genaissance</span><span style="font-size:13px; font-weight:600; color:var(--ink-faint); letter-spacing:.02em;">Division of Medical Genetics</span></div>
@@ -360,7 +365,8 @@
     </div>
   </header>
 
-  <nav class="toc ui" id="en-toc">
+  <template id="toc-template-en">
+  <nav class="toc ui">
     <h2>Contents</h2>
     <ol>
       <li><span class="n">1</span><span><a href="#en-1">Understanding hypermobile EDS and diagnostic criteria</a><br><a class="sub" href="#en-criteria">Diagnostic criteria and 2026 update</a></span></li>
@@ -384,6 +390,7 @@
       <li><span class="n">19</span><span><a href="#en-14">References</a></span></li>
     </ol>
   </nav>
+  </template>
 
   <!-- 1 -->
   <section id="en-1">
@@ -1084,6 +1091,7 @@
 
 <!-- ============================ FRANÇAIS ============================ -->
 <div class="wrap lang-fr" id="content-fr">
+  <span id="fr-toc" class="toc-anchor"></span>
 
   <header class="masthead">
     <div class="brand-logo" style="display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin:0 0 22px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;"><span style="font-size:20px; font-weight:800; letter-spacing:-.01em; color:var(--brand-dark);">Genaissance</span><span style="font-size:13px; font-weight:600; color:var(--ink-faint); letter-spacing:.02em;">Division of Medical Genetics</span></div>
@@ -1112,7 +1120,8 @@
     </div>
   </header>
 
-  <nav class="toc ui" id="fr-toc">
+  <template id="toc-template-fr">
+  <nav class="toc ui">
     <h2>Table des matières</h2>
     <ol>
       <li><span class="n">1</span><span><a href="#fr-1">Comprendre le SED hypermobile et les critères diagnostiques</a><br><a class="sub" href="#fr-criteria">Critères diagnostiques et mise à jour 2026</a></span></li>
@@ -1136,6 +1145,7 @@
       <li><span class="n">19</span><span><a href="#fr-14">Références</a></span></li>
     </ol>
   </nav>
+  </template>
 
   <!-- 1 -->
   <section id="fr-1">
@@ -1944,7 +1954,7 @@
 
   function highlight(id){
     if(!id) return;
-    var all = document.querySelectorAll('#en-toc a, #fr-toc a, .toc-panel-body a');
+    var all = document.querySelectorAll('.toc-panel-body a');
     for(var i=0;i<all.length;i++){
       var href = all[i].getAttribute('href') || '';
       all[i].classList.toggle('is-active', href === '#' + id);
@@ -1992,14 +2002,33 @@
     else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   }
 
-  function interceptBack(e){
+  function focusSidebar(){
+    if(!panel) return;
+    if(bodyEl) bodyEl.scrollTop = 0;
+    panel.focus();
+  }
+
+  function goToContents(e){
     var a = e.target.closest && e.target.closest('a');
     if(!a) return;
     var href = a.getAttribute('href') || '';
-    if((href === '#en-toc' || href === '#fr-toc') && !desktop()){
-      e.preventDefault();
-      openPanel();
-    }
+    if(href !== '#en-toc' && href !== '#fr-toc') return;
+    e.preventDefault();
+    if(desktop()) focusSidebar();
+    else openPanel();
+  }
+
+  function handleTocHash(){
+    var h = location.hash;
+    if(h !== '#en-toc' && h !== '#fr-toc') return;
+    window.setTimeout(function(){
+      if(desktop()){
+        window.scrollTo(0, 0);
+        focusSidebar();
+      } else {
+        openPanel();
+      }
+    }, 0);
   }
 
   function onModeChange(){
@@ -2021,8 +2050,10 @@
   }
 
   function init(){
-    var en = document.getElementById('en-toc');
-    var fr = document.getElementById('fr-toc');
+    var enT = document.getElementById('toc-template-en');
+    var frT = document.getElementById('toc-template-fr');
+    var en = enT && enT.content.querySelector('.toc');
+    var fr = frT && frT.content.querySelector('.toc');
     if(!en || !fr || document.getElementById('toc-chrome')) return;
 
     chrome = document.createElement('div');
@@ -2082,7 +2113,7 @@
     closeBtn.addEventListener('click', closePanel);
     backdrop.addEventListener('click', closePanel);
     document.addEventListener('keydown', onKey);
-    document.addEventListener('click', interceptBack, true);
+    document.addEventListener('click', goToContents, true);
     bodyEl.addEventListener('click', function(e){
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if(!a || desktop()) return;
@@ -2117,6 +2148,8 @@
     headerOffset();
     syncLang();
     onModeChange();
+    handleTocHash();
+    window.addEventListener('hashchange', handleTocHash);
   }
 
   window.hedsToc = {syncLang:function(l){ if(openBtn) syncLang(l); }, open:function(){ openPanel(); }, close:function(){ closePanel(); }};
