@@ -82,7 +82,7 @@
   .toc a:hover{color:var(--brand-dark); text-decoration:underline;}
 
   /* sections */
-  section{margin:46px 0; scroll-margin-top:70px;}
+  section{margin:46px 0; scroll-margin-top:calc(var(--sticky-offset) + 10px);}
   .sec-head{display:flex; gap:14px; align-items:flex-start; margin:0 0 18px; padding-bottom:14px; border-bottom:1px solid var(--line);}
   .sec-num{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700; font-size:15px; color:#fff; background:var(--brand); min-width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:3px;}
   .sec-head h2{font-size:27px; margin:0; letter-spacing:-.01em;}
@@ -170,11 +170,110 @@
 
   .toc a.sub{font-size:13.5px; color:var(--ink-faint);}
   .toc a.sub::before{content:"↳ ";}
-  .subhead[id]{scroll-margin-top:70px;}
-  .callout[id]{scroll-margin-top:70px;}
+  .subhead[id]{scroll-margin-top:calc(var(--sticky-offset) + 10px);}
+  .callout[id]{scroll-margin-top:calc(var(--sticky-offset) + 10px);}
   .backtop{text-align:right; margin:22px 0 0; font-size:13px;}
   .backtop a{color:var(--brand-dark); text-decoration:none;}
   .backtop a:hover{text-decoration:underline;}
+
+
+  :root{--sticky-offset:70px;}
+
+  .toc-chrome{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .toc-open{
+    display:none; position:fixed; right:16px; bottom:18px; z-index:450;
+    font:700 13px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
+    letter-spacing:.06em; text-transform:uppercase;
+    color:#fff; background:var(--brand); border:0;
+    padding:13px 18px; border-radius:999px; cursor:pointer;
+    box-shadow:0 8px 24px rgba(0,95,158,.28);
+  }
+  .toc-open:hover{background:var(--brand-dark);}
+  .toc-open:focus-visible{outline:3px solid var(--brand); outline-offset:3px;}
+  .toc-backdrop{
+    display:none; position:fixed; inset:0; z-index:500;
+    background:rgba(21,33,43,.45);
+  }
+  .toc-panel{
+    display:none; flex-direction:column;
+    background:var(--paper); color:var(--ink);
+    box-sizing:border-box;
+  }
+  .toc-panel-head{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; padding:14px 16px 10px; flex-shrink:0;
+    border-bottom:1px solid var(--line);
+  }
+  .toc-panel-head h2{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:13px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--brand-dark); margin:0;
+  }
+  .toc-close{
+    font:700 22px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
+    width:36px; height:36px; border:0; border-radius:8px;
+    background:transparent; color:var(--ink-soft); cursor:pointer;
+  }
+  .toc-close:hover{background:var(--cream); color:var(--ink);}
+  .toc-close:focus-visible{outline:3px solid var(--brand); outline-offset:2px;}
+  .toc-panel-body{overflow:auto; overscroll-behavior:contain; padding:10px 16px 18px; flex:1 1 auto;}
+  .toc-panel-body .toc{margin:0; padding:0; border:0; background:transparent; border-radius:0;}
+  .toc-panel-body .toc h2{display:none;}
+  .toc-panel-body .toc ol{columns:1; column-gap:0;}
+  .toc-panel-body .toc li{margin-bottom:7px; font-size:14px;}
+  .toc a.is-active{
+    color:var(--brand-dark); font-weight:700;
+    background:var(--brand-bg); border-radius:6px;
+    box-decoration-break:clone; -webkit-box-decoration-break:clone;
+    padding:1px 5px; margin-left:-5px;
+  }
+
+  @media (max-width:1199px){
+    .toc-open{display:inline-flex; align-items:center;}
+    .toc-chrome.is-open .toc-backdrop{display:block;}
+    .toc-panel{
+      display:flex; position:fixed; z-index:510;
+      top:0; right:0; bottom:0;
+      width:min(360px, 82vw);
+      transform:translateX(110%);
+      transition:transform .22s ease;
+      pointer-events:none;
+    }
+    .toc-chrome.is-open .toc-panel{transform:translateX(0); pointer-events:auto; box-shadow:-12px 0 40px rgba(21,33,43,.18);}
+  }
+  @media (max-width:1199px) and (prefers-reduced-motion:reduce){
+    .toc-panel{transition:none;}
+  }
+
+  @media (min-width:1200px){
+    body > .wrap, body > .langbar, .wrap, .langbar{
+      width:auto !important;
+      max-width:880px !important;
+      margin-left:300px !important;
+      margin-right:auto !important;
+    }
+    .toc-open, .toc-backdrop, .toc-close{display:none !important;}
+    .toc-panel{
+      display:flex !important;
+      position:fixed;
+      z-index:30;
+      top:var(--sticky-offset);
+      left:12px;
+      width:276px;
+      max-height:calc(100vh - var(--sticky-offset) - 16px);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:0 1px 0 rgba(13,34,48,.04);
+      transform:none;
+      pointer-events:auto;
+    }
+    .toc-panel-head{border-bottom:1px solid var(--line);}
+  }
+
+  @media print{
+    .toc-chrome{display:none !important;}
+  }
+
   .lang-fr{display:none;}
 
   @media (max-width:640px){
@@ -189,6 +288,7 @@
     body{background:#fff; font-size:11pt;}
     .langbar{display:none;}
     .backtop{display:none;}
+    .toc-chrome{display:none !important;}
     .wrap{max-width:100%; padding:0;}
     section{page-break-inside:avoid; margin:24px 0;}
     .patient,.callout,.infobox,.emerging,.scard,.toc{break-inside:avoid;}
@@ -210,6 +310,17 @@
 </style>
 <link rel="stylesheet" href="site-banner.css">
 <script src="site-banner.js" defer></script>
+<style id="heds-toc-layout">
+@media (min-width:1200px){
+  body > .wrap, body > .langbar{
+    width:auto !important;
+    max-width:880px !important;
+    margin-left:300px !important;
+    margin-right:auto !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -387,7 +498,7 @@
       <p>The candidate genes above (<em>ACKR3</em>, <em>SLC39A13</em>, <em>KLK15</em>, <em>PSMC3</em>) are research findings, not validated clinical tests. They should not be ordered or interpreted as diagnostic for hEDS, and polygenic risk scores for hEDS are not yet clinically actionable.</p>
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 <div class="pathway-box" data-added="pathway-fig" style="margin:22px 0;padding:16px 18px;background:#eef6fb;border:1px solid #9cd0ef;border-left:4px solid #0083d0;border-radius:10px;break-inside:avoid-page;"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#005f9e;margin-bottom:6px;">How this pathway works</div><p style="margin:6px 0;">Collagen is the main protein that gives skin, joints, ligaments and blood vessels their strength. Cells called fibroblasts make collagen chains that twist together and are cross-linked into strong fibres. In the Ehlers–Danlos syndromes, a change in a collagen gene or in an enzyme that processes collagen makes the fibres weaker or disorganized, so tissues stretch, bruise or tear more easily. For hypermobile EDS, the gene(s) are not yet known.</p><figure style="margin:12px 0 6px;break-inside:avoid;page-break-inside:avoid;"><img src="images/pathways/collagen.png" alt="Illustration of how this normally works (top) and what happens in the condition (bottom)." style="width:100%;height:auto;border-radius:12px;background:#fff;" loading="lazy"></figure><p style="margin:6px 0 0;font-size:13px;">Sources: Malfait F, et al. <em>Nat Rev Dis Primers</em> 2020;6:64 (<a href="https://pubmed.ncbi.nlm.nih.gov/32732924/" target="_blank" rel="noopener">PubMed</a>).</p></div>
 
@@ -416,7 +527,7 @@
     </div>
     <p>Levels reflect the typical frequency and clinical weight of each domain in hEDS and HSD, not a validated, gene-stratified risk model (none exists, because no single gene is known). They are offered as a practical surveillance guide and apply to both conditions.</p>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 3 -->
@@ -441,7 +552,7 @@
       Set expectations early. Strengthening programs in hypermobility are slow and require months of consistency before benefit. Patients often abandon them after early flares. Framing flares as expected and adjusting load, rather than stopping, is one of the most useful things you can do at follow-up.
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- CCI -->
@@ -489,7 +600,7 @@
       <li>Lee C, Sutherland S, Chopra P. Craniocervical instability after inadvertent neck hyperextension in Ehlers–Danlos syndrome: a retrospective case series. <em>BMC Neurol.</em> 2026;26:291. <a href="https://doi.org/10.1186/s12883-026-04801-z" target="_blank" rel="noopener">doi:10.1186/s12883-026-04801-z</a></li>
     </ol>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 4 -->
@@ -520,7 +631,7 @@
       <p><strong>Non-invasive vagus nerve stimulation.</strong> Transcutaneous auricular vagus nerve stimulation has been studied for autonomic balance and pain modulation in small trials (see Section 16 for the evidence caveats). The evidence remains preliminary; it may be considered as an adjunct in motivated patients but is not established therapy. For patients who want to try it, the <a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">Nurosym (Nuropod)</a> is a wearable ear-clip device (<a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">referral and discount link</a>). Because hEDS often comes with dysautonomia, poor sleep, fatigue, and pain, the potential benefit is calmer autonomic balance (the "rest and digest" state), which may ease palpitations, lightheadedness, and fatigue. Here is a short video on <a href="https://www.youtube.com/watch?v=tUMahnLsF2c" target="_blank" rel="noopener">how to use the Nurosym</a>, plus some <a href="https://docsend.com/view/s/daq3n9p6tc7tvrvv" target="_blank" rel="noopener">helpful resources</a>.</p>
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- red light therapy -->
@@ -553,7 +664,7 @@
       <li>Vital de Azevedo WM, de Souza K, Defante ML, et al. Photobiomodulation and sleep quality: systematic review and meta-analysis. <em>Lasers Med Sci.</em> 2026;41(1):122. <a href="https://pubmed.ncbi.nlm.nih.gov/42322437/" target="_blank" rel="noopener">PMID 42322437</a></li>
     </ol>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 5 -->
@@ -577,7 +688,7 @@
       <p>Low-intensity whole-body vibration has been studied as an adjunct for bone density and balance, with mixed results (see Section 16). The signal studied for bone is a gentle, low-magnitude one. The higher-intensity vibration delivered by inexpensive consumer plates is a different, unstudied stimulus and should not be assumed equivalent. If considered at all, it is an optional adjunct and not a substitute for weight-bearing exercise, resistance training, and standard bone-health measures.</p>
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 6 -->
@@ -597,7 +708,7 @@
       Aortic root dilation occurs in roughly 2–3% of hEDS patients and is typically mild and non-progressive, in contrast with the progressive aortopathy of Marfan, Loeys–Dietz, and vascular EDS. A dilated or progressing aortic root in a presumed hEDS patient should prompt reconsideration of the diagnosis and genetic testing for an aortopathy gene.
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 7 -->
@@ -614,7 +725,7 @@
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optional</span>Pharmacotherapy where conservative measures are insufficient: beta-blockers, ivabradine, fludrocortisone, or midodrine, individualized. Refer to autonomic specialist for refractory cases.</span></li>
     </ul>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- sleep -->
@@ -652,7 +763,7 @@
       <li>Kapur VK, Auckley DH, Chowdhuri S, et al. Clinical practice guideline for diagnostic testing for adult obstructive sleep apnea: an American Academy of Sleep Medicine clinical practice guideline. <em>J Clin Sleep Med.</em> 2017;13(3):479–504. <a href="https://doi.org/10.5664/jcsm.6506" target="_blank" rel="noopener">doi:10.5664/jcsm.6506</a></li>
     </ol>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 8 -->
@@ -690,7 +801,7 @@
       <p>hEDS, POTS, and MCAS co-occur far more than chance. In patients with both POTS and hEDS, reported MCAS prevalence is substantially higher than in hEDS without POTS. The proposed shared mechanism involves connective tissue, autonomic, and mast cell interplay. Practically: when one is present, screen for the other two.</p>
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- blood work -->
@@ -743,7 +854,7 @@
     </ul>
     <p style="font-size:13px;">Sources: Malfait F, et al. <em>Am J Med Genet C.</em> 2017;175(1):8–26 (<a href="https://doi.org/10.1002/ajmg.c.31552" target="_blank" rel="noopener">doi</a>); Tinkle B, et al. <em>Am J Med Genet C.</em> 2017;175(1):48–69 (<a href="https://doi.org/10.1002/ajmg.c.31538" target="_blank" rel="noopener">doi</a>); Hakim A, et al. <em>Am J Med Genet C.</em> 2017;175(1):168–174 (<a href="https://doi.org/10.1002/ajmg.c.31543" target="_blank" rel="noopener">doi</a>); Raj SR, et al. Canadian Cardiovascular Society position statement on POTS. <em>Can J Cardiol.</em> 2020;36(3):357–372 (<a href="https://doi.org/10.1016/j.cjca.2019.12.024" target="_blank" rel="noopener">doi</a>); Rubio-Tapia A, et al. ACG guidelines: celiac disease. <em>Am J Gastroenterol.</em> 2023;118(1):59–76 (<a href="https://doi.org/10.14309/ajg.0000000000002075" target="_blank" rel="noopener">doi</a>); Valent P, et al. <em>Int Arch Allergy Immunol.</em> 2012;157(3):215–225 (<a href="https://doi.org/10.1159/000328760" target="_blank" rel="noopener">doi</a>); Pearson GJ, et al. 2021 CCS dyslipidemia guidelines. <em>Can J Cardiol.</em> 2021;37(8):1129–1150 (<a href="https://doi.org/10.1016/j.cjca.2021.03.016" target="_blank" rel="noopener">doi</a>); Winkelman JW, et al. AASM guideline on restless legs syndrome. <em>J Clin Sleep Med.</em> 2025;21(1):137–152 (<a href="https://doi.org/10.5664/jcsm.11390" target="_blank" rel="noopener">doi</a>); Malinow MR, Bostom AG, Krauss RM. Homocyst(e)ine, diet, and cardiovascular diseases. <em>Circulation.</em> 1999;99(1):178–182 (<a href="https://doi.org/10.1161/01.cir.99.1.178" target="_blank" rel="noopener">doi</a>); The Lp-PLA2 Studies Collaboration. <em>Lancet.</em> 2010;375(9725):1536–1544 (<a href="https://doi.org/10.1016/S0140-6736(10)60319-4" target="_blank" rel="noopener">doi</a>); Padayatty SJ, Levine M. Vitamin C physiology. <em>Oral Dis.</em> 2016;22(6):463–493 (<a href="https://doi.org/10.1111/odi.12446" target="_blank" rel="noopener">doi</a>); Polcz AE, Barbul A. The role of vitamin A in wound healing. <em>Nutr Clin Pract.</em> 2019;34(5):695–700 (<a href="https://doi.org/10.1002/ncp.10211" target="_blank" rel="noopener">doi</a>); Chey WD, et al. ACG clinical guideline: treatment of Helicobacter pylori infection. <em>Am J Gastroenterol.</em> 2024;119(9):1730–1753 (<a href="https://doi.org/10.14309/ajg.0000000000002968" target="_blank" rel="noopener">doi</a>); Public Health Ontario. Clinical Evaluation for Lead Exposure: A Simplified Approach. August 2024 (<a href="https://www.publichealthontario.ca/-/media/Documents/L/24/lead-exposure-clinical-evaluation.pdf?sc_lang=en" target="_blank" rel="noopener">PDF</a>); Public Health Ontario. Clinical Evaluation for Mercury Exposure: A Simplified Approach. 1st revision, June 2026 (<a href="https://www.publichealthontario.ca/-/media/Documents/M/24/mercury-exposure-clinical-evaluation.pdf?sc_lang=en" target="_blank" rel="noopener">PDF</a>); Agency for Toxic Substances and Disease Registry (ATSDR). Clinician brief: arsenic. May 15, 2025 (<a href="https://www.atsdr.cdc.gov/environmental-medicine/hcp/clinician-briefs/arsenic.html" target="_blank" rel="noopener">ATSDR</a>). Coverage and prices (Ontario / LifeLabs): Genaissance Longevity &amp; Wellness Guide, Blood Tests page (LifeLabs prices); Ontario <em>Schedule of Benefits for Laboratory Services</em>, effective April 1, 2026 (<a href="https://www.ontario.ca/files/2026-04/moh-ohip-schedule-of-benefits-laboratory-services-2026-04-01.pdf" target="_blank" rel="noopener">PDF</a>); Ministry of Health <a href="https://www.ontario.ca/document/ohip-infobulletins-2026/bulletin-260310-update-2026-27-schedule-benefits-laboratory" target="_blank" rel="noopener">INFOBulletin 260310</a>.</p>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 9 -->
@@ -760,7 +871,7 @@
     </ul>
     <p>Obstetric risk in hEDS is generally lower and more manageable than in vascular EDS, where pregnancy carries serious vascular and uterine rupture risk. This distinction reinforces the importance of confirming subtype before counselling.</p>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 10 -->
@@ -777,7 +888,7 @@
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optional</span>Reproductive counselling. Because there is no identified gene, prenatal and pre-implantation genetic testing are not available for hEDS itself, only for excludable testable subtypes if found.</span></li>
     </ul>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 11 -->
@@ -822,7 +933,7 @@
     </div>
 
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 12 -->
@@ -840,7 +951,7 @@
       <p><strong>Gene discovery.</strong> The HEDGE study and recent GWAS meta-analyses are beginning to define the polygenic architecture of hEDS, with early candidate loci near <em>ACKR3</em>, <em>SLC39A13</em>, <em>KLK15</em>, and <em>PSMC3</em>. These are research findings, not yet clinical tests, but they point toward future molecular subtyping and, eventually, the possibility of a genetic test or polygenic risk tool. Watch this space over the next few years.</p>
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 13 -->
@@ -917,7 +1028,7 @@
       The two interventions that change long-term outcomes most are consistent, EDS-aware physiotherapy and the recognition and treatment of comorbidities (POTS, MCAS, GI, mood). Confirm the subtype first: excluding vascular EDS, Marfan, and Loeys–Dietz is the safety-critical step that everything else depends on.
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- patient resources -->
@@ -932,7 +1043,7 @@
       <li><i class="ti ti-map-pin"></i><span><strong>The Ehlers-Danlos Society</strong>: international patient and research organization with education, support groups, and a healthcare professionals directory. <a href="https://www.ehlers-danlos.com/" target="_blank" rel="noopener">ehlers-danlos.com</a> · <a href="https://www.ehlers-danlos.com/healthcare-professionals-directory/" target="_blank" rel="noopener">Find a professional</a></span></li>
     </ul>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <!-- 14 -->
@@ -962,7 +1073,7 @@
       <li>The Ehlers–Danlos Society. The Road to 2026: FAQs (hEDS/HSD Criteria Review Study). <a href="https://www.ehlers-danlos.com/road-to-2026/faqs/" target="_blank" rel="noopener">ehlers-danlos.com</a></li>
     </ol>
   
-    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
+    <p class="backtop ui"><a href="#en-toc">↑ Back to contents</a></p>
   </section>
 
   <div class="footnote ui">
@@ -1139,7 +1250,7 @@
       <p>Les gènes candidats ci-dessus (<em>ACKR3</em>, <em>SLC39A13</em>, <em>KLK15</em>, <em>PSMC3</em>) sont des résultats de recherche, et non des tests cliniques validés. Ils ne doivent pas être demandés ni interprétés comme diagnostiques du SEDh, et les scores de risque polygénique pour le SEDh ne sont pas encore exploitables en clinique.</p>
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 <div class="pathway-box" data-added="pathway-fig" style="margin:22px 0;padding:16px 18px;background:#eef6fb;border:1px solid #9cd0ef;border-left:4px solid #0083d0;border-radius:10px;break-inside:avoid-page;"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#005f9e;margin-bottom:6px;">Comment fonctionne cette voie</div><p style="margin:6px 0;">Le collagène est la principale protéine qui donne leur solidité à la peau, aux articulations, aux ligaments et aux vaisseaux. Des cellules appelées fibroblastes fabriquent des chaînes de collagène qui s’enroulent et se relient en fibres solides. Dans les syndromes d’Ehlers-Danlos, une variation d’un gène du collagène ou d’une enzyme qui le transforme rend les fibres plus faibles ou désorganisées : les tissus s’étirent, marquent ou se déchirent plus facilement. Pour le SED hypermobile, le ou les gènes ne sont pas encore connus.</p><figure style="margin:12px 0 6px;break-inside:avoid;page-break-inside:avoid;"><img src="images/pathways/collagen-fr.png" alt="Illustration du fonctionnement normal (en haut) et de ce qui se passe dans la condition (en bas)." style="width:100%;height:auto;border-radius:12px;background:#fff;" loading="lazy"></figure><p style="margin:6px 0 0;font-size:13px;">Sources : Malfait F, et al. <em>Nat Rev Dis Primers</em> 2020;6:64 (<a href="https://pubmed.ncbi.nlm.nih.gov/32732924/" target="_blank" rel="noopener">PubMed</a>).</p></div>
 
@@ -1168,7 +1279,7 @@
     </div>
     <p>Les niveaux reflètent la fréquence et le poids clinique habituels de chaque domaine dans le SEDh et le TSH, et non un modèle de risque validé et stratifié par gène (il n'en existe pas, aucun gène unique n'étant connu). Ils sont offerts comme guide pratique de surveillance et s'appliquent aux deux conditions.</p>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 3 -->
@@ -1193,7 +1304,7 @@
       Établir les attentes tôt. Les programmes de renforcement dans l'hypermobilité sont lents et exigent des mois de constance avant d'apporter un bénéfice. Les patients les abandonnent souvent après les premières poussées. Présenter les poussées comme attendues et ajuster la charge, plutôt que d'arrêter, est l'une des choses les plus utiles à faire au suivi.
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- CCI -->
@@ -1241,7 +1352,7 @@
       <li>Lee C, Sutherland S, Chopra P. Craniocervical instability after inadvertent neck hyperextension in Ehlers–Danlos syndrome: a retrospective case series. <em>BMC Neurol.</em> 2026;26:291. <a href="https://doi.org/10.1186/s12883-026-04801-z" target="_blank" rel="noopener">doi:10.1186/s12883-026-04801-z</a></li>
     </ol>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 4 -->
@@ -1272,7 +1383,7 @@
       <p><strong>Stimulation vagale non invasive.</strong> La stimulation vagale auriculaire transcutanée a été étudiée pour l'équilibre autonome et la modulation de la douleur dans de petits essais (voir section 16 pour les réserves sur les données). Les données demeurent préliminaires; elle peut être envisagée comme appoint chez des patients motivés, mais n'est pas un traitement établi. Pour les patients qui souhaitent l'essayer, le <a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">Nurosym (Nuropod)</a> est un appareil portable à pince d'oreille (<a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">lien de parrainage et de rabais</a>). Comme le SEDh s'accompagne souvent de dysautonomie, de mauvais sommeil, de fatigue et de douleur, le bénéfice possible est un meilleur équilibre autonome (l'état « repos et digestion »), ce qui peut atténuer les palpitations, les étourdissements et la fatigue. Voici une courte vidéo sur <a href="https://www.youtube.com/watch?v=tUMahnLsF2c" target="_blank" rel="noopener">l'utilisation du Nurosym</a>, ainsi que des <a href="https://docsend.com/view/s/daq3n9p6tc7tvrvv" target="_blank" rel="noopener">ressources utiles</a>.</p>
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- red light therapy -->
@@ -1305,7 +1416,7 @@
       <li>Vital de Azevedo WM, de Souza K, Defante ML, et al. Photobiomodulation and sleep quality: systematic review and meta-analysis. <em>Lasers Med Sci.</em> 2026;41(1):122. <a href="https://pubmed.ncbi.nlm.nih.gov/42322437/" target="_blank" rel="noopener">PMID 42322437</a></li>
     </ol>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 5 -->
@@ -1329,7 +1440,7 @@
       <p>La vibration corps entier de faible intensité a été étudiée comme appoint pour la densité osseuse et l'équilibre, avec des résultats mitigés (voir section 16). Le signal étudié pour l'os est doux et de faible magnitude. La vibration de plus haute intensité des plateformes grand public bon marché est un stimulus différent et non étudié, qu'on ne peut présumer équivalent. Si elle est envisagée, c'est un appoint optionnel et non un substitut à l'exercice en mise en charge, à l'entraînement en résistance et aux mesures standard de santé osseuse.</p>
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 6 -->
@@ -1349,7 +1460,7 @@
       La dilatation de la racine aortique survient chez environ 2–3 % des patients SEDh et est typiquement légère et non évolutive, contrairement à l'aortopathie progressive du Marfan, du Loeys–Dietz et du SED vasculaire. Une racine aortique dilatée ou évolutive chez un patient présumé SEDh doit faire reconsidérer le diagnostic et mener à un test génétique d'un gène d'aortopathie.
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 7 -->
@@ -1366,7 +1477,7 @@
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optionnel</span>Pharmacothérapie lorsque les mesures conservatrices sont insuffisantes : bêtabloquants, ivabradine, fludrocortisone ou midodrine, individualisée. Orienter vers un spécialiste en troubles autonomes pour les cas réfractaires.</span></li>
     </ul>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- sleep -->
@@ -1404,7 +1515,7 @@
       <li>Kapur VK, Auckley DH, Chowdhuri S, et al. Clinical practice guideline for diagnostic testing for adult obstructive sleep apnea: an American Academy of Sleep Medicine clinical practice guideline. <em>J Clin Sleep Med.</em> 2017;13(3):479–504. <a href="https://doi.org/10.5664/jcsm.6506" target="_blank" rel="noopener">doi:10.5664/jcsm.6506</a></li>
     </ol>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 8 -->
@@ -1442,7 +1553,7 @@
       <p>Le SEDh, le SThPO et le SAMa coexistent bien plus que par hasard. Chez les patients ayant à la fois un SThPO et un SEDh, la prévalence rapportée du SAMa est nettement plus élevée que dans le SEDh sans SThPO. Le mécanisme commun proposé fait intervenir le tissu conjonctif, le système autonome et les mastocytes. En pratique : quand l'un est présent, dépistez les deux autres.</p>
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- bilan sanguin -->
@@ -1495,7 +1606,7 @@
     </ul>
     <p style="font-size:13px;">Sources : Malfait F, et al. <em>Am J Med Genet C.</em> 2017;175(1):8–26 (<a href="https://doi.org/10.1002/ajmg.c.31552" target="_blank" rel="noopener">doi</a>); Tinkle B, et al. <em>Am J Med Genet C.</em> 2017;175(1):48–69 (<a href="https://doi.org/10.1002/ajmg.c.31538" target="_blank" rel="noopener">doi</a>); Hakim A, et al. <em>Am J Med Genet C.</em> 2017;175(1):168–174 (<a href="https://doi.org/10.1002/ajmg.c.31543" target="_blank" rel="noopener">doi</a>); Raj SR, et al. Canadian Cardiovascular Society énoncé de position sur le SThPO. <em>Can J Cardiol.</em> 2020;36(3):357–372 (<a href="https://doi.org/10.1016/j.cjca.2019.12.024" target="_blank" rel="noopener">doi</a>); Rubio-Tapia A, et al. lignes directrices de l’ACG : maladie cœliaque. <em>Am J Gastroenterol.</em> 2023;118(1):59–76 (<a href="https://doi.org/10.14309/ajg.0000000000002075" target="_blank" rel="noopener">doi</a>); Valent P, et al. <em>Int Arch Allergy Immunol.</em> 2012;157(3):215–225 (<a href="https://doi.org/10.1159/000328760" target="_blank" rel="noopener">doi</a>); Pearson GJ, et al. lignes directrices 2021 de la SCC sur la dyslipidémie. <em>Can J Cardiol.</em> 2021;37(8):1129–1150 (<a href="https://doi.org/10.1016/j.cjca.2021.03.016" target="_blank" rel="noopener">doi</a>); Winkelman JW, et al. ligne directrice de l’AASM sur le syndrome des jambes sans repos. <em>J Clin Sleep Med.</em> 2025;21(1):137–152 (<a href="https://doi.org/10.5664/jcsm.11390" target="_blank" rel="noopener">doi</a>); Malinow MR, Bostom AG, Krauss RM. Homocyst(e)ine, diet, and cardiovascular diseases. <em>Circulation.</em> 1999;99(1):178–182 (<a href="https://doi.org/10.1161/01.cir.99.1.178" target="_blank" rel="noopener">doi</a>); The Lp-PLA2 Studies Collaboration. <em>Lancet.</em> 2010;375(9725):1536–1544 (<a href="https://doi.org/10.1016/S0140-6736(10)60319-4" target="_blank" rel="noopener">doi</a>); Padayatty SJ, Levine M. Vitamin C physiology. <em>Oral Dis.</em> 2016;22(6):463–493 (<a href="https://doi.org/10.1111/odi.12446" target="_blank" rel="noopener">doi</a>); Polcz AE, Barbul A. The role of vitamin A in wound healing. <em>Nutr Clin Pract.</em> 2019;34(5):695–700 (<a href="https://doi.org/10.1002/ncp.10211" target="_blank" rel="noopener">doi</a>); Chey WD, et al. ligne directrice de l’ACG : traitement de l’infection à Helicobacter pylori. <em>Am J Gastroenterol.</em> 2024;119(9):1730–1753 (<a href="https://doi.org/10.14309/ajg.0000000000002968" target="_blank" rel="noopener">doi</a>); Public Health Ontario. Clinical Evaluation for Lead Exposure: A Simplified Approach. août 2024 (<a href="https://www.publichealthontario.ca/-/media/Documents/L/24/lead-exposure-clinical-evaluation.pdf?sc_lang=en" target="_blank" rel="noopener">PDF</a>); Public Health Ontario. Clinical Evaluation for Mercury Exposure: A Simplified Approach. 1<sup>re</sup> révision, juin 2026 (<a href="https://www.publichealthontario.ca/-/media/Documents/M/24/mercury-exposure-clinical-evaluation.pdf?sc_lang=en" target="_blank" rel="noopener">PDF</a>); Agency for Toxic Substances and Disease Registry (ATSDR). Clinician brief: arsenic. 15 mai 2025 (<a href="https://www.atsdr.cdc.gov/environmental-medicine/hcp/clinician-briefs/arsenic.html" target="_blank" rel="noopener">ATSDR</a>). Couverture et prix (Ontario / LifeLabs) : guide Genaissance Longevity &amp; Wellness, page Blood Tests (prix LifeLabs); <em>Barème des prestations pour les services de laboratoire</em> de l’Ontario, en vigueur le 1<sup>er</sup> avril 2026 (<a href="https://www.ontario.ca/files/2026-04/moh-ohip-schedule-of-benefits-laboratory-services-2026-04-01.pdf" target="_blank" rel="noopener">PDF</a>); ministère de la Santé, <a href="https://www.ontario.ca/document/ohip-infobulletins-2026/bulletin-260310-update-2026-27-schedule-benefits-laboratory" target="_blank" rel="noopener">INFOBulletin 260310</a>.</p>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 9 -->
@@ -1512,7 +1623,7 @@
     </ul>
     <p>Le risque obstétrical dans le SEDh est généralement plus faible et plus gérable que dans le SED vasculaire, où la grossesse comporte un risque vasculaire et de rupture utérine sérieux. Cette distinction renforce l'importance de confirmer le sous-type avant de conseiller.</p>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 10 -->
@@ -1529,7 +1640,7 @@
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optionnel</span>Conseil reproductif. Comme aucun gène n'est identifié, le test génétique prénatal et préimplantatoire n'est pas disponible pour le SEDh lui-même, seulement pour les sous-types testables exclus s'ils sont trouvés.</span></li>
     </ul>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 11 -->
@@ -1574,7 +1685,7 @@
     </div>
 
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 12 -->
@@ -1592,7 +1703,7 @@
       <p><strong>Découverte de gènes.</strong> L'étude HEDGE et de récentes méta-analyses GWAS commencent à définir l'architecture polygénique du SEDh, avec des loci candidats précoces près d'<em>ACKR3</em>, <em>SLC39A13</em>, <em>KLK15</em> et <em>PSMC3</em>. Ce sont des résultats de recherche, pas encore des tests cliniques, mais ils ouvrent la voie à un futur sous-typage moléculaire et, éventuellement, à la possibilité d'un test génétique ou d'un outil de risque polygénique. À suivre dans les prochaines années.</p>
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 13 -->
@@ -1669,7 +1780,7 @@
       Les deux interventions qui changent le plus les résultats à long terme sont une physiothérapie constante et adaptée au SED, et la reconnaissance et le traitement des comorbidités (SThPO, SAMa, digestif, humeur). Confirmer d'abord le sous-type : exclure le SED vasculaire, le Marfan et le Loeys–Dietz est l'étape critique pour la sécurité dont tout le reste dépend.
     </div>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- patient resources -->
@@ -1684,7 +1795,7 @@
       <li><i class="ti ti-map-pin"></i><span><strong>La Société Ehlers-Danlos</strong> : organisation internationale de patients et de recherche offrant information, groupes de soutien et répertoire de professionnels de la santé. <a href="https://www.ehlers-danlos.com/fr/" target="_blank" rel="noopener">ehlers-danlos.com/fr</a> · <a href="https://www.ehlers-danlos.com/healthcare-professionals-directory/" target="_blank" rel="noopener">Trouver un professionnel</a></span></li>
     </ul>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <!-- 14 -->
@@ -1714,7 +1825,7 @@
       <li>The Ehlers–Danlos Society. The Road to 2026: FAQs (hEDS/HSD Criteria Review Study). <a href="https://www.ehlers-danlos.com/road-to-2026/faqs/" target="_blank" rel="noopener">ehlers-danlos.com</a></li>
     </ol>
   
-    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
+    <p class="backtop ui"><a href="#fr-toc">↑ Retour au sommaire</a></p>
   </section>
 
   <div class="footnote ui">
@@ -1751,6 +1862,276 @@
     if(_e){_e.scrollIntoView();}
   }
 </script>
+<script>
+(function(){
+  var mq = window.matchMedia('(min-width:1200px)');
+  var chrome, panel, backdrop, openBtn, closeBtn, titleEl, bodyEl;
+  var lastFocus = null;
+  var observer = null;
 
+  function desktop(){ return mq.matches; }
+  function lang(){ return (document.documentElement.lang || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'; }
+  function labels(l){
+    return l === 'fr'
+      ? {open:'Sommaire', title:'Sommaire', close:'Fermer le sommaire', nav:'Table des matières'}
+      : {open:'Contents', title:'Contents', close:'Close contents', nav:'Contents'};
+  }
+
+  function headerOffset(){
+    var off = 0;
+    var sels = desktop()
+      ? ['.gn-header', '.sb-banner', '.sb-tools']
+      : ['.gn-header', '.sb-banner', '.sb-tools', '.langbar'];
+    for(var i=0;i<sels.length;i++){
+      var el = document.querySelector(sels[i]);
+      if(!el) continue;
+      var r = el.getBoundingClientRect();
+      if(r.height < 1) continue;
+      if(r.top < off + 4 && r.bottom > off) off = r.bottom;
+    }
+    var y = Math.max(16, Math.round(off + 8));
+    document.documentElement.style.setProperty('--sticky-offset', y + 'px');
+    return y;
+  }
+
+  function isOpen(){ return chrome && chrome.classList.contains('is-open'); }
+
+  function focusables(){
+    if(!panel) return [];
+    return Array.prototype.slice.call(panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function(el){
+      return !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true';
+    });
+  }
+
+  function openPanel(){
+    if(desktop()) return;
+    lastFocus = document.activeElement;
+    chrome.classList.add('is-open');
+    openBtn.setAttribute('aria-expanded', 'true');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.removeAttribute('aria-hidden');
+    document.body.style.overflow = 'hidden';
+    window.setTimeout(function(){ closeBtn.focus(); }, 20);
+  }
+
+  function closePanel(){
+    if(!isOpen()) return;
+    chrome.classList.remove('is-open');
+    openBtn.setAttribute('aria-expanded', 'false');
+    panel.removeAttribute('role');
+    panel.removeAttribute('aria-modal');
+    if(!desktop()) panel.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function syncLang(l){
+    l = l || lang();
+    var lab = labels(l);
+    openBtn.textContent = lab.open;
+    openBtn.setAttribute('aria-label', lab.open);
+    titleEl.textContent = lab.title;
+    closeBtn.setAttribute('aria-label', lab.close);
+    panel.setAttribute('aria-label', lab.nav);
+    var clones = bodyEl.querySelectorAll('.toc');
+    for(var i=0;i<clones.length;i++){
+      var id = clones[i].getAttribute('data-toc-lang');
+      clones[i].hidden = (id !== l);
+    }
+    observe();
+  }
+
+  function highlight(id){
+    if(!id) return;
+    var all = document.querySelectorAll('#en-toc a, #fr-toc a, .toc-panel-body a');
+    for(var i=0;i<all.length;i++){
+      var href = all[i].getAttribute('href') || '';
+      all[i].classList.toggle('is-active', href === '#' + id);
+    }
+  }
+
+  var observed = [];
+  function pickActive(){
+    if(!observed.length) return;
+    var offsetPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-offset')) || 70;
+    var line = Math.max(offsetPx + 220, window.innerHeight * 0.45);
+    var current = null;
+    for(var i=0;i<observed.length;i++){
+      var r = observed[i].getBoundingClientRect();
+      if(r.top <= line && r.bottom > offsetPx + 8) current = observed[i].id;
+    }
+    if(current) highlight(current);
+  }
+  function observe(){
+    if(observer){ observer.disconnect(); observer = null; }
+    var l = lang();
+    var clone = bodyEl.querySelector('.toc[data-toc-lang="' + l + '"]');
+    if(!clone) return;
+    var ids = [];
+    var src = clone.querySelectorAll('a[href^="#"]');
+    for(var i=0;i<src.length;i++){
+      var id = (src[i].getAttribute('href')||'').slice(1);
+      if(id && document.getElementById(id) && ids.indexOf(id) < 0) ids.push(id);
+    }
+    observed = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+    if(!observed.length) return;
+    observer = new IntersectionObserver(function(){ pickActive(); }, { root:null, rootMargin:'0px 0px -40% 0px', threshold:[0, 0.1, 0.5, 1] });
+    observed.forEach(function(n){ observer.observe(n); });
+    pickActive();
+  }
+
+  function onKey(e){
+    if(!isOpen() || desktop()) return;
+    if(e.key === 'Escape'){ e.preventDefault(); closePanel(); return; }
+    if(e.key !== 'Tab') return;
+    var f = focusables();
+    if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+
+  function interceptBack(e){
+    var a = e.target.closest && e.target.closest('a');
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if((href === '#en-toc' || href === '#fr-toc') && !desktop()){
+      e.preventDefault();
+      openPanel();
+    }
+  }
+
+  function onModeChange(){
+    if(desktop()){
+      closePanel();
+      panel.removeAttribute('role');
+      panel.removeAttribute('aria-modal');
+      panel.removeAttribute('aria-hidden');
+      document.body.style.overflow = '';
+      openBtn.setAttribute('aria-expanded', 'false');
+      openBtn.setAttribute('aria-hidden', 'true');
+    } else {
+      openBtn.removeAttribute('aria-hidden');
+      openBtn.setAttribute('aria-expanded', isOpen() ? 'true' : 'false');
+      if(!isOpen()) panel.setAttribute('aria-hidden', 'true');
+    }
+    headerOffset();
+    observe();
+  }
+
+  function init(){
+    var en = document.getElementById('en-toc');
+    var fr = document.getElementById('fr-toc');
+    if(!en || !fr || document.getElementById('toc-chrome')) return;
+
+    chrome = document.createElement('div');
+    chrome.id = 'toc-chrome';
+    chrome.className = 'toc-chrome ui';
+
+    openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'toc-open';
+    openBtn.id = 'toc-open';
+    openBtn.setAttribute('aria-controls', 'toc-panel');
+    openBtn.setAttribute('aria-expanded', 'false');
+
+    backdrop = document.createElement('div');
+    backdrop.className = 'toc-backdrop';
+    backdrop.id = 'toc-backdrop';
+
+    panel = document.createElement('aside');
+    panel.id = 'toc-panel';
+    panel.className = 'toc-panel';
+    panel.setAttribute('aria-labelledby', 'toc-panel-title');
+    panel.tabIndex = -1;
+
+    var head = document.createElement('div');
+    head.className = 'toc-panel-head';
+    titleEl = document.createElement('h2');
+    titleEl.id = 'toc-panel-title';
+    closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'toc-close';
+    closeBtn.innerHTML = '&times;';
+    head.appendChild(titleEl);
+    head.appendChild(closeBtn);
+
+    bodyEl = document.createElement('div');
+    bodyEl.className = 'toc-panel-body';
+
+    function addClone(src, l){
+      var c = src.cloneNode(true);
+      c.removeAttribute('id');
+      c.setAttribute('data-toc-lang', l);
+      var hid = c.querySelectorAll('[id]');
+      for(var i=0;i<hid.length;i++) hid[i].removeAttribute('id');
+      bodyEl.appendChild(c);
+    }
+    addClone(en, 'en');
+    addClone(fr, 'fr');
+
+    panel.appendChild(head);
+    panel.appendChild(bodyEl);
+    chrome.appendChild(openBtn);
+    chrome.appendChild(backdrop);
+    chrome.appendChild(panel);
+    document.body.appendChild(chrome);
+
+    openBtn.addEventListener('click', function(){ isOpen() ? closePanel() : openPanel(); });
+    closeBtn.addEventListener('click', closePanel);
+    backdrop.addEventListener('click', closePanel);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('click', interceptBack, true);
+    bodyEl.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if(!a || desktop()) return;
+      var id = (a.getAttribute('href') || '').replace(/^#/, '');
+      e.preventDefault();
+      closePanel();
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          var el = document.getElementById(id);
+          if(el){
+            el.scrollIntoView();
+            try{ history.replaceState(null, '', '#' + id); }catch(err){ location.hash = id; }
+          }
+          headerOffset();
+          pickActive();
+        });
+      });
+    });
+
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){ headerOffset(); pickActive(); ticking = false; });
+    }, {passive:true});
+    window.addEventListener('resize', function(){ headerOffset(); onModeChange(); });
+    if(mq.addEventListener) mq.addEventListener('change', onModeChange);
+    else if(mq.addListener) mq.addListener(onModeChange);
+
+    new MutationObserver(function(){ syncLang(); }).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+
+    headerOffset();
+    syncLang();
+    onModeChange();
+  }
+
+  window.hedsToc = {syncLang:function(l){ if(openBtn) syncLang(l); }, open:function(){ openPanel(); }, close:function(){ closePanel(); }};
+
+  var _setLang = window.setLang;
+  if(typeof _setLang === 'function'){
+    window.setLang = function(l){
+      _setLang(l);
+      if(window.hedsToc) window.hedsToc.syncLang(l);
+    };
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
