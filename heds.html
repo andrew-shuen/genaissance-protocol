@@ -168,6 +168,13 @@
   .footnote{margin-top:50px; padding-top:22px; border-top:3px double var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12.5px; color:var(--ink-faint); line-height:1.6;}
   .footnote strong{color:var(--ink-soft);}
 
+  .toc a.sub{font-size:13.5px; color:var(--ink-faint);}
+  .toc a.sub::before{content:"↳ ";}
+  .subhead[id]{scroll-margin-top:70px;}
+  .callout[id]{scroll-margin-top:70px;}
+  .backtop{text-align:right; margin:22px 0 0; font-size:13px;}
+  .backtop a{color:var(--brand-dark); text-decoration:none;}
+  .backtop a:hover{text-decoration:underline;}
   .lang-fr{display:none;}
 
   @media (max-width:640px){
@@ -181,6 +188,7 @@
   @media print{
     body{background:#fff; font-size:11pt;}
     .langbar{display:none;}
+    .backtop{display:none;}
     .wrap{max-width:100%; padding:0;}
     section{page-break-inside:avoid; margin:24px 0;}
     .patient,.callout,.infobox,.emerging,.scard,.toc{break-inside:avoid;}
@@ -232,7 +240,7 @@
       <span class="chip"><i class="ti ti-dna-2"></i>Connective tissue disorder</span>
       <span class="chip"><i class="ti ti-sitemap"></i>Genetically complex / likely polygenic</span>
       <span class="chip"><i class="ti ti-flask"></i>No confirmatory genetic test</span>
-      <span class="chip"><i class="ti ti-calendar-stats"></i>2017 criteria (revision expected)</span>
+      <span class="chip"><i class="ti ti-calendar-stats"></i>2017 criteria (update scheduled 2027)</span>
     </div>
 
     <div class="legend ui">
@@ -241,30 +249,34 @@
     </div>
   </header>
 
-  <nav class="toc ui">
-    <h2>In this protocol</h2>
+  <nav class="toc ui" id="en-toc">
+    <h2>Contents</h2>
     <ol>
-      <li><span class="n">1</span><a href="#en-1">Understanding hEDS</a></li>
-      <li><span class="n">2</span><a href="#en-2">Risk and burden by domain</a></li>
-      <li><span class="n">3</span><a href="#en-3">Joint stability and the musculoskeletal system</a></li>
-      <li><span class="n">4</span><a href="#en-4">Pain management</a></li>
-      <li><span class="n">5</span><a href="#en-5">Bone health and osteoporosis</a></li>
-      <li><span class="n">6</span><a href="#en-6">Cardiovascular surveillance</a></li>
-      <li><span class="n">7</span><a href="#en-7">Autonomic function and POTS</a></li>
-      <li><span class="n"><i class="ti ti-moon"></i></span><a href="#en-sleep">Sleep</a></li>
-      <li><span class="n">8</span><a href="#en-8">Gastrointestinal and mast cell issues</a></li>
-      <li><span class="n">9</span><a href="#en-9">Pregnancy and anesthesia</a></li>
-      <li><span class="n">10</span><a href="#en-10">Genetic counselling and family</a></li>
-      <li><span class="n">11</span><a href="#en-11">Lifestyle, nutrition, and self-management</a></li>
-      <li><span class="n">12</span><a href="#en-12">Emerging and investigational</a></li>
-      <li><span class="n">13</span><a href="#en-13">Summary of recommendations</a></li>
-      <li><span class="n">14</span><a href="#en-14">References</a></li>
+      <li><span class="n">1</span><span><a href="#en-1">Understanding hypermobile EDS and diagnostic criteria</a><br><a class="sub" href="#en-criteria">Diagnostic criteria and 2026 update</a></span></li>
+      <li><span class="n">2</span><span><a href="#en-2">Risk and burden by domain</a></span></li>
+      <li><span class="n">3</span><span><a href="#en-3">Joint stability and the musculoskeletal system</a></span></li>
+      <li><span class="n">4</span><span><a href="#en-cci">Cervical instability (craniocervical and atlantoaxial)</a></span></li>
+      <li><span class="n">5</span><span><a href="#en-4">Pain management</a></span></li>
+      <li><span class="n">6</span><span><a href="#en-rlt">Red light therapy (photobiomodulation)</a></span></li>
+      <li><span class="n">7</span><span><a href="#en-5">Bone health and osteoporosis</a></span></li>
+      <li><span class="n">8</span><span><a href="#en-6">Cardiovascular surveillance</a></span></li>
+      <li><span class="n">9</span><span><a href="#en-7">Autonomic function and POTS</a></span></li>
+      <li><span class="n">10</span><span><a href="#en-sleep">Sleep</a></span></li>
+      <li><span class="n">11</span><span><a href="#en-8">Gastrointestinal and mast cell issues</a></span></li>
+      <li><span class="n">12</span><span><a href="#en-blood">Recommended blood work</a></span></li>
+      <li><span class="n">13</span><span><a href="#en-9">Pregnancy and anesthesia</a></span></li>
+      <li><span class="n">14</span><span><a href="#en-10">Genetic counselling and family</a></span></li>
+      <li><span class="n">15</span><span><a href="#en-11">Lifestyle, nutrition, and a functional-medicine approach</a></span></li>
+      <li><span class="n">16</span><span><a href="#en-12">Emerging and investigational</a></span></li>
+      <li><span class="n">17</span><span><a href="#en-13">Summary of recommendations</a></span></li>
+      <li><span class="n">18</span><span><a href="#en-resources">Clinics &amp; resources for patients</a></span></li>
+      <li><span class="n">19</span><span><a href="#en-14">References</a></span></li>
     </ol>
   </nav>
 
   <!-- 1 -->
   <section id="en-1">
-    <div class="sec-head"><span class="sec-num">1</span><h2>Understanding hypermobile EDS</h2></div>
+    <div class="sec-head"><span class="sec-num">1</span><h2>Understanding hypermobile EDS and diagnostic criteria</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>Hypermobile EDS is a condition of the connective tissue. Connective tissue is the material that holds your joints, skin, and blood vessels together and gives them support. In hEDS this tissue is more stretchy and less supportive than usual. The most common features are loose joints that move too far or slip out of place, soft or velvety skin, easy bruising, and chronic pain.</p>
@@ -273,6 +285,7 @@
       <p>You may also hear the term hypermobility spectrum disorder, or HSD. This is for people who have hypermobile joints that cause real symptoms but who do not tick every box on the hEDS checklist. HSD is not a milder or less real condition. The symptoms and their impact can be just as significant, and the care is the same. The two labels mostly tell us how the findings line up, not how much you are affected. Everything in this guide applies to both hEDS and HSD unless noted.</p>
     </div>
     <p>Hypermobile EDS is one of 14 recognized subtypes of Ehlers–Danlos syndrome and is by far the most common, while remaining the only subtype without an identified causative gene or available confirmatory molecular test. It sits on a clinical continuum with hypermobility spectrum disorder (HSD), which describes symptomatic joint hypermobility that does not meet full hEDS criteria. Management is essentially identical across hEDS and HSD, and this protocol applies to both unless a section states otherwise.</p>
+    <div class="subhead" id="en-criteria"><h3>Diagnostic criteria</h3><span class="riskpill low">2017 criteria in use</span></div>
     <p>Diagnosis currently follows the 2017 International Classification of the Ehlers–Danlos Syndromes. This requires all three criteria: (1) generalized joint hypermobility by age- and sex-adjusted Beighton score (post-puberty ≥5/9; ≥4/9 over age 50); (2) two or more of Feature A (≥5 systemic connective tissue manifestations), Feature B (first-degree relative independently meeting criteria), and Feature C (musculoskeletal complications); and (3) exclusion of alternative diagnoses, including other heritable connective tissue disorders and, critically, vascular and classical EDS, Marfan syndrome, and Loeys–Dietz syndrome.</p>
     <div class="callout">
       <div class="ctag"><i class="ti ti-alert-triangle"></i>Diagnostic priority</div>
@@ -284,7 +297,12 @@
       <div class="ctag"><i class="ti ti-equal"></i>HSD is not a lesser diagnosis</div>
       HSD and hEDS are managed the same way, and symptom burden in HSD can equal or exceed that of hEDS. The distinction is a classification of how the phenotype maps to criteria, not a measure of severity or legitimacy. Patients can also move between categories over time as features accrue or are documented. Throughout this protocol, every surveillance and management recommendation applies to both hEDS and HSD unless explicitly stated. The same diagnostic-exclusion priority applies: rule out vascular EDS, Marfan, and Loeys–Dietz in HSD just as in hEDS when red flags are present.
     </div>
-    <p>A revision to the diagnostic criteria is anticipated, with the Ehlers–Danlos Society's international hEDS/HSD Criteria Review Study expected to report. Anticipated changes include broader joint assessment beyond the Beighton score and more formal incorporation of systemic comorbidities such as dysautonomia and GI dysfunction, which may also shift where the hEDS/HSD boundary sits. Until published, the 2017 criteria remain the standard.</p>
+    <div class="callout" id="en-criteria-status">
+      <div class="ctag"><i class="ti ti-calendar-stats"></i>Status of the diagnostic criteria (as of December 3, 2026)</div>
+      <p style="margin:0 0 9px;">The 2017 criteria above remain the current hEDS criteria. A revised set has not yet been published. On December 2, 2026, the International Consortium on the Ehlers–Danlos Syndromes and Hypermobility Spectrum Disorders published a revised EDS classification (Mendoza-Londono et al.).<sup>18</sup> It recommends that hEDS and HSD be treated as one unified clinical group, to be named hypermobility spectrum disorder (HSD) once updated criteria are published, and it no longer classifies hEDS as a type of EDS.<sup>18,19</sup> The updated diagnostic criteria for that combined group are scheduled for publication in March/April 2027.<sup>20</sup></p>
+      <p style="margin:0 0 9px;"><strong>What this means now.</strong> For new patients, clinicians are advised to keep using the current diagnostic frameworks, including the 2017 hEDS criteria, until the updated 2027 framework is available.<sup>20</sup> The Steering Committee states that the change in classification should not be interpreted as invalidating existing diagnoses.<sup>20</sup></p>
+      <p style="margin:0;"><strong>What is not final.</strong> The Society’s hEDS/HSD Criteria Review Study is testing an expanded four-joint hypermobility assessment alongside the Beighton score and a proposed revised diagnostic model in real-world clinical practice.<sup>21</sup> Final recommendations have not been published, so none of these items should be used as diagnostic criteria yet.</p>
+    </div>
 
     <div class="infobox">
       <div class="itag"><i class="ti ti-list-check"></i>Per GeneReviews: 2017 hEDS diagnostic criteria</div>
@@ -368,6 +386,8 @@
       <p>There is no clinical genetic test that confirms or excludes hEDS. Sequencing is still valuable, but for a different purpose: to <strong>exclude the testable connective tissue disorders that mimic hEDS</strong> and carry higher risk. A normal panel does not rule out hEDS; it rules out the more dangerous alternatives.</p>
       <p>The candidate genes above (<em>ACKR3</em>, <em>SLC39A13</em>, <em>KLK15</em>, <em>PSMC3</em>) are research findings, not validated clinical tests. They should not be ordered or interpreted as diagnostic for hEDS, and polygenic risk scores for hEDS are not yet clinically actionable.</p>
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 <div class="pathway-box" data-added="pathway-fig" style="margin:22px 0;padding:16px 18px;background:#eef6fb;border:1px solid #9cd0ef;border-left:4px solid #0083d0;border-radius:10px;break-inside:avoid-page;"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#005f9e;margin-bottom:6px;">How this pathway works</div><p style="margin:6px 0;">Collagen is the main protein that gives skin, joints, ligaments and blood vessels their strength. Cells called fibroblasts make collagen chains that twist together and are cross-linked into strong fibres. In the Ehlers–Danlos syndromes, a change in a collagen gene or in an enzyme that processes collagen makes the fibres weaker or disorganized, so tissues stretch, bruise or tear more easily. For hypermobile EDS, the gene(s) are not yet known.</p><figure style="margin:12px 0 6px;break-inside:avoid;page-break-inside:avoid;"><img src="images/pathways/collagen.png" alt="Illustration of how this normally works (top) and what happens in the condition (bottom)." style="width:100%;height:auto;border-radius:12px;background:#fff;" loading="lazy"></figure><p style="margin:6px 0 0;font-size:13px;">Sources: Malfait F, et al. <em>Nat Rev Dis Primers</em> 2020;6:64 (<a href="https://pubmed.ncbi.nlm.nih.gov/32732924/" target="_blank" rel="noopener">PubMed</a>).</p></div>
 
@@ -395,6 +415,8 @@
       </table>
     </div>
     <p>Levels reflect the typical frequency and clinical weight of each domain in hEDS and HSD, not a validated, gene-stratified risk model (none exists, because no single gene is known). They are offered as a practical surveillance guide and apply to both conditions.</p>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 3 -->
@@ -418,11 +440,13 @@
       <div class="ctag"><i class="ti ti-bulb"></i>Practice point</div>
       Set expectations early. Strengthening programs in hypermobility are slow and require months of consistency before benefit. Patients often abandon them after early flares. Framing flares as expected and adjusting load, rather than stopping, is one of the most useful things you can do at follow-up.
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- CCI -->
   <section id="en-cci">
-    <div class="sec-head"><span class="sec-num"><i class="ti ti-bone"></i></span><h2>Cervical instability (craniocervical and atlantoaxial)</h2></div>
+    <div class="sec-head"><span class="sec-num">4</span><h2>Cervical instability (craniocervical and atlantoaxial)</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>The ligaments that hold the skull on the top of the spine, and the first two neck bones together, can be lax in EDS. In a small number of people this allows too much movement at the top of the neck, called craniocervical instability (CCI) or atlantoaxial instability (AAI). It can cause headaches at the back of the head, neck pain, dizziness and other symptoms that are often worse when upright or when moving the neck.</p>
@@ -464,11 +488,13 @@
       <li>Bloom AR, Biggins JB, Brodbelt A, et al. Surgical screening protocol for craniocervical instability secondary to Ehlers–Danlos syndrome and other connective tissue disorders: analysis of a 347 patient case series. <em>Neurosurg Rev.</em> 2026;49:270. <a href="https://doi.org/10.1007/s10143-026-04195-z" target="_blank" rel="noopener">doi:10.1007/s10143-026-04195-z</a></li>
       <li>Lee C, Sutherland S, Chopra P. Craniocervical instability after inadvertent neck hyperextension in Ehlers–Danlos syndrome: a retrospective case series. <em>BMC Neurol.</em> 2026;26:291. <a href="https://doi.org/10.1186/s12883-026-04801-z" target="_blank" rel="noopener">doi:10.1186/s12883-026-04801-z</a></li>
     </ol>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 4 -->
   <section id="en-4">
-    <div class="sec-head"><span class="sec-num">4</span><h2>Pain management</h2></div>
+    <div class="sec-head"><span class="sec-num">5</span><h2>Pain management</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>Pain in hEDS comes from unstable joints, small repeated injuries, and muscles working overtime to hold things together. Over time the nervous system can also become more sensitive to pain. Because the causes are layered, care usually combines several approaches rather than relying on one.</p>
@@ -491,13 +517,15 @@
     <div class="infobox">
       <div class="itag"><i class="ti ti-device-watch"></i>Supportive devices and adjuncts</div>
       <p><strong>Bracing and external supports.</strong> Joint braces, ring splints, soft cervical supports, and full-body or compression garments can improve proprioception, reduce subluxations, and limit muscular strain during activity. These are adjuncts to a strengthening and proprioceptive program, not a replacement for it, and prolonged reliance on rigid bracing should be avoided to prevent deconditioning. An occupational therapist or physiotherapist can fit and individualize supports. One option some patients find useful is the <a href="https://bodybraid.com/discount/SHUEN5" target="_blank" rel="noopener">BodyBraid</a>, a latex-free elastic wrap that adds gentle external reinforcement along the body's spiral lines of support. Because it adds resistance without restricting range of motion, it can sharpen joint position sense, steady posture, and reduce the strain and fatigue of holding unstable joints (<a href="https://bodybraid.com/discount/SHUEN5" target="_blank" rel="noopener">discount link</a>). Evidence is limited to patient experience rather than trials, so use it alongside, not instead of, strengthening.</p>
-      <p><strong>Non-invasive vagus nerve stimulation.</strong> Transcutaneous auricular vagus nerve stimulation has been studied for autonomic balance and pain modulation in small trials (see Section 12 for the evidence caveats). The evidence remains preliminary; it may be considered as an adjunct in motivated patients but is not established therapy. For patients who want to try it, the <a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">Nurosym (Nuropod)</a> is a wearable ear-clip device (<a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">referral and discount link</a>). Because hEDS often comes with dysautonomia, poor sleep, fatigue, and pain, the potential benefit is calmer autonomic balance (the "rest and digest" state), which may ease palpitations, lightheadedness, and fatigue. Here is a short video on <a href="https://www.youtube.com/watch?v=tUMahnLsF2c" target="_blank" rel="noopener">how to use the Nurosym</a>, plus some <a href="https://docsend.com/view/s/daq3n9p6tc7tvrvv" target="_blank" rel="noopener">helpful resources</a>.</p>
+      <p><strong>Non-invasive vagus nerve stimulation.</strong> Transcutaneous auricular vagus nerve stimulation has been studied for autonomic balance and pain modulation in small trials (see Section 16 for the evidence caveats). The evidence remains preliminary; it may be considered as an adjunct in motivated patients but is not established therapy. For patients who want to try it, the <a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">Nurosym (Nuropod)</a> is a wearable ear-clip device (<a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">referral and discount link</a>). Because hEDS often comes with dysautonomia, poor sleep, fatigue, and pain, the potential benefit is calmer autonomic balance (the "rest and digest" state), which may ease palpitations, lightheadedness, and fatigue. Here is a short video on <a href="https://www.youtube.com/watch?v=tUMahnLsF2c" target="_blank" rel="noopener">how to use the Nurosym</a>, plus some <a href="https://docsend.com/view/s/daq3n9p6tc7tvrvv" target="_blank" rel="noopener">helpful resources</a>.</p>
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- red light therapy -->
   <section id="en-rlt">
-    <div class="sec-head"><span class="sec-num"><i class="ti ti-bulb"></i></span><h2>Red light therapy (photobiomodulation)</h2></div>
+    <div class="sec-head"><span class="sec-num">6</span><h2>Red light therapy (photobiomodulation)</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>Red light therapy, also called photobiomodulation, shines low-power red or near-infrared light on the skin. It does not heat or burn tissue. The light is absorbed by the energy-producing parts of cells (mitochondria), and lab and animal studies show it can calm inflammation. Some people use it for sore joints, fatigue, or sleep. It is a low-risk add-on worth trying if you are curious, but it has not been tested specifically in hEDS.</p>
@@ -524,11 +552,13 @@
       <li>Zhao J, Tian Y, Nie J, Xu J, Liu D. Red light and the sleep quality and endurance performance of Chinese female basketball players. <em>J Athl Train.</em> 2012;47(6):673–678. <a href="https://pubmed.ncbi.nlm.nih.gov/23182016/" target="_blank" rel="noopener">PMID 23182016</a></li>
       <li>Vital de Azevedo WM, de Souza K, Defante ML, et al. Photobiomodulation and sleep quality: systematic review and meta-analysis. <em>Lasers Med Sci.</em> 2026;41(1):122. <a href="https://pubmed.ncbi.nlm.nih.gov/42322437/" target="_blank" rel="noopener">PMID 42322437</a></li>
     </ol>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 5 -->
   <section id="en-5">
-    <div class="sec-head"><span class="sec-num">5</span><h2>Bone health and osteoporosis</h2></div>
+    <div class="sec-head"><span class="sec-num">7</span><h2>Bone health and osteoporosis</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>People with hEDS are more likely to have lower bone density. This happens partly because pain and unstable joints make it harder to stay active and do the weight-bearing exercise that keeps bones strong. Frequent slips and falls also add fracture risk. The good news is that bone health responds well to exercise, vitamin D, calcium, and early screening.</p>
@@ -544,13 +574,15 @@
     <p>The evidence linking hEDS to reduced bone mineral density is observational and likely multifactorial (connective tissue effects on bone matrix, deconditioning, reduced loading). Treat bone health as you would in any patient with elevated risk factors, with a lower threshold for baseline DXA given the activity limitations hEDS imposes.</p>
     <div class="infobox">
       <div class="itag"><i class="ti ti-vibrate"></i>Low-intensity vibration option</div>
-      <p>Low-intensity whole-body vibration has been studied as an adjunct for bone density and balance, with mixed results (see Section 12). The signal studied for bone is a gentle, low-magnitude one. The higher-intensity vibration delivered by inexpensive consumer plates is a different, unstudied stimulus and should not be assumed equivalent. If considered at all, it is an optional adjunct and not a substitute for weight-bearing exercise, resistance training, and standard bone-health measures.</p>
+      <p>Low-intensity whole-body vibration has been studied as an adjunct for bone density and balance, with mixed results (see Section 16). The signal studied for bone is a gentle, low-magnitude one. The higher-intensity vibration delivered by inexpensive consumer plates is a different, unstudied stimulus and should not be assumed equivalent. If considered at all, it is an optional adjunct and not a substitute for weight-bearing exercise, resistance training, and standard bone-health measures.</p>
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 6 -->
   <section id="en-6">
-    <div class="sec-head"><span class="sec-num">6</span><h2>Cardiovascular surveillance</h2></div>
+    <div class="sec-head"><span class="sec-num">8</span><h2>Cardiovascular surveillance</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>Unlike some other forms of EDS, hEDS does not cause dangerous artery problems. A small number of people have a mildly enlarged aortic root or a mitral valve that does not close perfectly. These are usually mild and stable. A single heart ultrasound at diagnosis is the standard check.</p>
@@ -564,11 +596,13 @@
       <div class="ctag"><i class="ti ti-heartbeat"></i>Clinical anchor</div>
       Aortic root dilation occurs in roughly 2–3% of hEDS patients and is typically mild and non-progressive, in contrast with the progressive aortopathy of Marfan, Loeys–Dietz, and vascular EDS. A dilated or progressing aortic root in a presumed hEDS patient should prompt reconsideration of the diagnosis and genetic testing for an aortopathy gene.
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 7 -->
   <section id="en-7">
-    <div class="sec-head"><span class="sec-num">7</span><h2>Autonomic function and POTS</h2></div>
+    <div class="sec-head"><span class="sec-num">9</span><h2>Autonomic function and POTS</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>Many people with hEDS have trouble with the automatic nervous system, the part that controls heart rate and blood pressure without you thinking about it. The most common form is POTS, where your heart races and you feel dizzy, lightheaded, or exhausted when you stand up. This happens because stretchy blood vessels let blood pool in the legs. It is uncomfortable but treatable, often without medication.</p>
@@ -579,11 +613,13 @@
       <li><i class="ti ti-circle-check"></i><span><span class="ck-label routine">Routine</span>First-line POTS management: increased fluid (isotonic) and salt intake, compression garments (waist-high preferred), recumbent/seated exercise reconditioning.</span></li>
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optional</span>Pharmacotherapy where conservative measures are insufficient: beta-blockers, ivabradine, fludrocortisone, or midodrine, individualized. Refer to autonomic specialist for refractory cases.</span></li>
     </ul>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- sleep -->
   <section id="en-sleep">
-    <div class="sec-head"><span class="sec-num"><i class="ti ti-moon"></i></span><h2>Sleep</h2></div>
+    <div class="sec-head"><span class="sec-num">10</span><h2>Sleep</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>Many people with hEDS or HSD have trouble falling asleep, staying asleep, or waking feeling refreshed. Pain, restless joints, a racing heart at night, and daytime fatigue can all get in the way of good sleep, and poor sleep can in turn make pain and fatigue worse.</p>
@@ -615,11 +651,13 @@
       <li>Guilleminault C, Primeau M, Chiu HY, Yuen KM, Leger D, Metlaine A. Sleep-disordered breathing in Ehlers-Danlos syndrome: a genetic model of OSA. <em>Chest.</em> 2013;144(5):1503–1511. <a href="https://doi.org/10.1378/chest.13-0174" target="_blank" rel="noopener">doi:10.1378/chest.13-0174</a></li>
       <li>Kapur VK, Auckley DH, Chowdhuri S, et al. Clinical practice guideline for diagnostic testing for adult obstructive sleep apnea: an American Academy of Sleep Medicine clinical practice guideline. <em>J Clin Sleep Med.</em> 2017;13(3):479–504. <a href="https://doi.org/10.5664/jcsm.6506" target="_blank" rel="noopener">doi:10.5664/jcsm.6506</a></li>
     </ol>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 8 -->
   <section id="en-8">
-    <div class="sec-head"><span class="sec-num">8</span><h2>Gastrointestinal and mast cell issues</h2></div>
+    <div class="sec-head"><span class="sec-num">11</span><h2>Gastrointestinal and mast cell issues</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>Stomach and bowel symptoms are common in hEDS: reflux, bloating, feeling full quickly, constipation, or loose stools. These are usually problems with how the gut moves rather than damage to the gut itself. Some people also have mast cell symptoms, where the body's allergy cells are overactive, causing flushing, hives, or food reactions. Both can be managed.</p>
@@ -651,11 +689,13 @@
       <div class="itag"><i class="ti ti-link"></i>The "trifecta"</div>
       <p>hEDS, POTS, and MCAS co-occur far more than chance. In patients with both POTS and hEDS, reported MCAS prevalence is substantially higher than in hEDS without POTS. The proposed shared mechanism involves connective tissue, autonomic, and mast cell interplay. Practically: when one is present, screen for the other two.</p>
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- blood work -->
   <section id="en-blood">
-    <div class="sec-head"><span class="sec-num"><i class="ti ti-droplet"></i></span><h2>Recommended blood work</h2></div>
+    <div class="sec-head"><span class="sec-num">12</span><h2>Recommended blood work</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>There is no blood test that diagnoses hypermobile EDS. Blood work is used to look for other conditions that can cause or worsen tiredness, pain, dizziness or gut symptoms, such as low iron, low vitamins, thyroid problems or celiac disease. Some tests are only needed if you have particular symptoms.</p>
@@ -696,11 +736,13 @@
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optional</span><strong><em>H. pylori</em> stool antigen.</strong> <span class="cov pay">$125 private</span> A stool test (not a blood test) that can help check for <em>Helicobacter pylori</em>, a treatable cause of gastritis, ulcers and dyspepsia, when GI symptoms or reflux — which are common in hEDS — are present.</span></li>
     </ul>
     <p style="font-size:13px;">Sources: Malfait F, et al. <em>Am J Med Genet C.</em> 2017;175(1):8–26 (<a href="https://doi.org/10.1002/ajmg.c.31552" target="_blank" rel="noopener">doi</a>); Tinkle B, et al. <em>Am J Med Genet C.</em> 2017;175(1):48–69 (<a href="https://doi.org/10.1002/ajmg.c.31538" target="_blank" rel="noopener">doi</a>); Hakim A, et al. <em>Am J Med Genet C.</em> 2017;175(1):168–174 (<a href="https://doi.org/10.1002/ajmg.c.31543" target="_blank" rel="noopener">doi</a>); Raj SR, et al. Canadian Cardiovascular Society position statement on POTS. <em>Can J Cardiol.</em> 2020;36(3):357–372 (<a href="https://doi.org/10.1016/j.cjca.2019.12.024" target="_blank" rel="noopener">doi</a>); Rubio-Tapia A, et al. ACG guidelines: celiac disease. <em>Am J Gastroenterol.</em> 2023;118(1):59–76 (<a href="https://doi.org/10.14309/ajg.0000000000002075" target="_blank" rel="noopener">doi</a>); Valent P, et al. <em>Int Arch Allergy Immunol.</em> 2012;157(3):215–225 (<a href="https://doi.org/10.1159/000328760" target="_blank" rel="noopener">doi</a>); Pearson GJ, et al. 2021 CCS dyslipidemia guidelines. <em>Can J Cardiol.</em> 2021;37(8):1129–1150 (<a href="https://doi.org/10.1016/j.cjca.2021.03.016" target="_blank" rel="noopener">doi</a>); Winkelman JW, et al. AASM guideline on restless legs syndrome. <em>J Clin Sleep Med.</em> 2025;21(1):137–152 (<a href="https://doi.org/10.5664/jcsm.11390" target="_blank" rel="noopener">doi</a>); Malinow MR, Bostom AG, Krauss RM. Homocyst(e)ine, diet, and cardiovascular diseases. <em>Circulation.</em> 1999;99(1):178–182 (<a href="https://doi.org/10.1161/01.cir.99.1.178" target="_blank" rel="noopener">doi</a>); The Lp-PLA2 Studies Collaboration. <em>Lancet.</em> 2010;375(9725):1536–1544 (<a href="https://doi.org/10.1016/S0140-6736(10)60319-4" target="_blank" rel="noopener">doi</a>); Padayatty SJ, Levine M. Vitamin C physiology. <em>Oral Dis.</em> 2016;22(6):463–493 (<a href="https://doi.org/10.1111/odi.12446" target="_blank" rel="noopener">doi</a>); Polcz AE, Barbul A. The role of vitamin A in wound healing. <em>Nutr Clin Pract.</em> 2019;34(5):695–700 (<a href="https://doi.org/10.1002/ncp.10211" target="_blank" rel="noopener">doi</a>); Chey WD, et al. ACG clinical guideline: treatment of Helicobacter pylori infection. <em>Am J Gastroenterol.</em> 2024;119(9):1730–1753 (<a href="https://doi.org/10.14309/ajg.0000000000002968" target="_blank" rel="noopener">doi</a>). Coverage and prices (Ontario / LifeLabs): Genaissance Longevity &amp; Wellness Guide, Blood Tests page (LifeLabs prices); Ontario <em>Schedule of Benefits for Laboratory Services</em>, effective April 1, 2026 (<a href="https://www.ontario.ca/files/2026-04/moh-ohip-schedule-of-benefits-laboratory-services-2026-04-01.pdf" target="_blank" rel="noopener">PDF</a>); Ministry of Health <a href="https://www.ontario.ca/document/ohip-infobulletins-2026/bulletin-260310-update-2026-27-schedule-benefits-laboratory" target="_blank" rel="noopener">INFOBulletin 260310</a>.</p>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 9 -->
   <section id="en-9">
-    <div class="sec-head"><span class="sec-num">9</span><h2>Pregnancy and anesthesia</h2></div>
+    <div class="sec-head"><span class="sec-num">13</span><h2>Pregnancy and anesthesia</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>hEDS is not a reason to avoid pregnancy. Most pregnancies go well with planning. Some women have faster labour, early waters breaking, or more joint pain as the pregnancy goes on. It is also worth telling your dentist and anesthetist that you have hEDS, because local anesthetics sometimes work less well, which is easily managed once they know.</p>
@@ -711,11 +753,13 @@
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optional</span>Pelvic floor and antenatal physiotherapy for hypermobility-related pelvic girdle pain.</span></li>
     </ul>
     <p>Obstetric risk in hEDS is generally lower and more manageable than in vascular EDS, where pregnancy carries serious vascular and uterine rupture risk. This distinction reinforces the importance of confirming subtype before counselling.</p>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 10 -->
   <section id="en-10">
-    <div class="sec-head"><span class="sec-num">10</span><h2>Genetic counselling and family</h2></div>
+    <div class="sec-head"><span class="sec-num">14</span><h2>Genetic counselling and family</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>hEDS runs in families. In practice we often see it passed from one generation to the next in a pattern that looks autosomal dominant, so a parent with hEDS has roughly a 1 in 2 chance of a child inheriting the tendency. But the biology underneath is more complex than one gene: many small genetic factors add up, which is why no single gene shows on a test and why relatives can be affected very differently, some barely, some severely. Because of this, we cannot predict how strongly a child will be affected, and there is no test to confirm hEDS or to test family members for it.</p>
@@ -726,11 +770,13 @@
       <li><i class="ti ti-circle-check"></i><span><span class="ck-label routine">Routine</span>Offer molecular testing (EDS/aortopathy panel) when the presentation is atypical, to exclude vascular EDS, classical EDS, Marfan, and Loeys–Dietz, which are testable and carry different risks.</span></li>
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optional</span>Reproductive counselling. Because there is no identified gene, prenatal and pre-implantation genetic testing are not available for hEDS itself, only for excludable testable subtypes if found.</span></li>
     </ul>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 11 -->
   <section id="en-11">
-    <div class="sec-head"><span class="sec-num">11</span><h2>Lifestyle, nutrition, and a functional-medicine approach</h2></div>
+    <div class="sec-head"><span class="sec-num">15</span><h2>Lifestyle, nutrition, and a functional-medicine approach</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>Daily habits do a lot of the work in hEDS. There is no single "EDS diet" that cures the condition, but the way you eat, hydrate, sleep, and move changes how you feel week to week. The approach here is systems-based: instead of treating each symptom in isolation, we look at the systems underneath, your gut, your nervous system, inflammation, and nutrient status, and support each one where there is a reasonable basis to do so. The goal is to give your connective tissue, muscles, and energy systems the raw materials and the calm they need to work better.</p>
@@ -769,11 +815,13 @@
       <div class="yt-grid"><div class="yt-card" data-yt="RpYmDvWp9KU"><button class="yt-thumb" type="button" aria-label="Play video: Diet, Supplements, and Nutrition - Dr. Heidi Collins - 2022"><img src="https://i.ytimg.com/vi/RpYmDvWp9KU/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"></span></button><div class="yt-meta"><span class="yt-label">Latest talk (2022 Global Learning Conference, posted 1 Nov 2023)</span><a class="yt-title" href="https://www.youtube.com/watch?v=RpYmDvWp9KU" target="_blank" rel="noopener">Diet, Supplements, and Nutrition - Dr. Heidi Collins - 2022</a><span class="yt-channel">The Ehlers-Danlos Society</span><span class="yt-url">https://www.youtube.com/watch?v=RpYmDvWp9KU</span></div></div><div class="yt-card" data-yt="pEfuB-UWRZM"><button class="yt-thumb" type="button" aria-label="Play video: Diet and Supplements - Dr. Heidi Collins"><img src="https://i.ytimg.com/vi/pEfuB-UWRZM/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"></span></button><div class="yt-meta"><span class="yt-label">Earlier talk (posted 17 Dec 2019)</span><a class="yt-title" href="https://www.youtube.com/watch?v=pEfuB-UWRZM" target="_blank" rel="noopener">Diet and Supplements - Dr. Heidi Collins</a><span class="yt-channel">The Ehlers-Danlos Society</span><span class="yt-url">https://www.youtube.com/watch?v=pEfuB-UWRZM</span></div></div></div>
     </div>
 
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 12 -->
   <section id="en-12">
-    <div class="sec-head"><span class="sec-num">12</span><h2>Emerging and investigational</h2></div>
+    <div class="sec-head"><span class="sec-num">16</span><h2>Emerging and investigational</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>For you</div>
       <p>Some newer approaches are being studied for hEDS symptoms. They are promising but not yet proven, so think of them as add-ons to try alongside the established treatments, not replacements for them. Talk to your doctor before spending money on devices or therapies marketed online.</p>
@@ -782,14 +830,16 @@
       <div class="etag"><i class="ti ti-flask-2"></i>Investigational — trial / adjunct evidence only</div>
       <p><strong>Vagus nerve stimulation (VNS).</strong> Non-invasive auricular VNS is being studied for chronic pain and inflammation via the cholinergic anti-inflammatory pathway, and for autonomic balance in dysautonomia. Early signals are of interest but evidence specific to hEDS is limited. Reasonable as an adjunct in motivated patients; not a substitute for first-line care.</p>
       <p><strong>Whole-body vibration (WBV) platforms.</strong> Studied as an adjunct for bone density and balance by mimicking weight-bearing load. Trial results are mixed and modest. May complement, but not replace, exercise, vitamin D/calcium, and standard osteoporosis therapy.</p>
-      <p><strong>Revised diagnostic criteria.</strong> The anticipated hEDS/HSD criteria update is expected to broaden joint assessment and formally incorporate systemic comorbidities. This may reclassify some current HSD patients and refine the phenotype.</p>
+      <p><strong>Revised diagnostic criteria.</strong> Updated diagnostic criteria for the combined hEDS/HSD group are scheduled for publication in March/April 2027 (see Diagnostic criteria, above). Until then, the 2017 criteria remain in use.</p>
       <p><strong>Gene discovery.</strong> The HEDGE study and recent GWAS meta-analyses are beginning to define the polygenic architecture of hEDS, with early candidate loci near <em>ACKR3</em>, <em>SLC39A13</em>, <em>KLK15</em>, and <em>PSMC3</em>. These are research findings, not yet clinical tests, but they point toward future molecular subtyping and, eventually, the possibility of a genetic test or polygenic risk tool. Watch this space over the next few years.</p>
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 13 -->
   <section id="en-13">
-    <div class="sec-head"><span class="sec-num">13</span><h2>Summary of recommendations</h2></div>
+    <div class="sec-head"><span class="sec-num">17</span><h2>Summary of recommendations</h2></div>
     <div class="cardgrid">
       <div class="scard">
         <h4><i class="ti ti-stretching"></i>Musculoskeletal</h4>
@@ -860,11 +910,13 @@
       <div class="ctag"><i class="ti ti-checklist"></i>Cross-cutting</div>
       The two interventions that change long-term outcomes most are consistent, EDS-aware physiotherapy and the recognition and treatment of comorbidities (POTS, MCAS, GI, mood). Confirm the subtype first: excluding vascular EDS, Marfan, and Loeys–Dietz is the safety-critical step that everything else depends on.
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- patient resources -->
   <section id="en-resources">
-    <div class="sec-head"><span class="sec-num"><i class="ti ti-heart-handshake"></i></span><h2>Clinics &amp; resources for patients</h2></div>
+    <div class="sec-head"><span class="sec-num">18</span><h2>Clinics &amp; resources for patients</h2></div>
     <ul class="checklist ui">
       <li><i class="ti ti-map-pin"></i><span><strong>MEND-CO Physiotherapy</strong> (Toronto, ON; in person and virtual): a multidisciplinary team of Registered Physiotherapists and Dietitians focused on Hypermobility Spectrum Disorders and Ehlers-Danlos syndromes; no confirmed diagnosis needed. <a href="https://www.mend-cophysiotherapy.ca/" target="_blank" rel="noopener">Website</a> · <a href="https://mendcophysiotherapy.noterro.com/" target="_blank" rel="noopener">Book online (in person or telehealth)</a> · Founder: <a href="https://www.linkedin.com/in/laura-lopez-hernandez-b312b43b1/" target="_blank" rel="noopener">Laura Lopez Hernandez</a></span></li>
       <li><i class="ti ti-map-pin"></i><span><strong>GTA Spine</strong> (Mississauga, ON; 600 Burnhamthorpe Rd W): physiotherapy and chiropractic clinic offering physiotherapy, chiropractic care, massage therapy, acupuncture, custom orthotics, focused shockwave therapy, and athletic training. A Genaissance referral partner. <a href="https://www.gtaspine.com/" target="_blank" rel="noopener">gtaspine.com</a></span></li>
@@ -873,11 +925,13 @@
       <li><i class="ti ti-map-pin"></i><span><strong>EDS Canada Foundation</strong>: Canadian charity for people with EDS/HSD and chronic pain, offering support services, virtual drop-ins, and education. <a href="https://edscanada.org/" target="_blank" rel="noopener">edscanada.org</a></span></li>
       <li><i class="ti ti-map-pin"></i><span><strong>The Ehlers-Danlos Society</strong>: international patient and research organization with education, support groups, and a healthcare professionals directory. <a href="https://www.ehlers-danlos.com/" target="_blank" rel="noopener">ehlers-danlos.com</a> · <a href="https://www.ehlers-danlos.com/healthcare-professionals-directory/" target="_blank" rel="noopener">Find a professional</a></span></li>
     </ul>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <!-- 14 -->
   <section id="en-14">
-    <div class="sec-head"><span class="sec-num">14</span><h2>References</h2></div>
+    <div class="sec-head"><span class="sec-num">19</span><h2>References</h2></div>
     <ol class="refs ui">
       <li>Malfait F, Francomano C, Byers P, et al. The 2017 international classification of the Ehlers–Danlos syndromes. <em>Am J Med Genet C Semin Med Genet.</em> 2017;175(1):8–26.</li>
       <li>Tinkle B, Castori M, Berglund B, et al. Hypermobile Ehlers–Danlos syndrome (a.k.a. Ehlers–Danlos syndrome Type III and Ehlers–Danlos syndrome hypermobility type): Clinical description and natural history. <em>Am J Med Genet C Semin Med Genet.</em> 2017;175(1):48–69.</li>
@@ -896,7 +950,13 @@
       <li>Hakim A. Hypermobile Ehlers-Danlos Syndrome. In: Adam MP, et al., eds. <em>GeneReviews®</em>. University of Washington, Seattle; 2004, updated 22 Feb 2024. <a href="https://www.ncbi.nlm.nih.gov/books/NBK1279/" target="_blank" rel="noopener">NBK1279</a>.</li>
       <li>Gensemer C, Petrucci T, Beck T, et al. KLK15 alters connective tissues in hypermobile Ehlers-Danlos syndrome. <em>iScience.</em> 2025;28(9):113343. <a href="https://doi.org/10.1016/j.isci.2025.113343" target="_blank" rel="noopener">doi:10.1016/j.isci.2025.113343</a>.</li>
       <li>Forghani I, See J, et al. Hypermobile Ehlers–Danlos syndrome: diagnostic challenges and the role of genetic testing. <em>Genes (Basel).</em> 2025;16(5):530.</li>
+      <li>Mendoza-Londono R, Bloom L, Bowen J, et al. The Road to 2026 Steering Committee: Review of the Ehlers–Danlos syndromes and hypermobility spectrum disorders, and rationale for classification and nomenclature recommendations. <em>Am J Med Genet C Semin Med Genet.</em> Published online December 2, 2026. <a href="https://doi.org/10.1002/ajmg.c.70056" target="_blank" rel="noopener">doi:10.1002/ajmg.c.70056</a></li>
+      <li>The Ehlers–Danlos Society. Understanding the changes to EDS and HSD (updated December 2, 2026). <a href="https://www.ehlers-danlos.com/understanding-the-changes-to-eds-and-hsd/" target="_blank" rel="noopener">ehlers-danlos.com</a></li>
+      <li>The Ehlers–Danlos Society. How does this impact diagnosis? (updated December 2, 2026). <a href="https://www.ehlers-danlos.com/understanding-the-changes-to-eds-and-hsd/how-does-this-impact-diagnosis/" target="_blank" rel="noopener">ehlers-danlos.com</a></li>
+      <li>The Ehlers–Danlos Society. The Road to 2026: FAQs (hEDS/HSD Criteria Review Study). <a href="https://www.ehlers-danlos.com/road-to-2026/faqs/" target="_blank" rel="noopener">ehlers-danlos.com</a></li>
     </ol>
+  
+    <p class="backtop ui"><a href="#top">↑ Back to top</a></p>
   </section>
 
   <div class="footnote ui">
@@ -926,7 +986,7 @@
       <span class="chip"><i class="ti ti-dna-2"></i>Trouble du tissu conjonctif</span>
       <span class="chip"><i class="ti ti-sitemap"></i>Génétiquement complexe / probablement polygénique</span>
       <span class="chip"><i class="ti ti-flask"></i>Aucun test génétique confirmatoire</span>
-      <span class="chip"><i class="ti ti-calendar-stats"></i>Critères 2017 (révision attendue)</span>
+      <span class="chip"><i class="ti ti-calendar-stats"></i>Critères 2017 (mise à jour prévue en 2027)</span>
     </div>
 
     <div class="legend ui">
@@ -935,30 +995,34 @@
     </div>
   </header>
 
-  <nav class="toc ui">
-    <h2>Dans ce protocole</h2>
+  <nav class="toc ui" id="fr-toc">
+    <h2>Table des matières</h2>
     <ol>
-      <li><span class="n">1</span><a href="#fr-1">Comprendre le SEDh</a></li>
-      <li><span class="n">2</span><a href="#fr-2">Risque et fardeau par domaine</a></li>
-      <li><span class="n">3</span><a href="#fr-3">Stabilité articulaire et système musculosquelettique</a></li>
-      <li><span class="n">4</span><a href="#fr-4">Prise en charge de la douleur</a></li>
-      <li><span class="n">5</span><a href="#fr-5">Santé osseuse et ostéoporose</a></li>
-      <li><span class="n">6</span><a href="#fr-6">Surveillance cardiovasculaire</a></li>
-      <li><span class="n">7</span><a href="#fr-7">Fonction autonome et SThPO</a></li>
-      <li><span class="n"><i class="ti ti-moon"></i></span><a href="#fr-sleep">Sommeil</a></li>
-      <li><span class="n">8</span><a href="#fr-8">Troubles digestifs et mastocytaires</a></li>
-      <li><span class="n">9</span><a href="#fr-9">Grossesse et anesthésie</a></li>
-      <li><span class="n">10</span><a href="#fr-10">Conseil génétique et famille</a></li>
-      <li><span class="n">11</span><a href="#fr-11">Mode de vie, nutrition et autogestion</a></li>
-      <li><span class="n">12</span><a href="#fr-12">Approches émergentes et expérimentales</a></li>
-      <li><span class="n">13</span><a href="#fr-13">Résumé des recommandations</a></li>
-      <li><span class="n">14</span><a href="#fr-14">Références</a></li>
+      <li><span class="n">1</span><span><a href="#fr-1">Comprendre le SED hypermobile et les critères diagnostiques</a><br><a class="sub" href="#fr-criteria">Critères diagnostiques et mise à jour 2026</a></span></li>
+      <li><span class="n">2</span><span><a href="#fr-2">Risque et fardeau par domaine</a></span></li>
+      <li><span class="n">3</span><span><a href="#fr-3">Stabilité articulaire et système musculosquelettique</a></span></li>
+      <li><span class="n">4</span><span><a href="#fr-cci">Instabilité cervicale (craniocervicale et atlanto-axiale)</a></span></li>
+      <li><span class="n">5</span><span><a href="#fr-4">Prise en charge de la douleur</a></span></li>
+      <li><span class="n">6</span><span><a href="#fr-rlt">Luminothérapie rouge (photobiomodulation)</a></span></li>
+      <li><span class="n">7</span><span><a href="#fr-5">Santé osseuse et ostéoporose</a></span></li>
+      <li><span class="n">8</span><span><a href="#fr-6">Surveillance cardiovasculaire</a></span></li>
+      <li><span class="n">9</span><span><a href="#fr-7">Fonction autonome et SThPO</a></span></li>
+      <li><span class="n">10</span><span><a href="#fr-sleep">Sommeil</a></span></li>
+      <li><span class="n">11</span><span><a href="#fr-8">Troubles digestifs et mastocytaires</a></span></li>
+      <li><span class="n">12</span><span><a href="#fr-blood">Bilan sanguin recommandé</a></span></li>
+      <li><span class="n">13</span><span><a href="#fr-9">Grossesse et anesthésie</a></span></li>
+      <li><span class="n">14</span><span><a href="#fr-10">Conseil génétique et famille</a></span></li>
+      <li><span class="n">15</span><span><a href="#fr-11">Mode de vie, nutrition et autogestion</a></span></li>
+      <li><span class="n">16</span><span><a href="#fr-12">Approches émergentes et expérimentales</a></span></li>
+      <li><span class="n">17</span><span><a href="#fr-13">Résumé des recommandations</a></span></li>
+      <li><span class="n">18</span><span><a href="#fr-resources">Cliniques et ressources pour les patients</a></span></li>
+      <li><span class="n">19</span><span><a href="#fr-14">Références</a></span></li>
     </ol>
   </nav>
 
   <!-- 1 -->
   <section id="fr-1">
-    <div class="sec-head"><span class="sec-num">1</span><h2>Comprendre le SED hypermobile</h2></div>
+    <div class="sec-head"><span class="sec-num">1</span><h2>Comprendre le SED hypermobile et les critères diagnostiques</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Le SED hypermobile est un trouble du tissu conjonctif. Le tissu conjonctif est la matière qui tient ensemble vos articulations, votre peau et vos vaisseaux sanguins et qui leur donne du soutien. Dans le SEDh, ce tissu est plus élastique et moins solide que la normale. Les signes les plus fréquents sont des articulations lâches qui vont trop loin ou se déboîtent, une peau douce ou veloutée, des ecchymoses faciles et une douleur chronique.</p>
@@ -967,6 +1031,7 @@
       <p>Vous entendrez peut-être aussi le terme trouble du spectre de l'hypermobilité, ou TSH. Il s'applique aux personnes dont les articulations hypermobiles causent de vrais symptômes mais qui ne cochent pas toutes les cases de la liste du SEDh. Le TSH n'est pas une condition plus légère ou moins réelle. Les symptômes et leur impact peuvent être tout aussi importants, et les soins sont les mêmes. Les deux étiquettes indiquent surtout comment les constats s'alignent, et non à quel point vous êtes touché. Tout ce qui est dans ce guide s'applique au SEDh et au TSH, sauf indication contraire.</p>
     </div>
     <p>Le SED hypermobile est l'un des 14 sous-types reconnus du syndrome d'Ehlers–Danlos et de loin le plus fréquent, tout en demeurant le seul sous-type sans gène causal identifié ni test moléculaire confirmatoire disponible. Il se situe sur un continuum clinique avec le trouble du spectre de l'hypermobilité (TSH), qui désigne une hypermobilité articulaire symptomatique ne satisfaisant pas tous les critères du SEDh. La prise en charge est essentiellement identique pour le SEDh et le TSH, et ce protocole s'applique aux deux sauf si une section indique le contraire.</p>
+    <div class="subhead" id="fr-criteria"><h3>Critères diagnostiques</h3><span class="riskpill low">Critères 2017 en usage</span></div>
     <p>Le diagnostic suit actuellement la Classification internationale 2017 des syndromes d'Ehlers–Danlos. Elle exige les trois critères : (1) hypermobilité articulaire généralisée selon le score de Beighton ajusté pour l'âge et le sexe (après la puberté ≥5/9; ≥4/9 après 50 ans); (2) au moins deux des éléments suivants : caractéristique A (≥5 manifestations systémiques du tissu conjonctif), caractéristique B (parent au premier degré satisfaisant indépendamment les critères) et caractéristique C (complications musculosquelettiques); et (3) exclusion des diagnostics alternatifs, dont d'autres troubles héréditaires du tissu conjonctif et, de façon cruciale, le SED vasculaire et classique, le syndrome de Marfan et le syndrome de Loeys–Dietz.</p>
     <div class="callout">
       <div class="ctag"><i class="ti ti-alert-triangle"></i>Priorité diagnostique</div>
@@ -978,7 +1043,12 @@
       <div class="ctag"><i class="ti ti-equal"></i>Le TSH n'est pas un diagnostic mineur</div>
       Le TSH et le SEDh se prennent en charge de la même façon, et le fardeau symptomatique du TSH peut égaler ou dépasser celui du SEDh. La distinction est une classification de la façon dont le phénotype correspond aux critères, et non une mesure de gravité ou de légitimité. Les patients peuvent aussi passer d'une catégorie à l'autre avec le temps, à mesure que des caractéristiques apparaissent ou sont documentées. Dans tout ce protocole, chaque recommandation de surveillance et de prise en charge s'applique au SEDh et au TSH, sauf indication explicite. La même priorité d'exclusion diagnostique s'applique : écarter le SED vasculaire, le Marfan et le Loeys–Dietz dans le TSH comme dans le SEDh en présence de signaux d'alarme.
     </div>
-    <p>Une révision des critères diagnostiques est attendue, l'étude internationale de révision des critères SEDh/TSH de la Ehlers–Danlos Society devant publier ses résultats. Les changements anticipés comprennent une évaluation articulaire plus large que le score de Beighton et une intégration plus formelle des comorbidités systémiques comme la dysautonomie et la dysfonction digestive, ce qui pourrait aussi déplacer la frontière entre le SEDh et le TSH. Jusqu'à publication, les critères 2017 demeurent la norme.</p>
+    <div class="callout" id="fr-criteria-status">
+      <div class="ctag"><i class="ti ti-calendar-stats"></i>Statut des critères diagnostiques (au 3 décembre 2026)</div>
+      <p style="margin:0 0 9px;">Les critères 2017 ci-dessus demeurent les critères actuels du SEDh. Une version révisée n’a pas encore été publiée. Le 2 décembre 2026, le Consortium international sur les syndromes d’Ehlers–Danlos et les troubles du spectre de l’hypermobilité a publié une classification révisée des SED (Mendoza-Londono et coll.).<sup>18</sup> Elle recommande de traiter le SEDh et le TSH comme un seul groupe clinique, qui serait nommé trouble du spectre de l’hypermobilité (TSH) une fois les critères mis à jour publiés, et ne classe plus le SEDh comme un type de SED.<sup>18,19</sup> Les critères diagnostiques mis à jour pour ce groupe combiné doivent paraître en mars/avril 2027.<sup>20</sup></p>
+      <p style="margin:0 0 9px;"><strong>Ce que cela signifie maintenant.</strong> Pour les nouveaux patients, les cliniciens sont invités à continuer d’utiliser les cadres diagnostiques actuels, dont les critères SEDh 2017, jusqu’à la publication du cadre 2027 mis à jour.<sup>20</sup> Le comité directeur précise que ce changement de classification ne doit pas être interprété comme invalidant les diagnostics existants.<sup>20</sup></p>
+      <p style="margin:0;"><strong>Ce qui n’est pas définitif.</strong> L’étude de révision des critères SEDh/TSH de la Ehlers–Danlos Society met à l’essai une évaluation élargie de l’hypermobilité à quatre articulations, en plus du score de Beighton, ainsi qu’un modèle diagnostique révisé proposé, en pratique clinique réelle.<sup>21</sup> Les recommandations finales n’ont pas été publiées; aucun de ces éléments ne doit donc être utilisé comme critère diagnostique pour le moment.</p>
+    </div>
 
     <div class="infobox">
       <div class="itag"><i class="ti ti-list-check"></i>Selon GeneReviews : critères diagnostiques 2017 du SEDh</div>
@@ -1062,6 +1132,8 @@
       <p>Il n'existe pas de test génétique clinique qui confirme ou exclut le SEDh. Le séquençage reste utile, mais dans un autre but : <strong>exclure les troubles du tissu conjonctif testables qui imitent le SEDh</strong> et comportent un risque plus élevé. Un panel normal n'écarte pas le SEDh; il écarte les alternatives plus dangereuses.</p>
       <p>Les gènes candidats ci-dessus (<em>ACKR3</em>, <em>SLC39A13</em>, <em>KLK15</em>, <em>PSMC3</em>) sont des résultats de recherche, et non des tests cliniques validés. Ils ne doivent pas être demandés ni interprétés comme diagnostiques du SEDh, et les scores de risque polygénique pour le SEDh ne sont pas encore exploitables en clinique.</p>
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 <div class="pathway-box" data-added="pathway-fig" style="margin:22px 0;padding:16px 18px;background:#eef6fb;border:1px solid #9cd0ef;border-left:4px solid #0083d0;border-radius:10px;break-inside:avoid-page;"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#005f9e;margin-bottom:6px;">Comment fonctionne cette voie</div><p style="margin:6px 0;">Le collagène est la principale protéine qui donne leur solidité à la peau, aux articulations, aux ligaments et aux vaisseaux. Des cellules appelées fibroblastes fabriquent des chaînes de collagène qui s’enroulent et se relient en fibres solides. Dans les syndromes d’Ehlers-Danlos, une variation d’un gène du collagène ou d’une enzyme qui le transforme rend les fibres plus faibles ou désorganisées : les tissus s’étirent, marquent ou se déchirent plus facilement. Pour le SED hypermobile, le ou les gènes ne sont pas encore connus.</p><figure style="margin:12px 0 6px;break-inside:avoid;page-break-inside:avoid;"><img src="images/pathways/collagen-fr.png" alt="Illustration du fonctionnement normal (en haut) et de ce qui se passe dans la condition (en bas)." style="width:100%;height:auto;border-radius:12px;background:#fff;" loading="lazy"></figure><p style="margin:6px 0 0;font-size:13px;">Sources : Malfait F, et al. <em>Nat Rev Dis Primers</em> 2020;6:64 (<a href="https://pubmed.ncbi.nlm.nih.gov/32732924/" target="_blank" rel="noopener">PubMed</a>).</p></div>
 
@@ -1089,6 +1161,8 @@
       </table>
     </div>
     <p>Les niveaux reflètent la fréquence et le poids clinique habituels de chaque domaine dans le SEDh et le TSH, et non un modèle de risque validé et stratifié par gène (il n'en existe pas, aucun gène unique n'étant connu). Ils sont offerts comme guide pratique de surveillance et s'appliquent aux deux conditions.</p>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 3 -->
@@ -1112,11 +1186,13 @@
       <div class="ctag"><i class="ti ti-bulb"></i>Point pratique</div>
       Établir les attentes tôt. Les programmes de renforcement dans l'hypermobilité sont lents et exigent des mois de constance avant d'apporter un bénéfice. Les patients les abandonnent souvent après les premières poussées. Présenter les poussées comme attendues et ajuster la charge, plutôt que d'arrêter, est l'une des choses les plus utiles à faire au suivi.
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- CCI -->
   <section id="fr-cci">
-    <div class="sec-head"><span class="sec-num"><i class="ti ti-bone"></i></span><h2>Instabilité cervicale (craniocervicale et atlanto-axiale)</h2></div>
+    <div class="sec-head"><span class="sec-num">4</span><h2>Instabilité cervicale (craniocervicale et atlanto-axiale)</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Les ligaments qui maintiennent le crâne sur le haut de la colonne, et les deux premières vertèbres du cou entre elles, peuvent être lâches dans le SED. Chez un petit nombre de personnes, cela permet trop de mouvement en haut du cou : on parle d'instabilité craniocervicale (ICC) ou d'instabilité atlanto-axiale (IAA). Elle peut causer des maux de tête à l'arrière de la tête, des douleurs au cou, des étourdissements et d'autres symptômes, souvent pires en position debout ou lors des mouvements du cou.</p>
@@ -1158,11 +1234,13 @@
       <li>Bloom AR, Biggins JB, Brodbelt A, et al. Surgical screening protocol for craniocervical instability secondary to Ehlers–Danlos syndrome and other connective tissue disorders: analysis of a 347 patient case series. <em>Neurosurg Rev.</em> 2026;49:270. <a href="https://doi.org/10.1007/s10143-026-04195-z" target="_blank" rel="noopener">doi:10.1007/s10143-026-04195-z</a></li>
       <li>Lee C, Sutherland S, Chopra P. Craniocervical instability after inadvertent neck hyperextension in Ehlers–Danlos syndrome: a retrospective case series. <em>BMC Neurol.</em> 2026;26:291. <a href="https://doi.org/10.1186/s12883-026-04801-z" target="_blank" rel="noopener">doi:10.1186/s12883-026-04801-z</a></li>
     </ol>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 4 -->
   <section id="fr-4">
-    <div class="sec-head"><span class="sec-num">4</span><h2>Prise en charge de la douleur</h2></div>
+    <div class="sec-head"><span class="sec-num">5</span><h2>Prise en charge de la douleur</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>La douleur dans le SEDh provient d'articulations instables, de petites blessures répétées et de muscles qui travaillent sans cesse pour tout tenir en place. Avec le temps, le système nerveux peut aussi devenir plus sensible à la douleur. Comme les causes sont multiples, les soins combinent habituellement plusieurs approches plutôt qu'une seule.</p>
@@ -1185,13 +1263,15 @@
     <div class="infobox">
       <div class="itag"><i class="ti ti-device-watch"></i>Appareils et soutiens d'appoint</div>
       <p><strong>Orthèses et soutiens externes.</strong> Les orthèses articulaires, attelles annulaires, soutiens cervicaux souples et vêtements de compression peuvent améliorer la proprioception, réduire les subluxations et limiter la tension musculaire à l'effort. Ce sont des appoints à un programme de renforcement et de proprioception, et non un remplacement; il faut éviter une dépendance prolongée à une orthèse rigide pour prévenir le déconditionnement. Un ergothérapeute ou un physiothérapeute peut ajuster et individualiser ces soutiens. Certains patients apprécient le <a href="https://bodybraid.com/discount/SHUEN5" target="_blank" rel="noopener">BodyBraid</a>, une bande élastique sans latex qui offre un renforcement externe doux le long des lignes de soutien en spirale du corps. Comme elle ajoute de la résistance sans limiter l'amplitude de mouvement, elle peut affiner la sensation de position des articulations, stabiliser la posture et réduire la tension et la fatigue liées au maintien d'articulations instables (<a href="https://bodybraid.com/discount/SHUEN5" target="_blank" rel="noopener">lien de rabais</a>). Les données se limitent à l'expérience des patients et non à des essais; à utiliser en complément du renforcement, jamais à sa place.</p>
-      <p><strong>Stimulation vagale non invasive.</strong> La stimulation vagale auriculaire transcutanée a été étudiée pour l'équilibre autonome et la modulation de la douleur dans de petits essais (voir section 12 pour les réserves sur les données). Les données demeurent préliminaires; elle peut être envisagée comme appoint chez des patients motivés, mais n'est pas un traitement établi. Pour les patients qui souhaitent l'essayer, le <a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">Nurosym (Nuropod)</a> est un appareil portable à pince d'oreille (<a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">lien de parrainage et de rabais</a>). Comme le SEDh s'accompagne souvent de dysautonomie, de mauvais sommeil, de fatigue et de douleur, le bénéfice possible est un meilleur équilibre autonome (l'état « repos et digestion »), ce qui peut atténuer les palpitations, les étourdissements et la fatigue. Voici une courte vidéo sur <a href="https://www.youtube.com/watch?v=tUMahnLsF2c" target="_blank" rel="noopener">l'utilisation du Nurosym</a>, ainsi que des <a href="https://docsend.com/view/s/daq3n9p6tc7tvrvv" target="_blank" rel="noopener">ressources utiles</a>.</p>
+      <p><strong>Stimulation vagale non invasive.</strong> La stimulation vagale auriculaire transcutanée a été étudiée pour l'équilibre autonome et la modulation de la douleur dans de petits essais (voir section 16 pour les réserves sur les données). Les données demeurent préliminaires; elle peut être envisagée comme appoint chez des patients motivés, mais n'est pas un traitement établi. Pour les patients qui souhaitent l'essayer, le <a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">Nurosym (Nuropod)</a> est un appareil portable à pince d'oreille (<a href="https://nuropod.com?sca_ref=10434358.acL1uJfcZe" target="_blank" rel="noopener">lien de parrainage et de rabais</a>). Comme le SEDh s'accompagne souvent de dysautonomie, de mauvais sommeil, de fatigue et de douleur, le bénéfice possible est un meilleur équilibre autonome (l'état « repos et digestion »), ce qui peut atténuer les palpitations, les étourdissements et la fatigue. Voici une courte vidéo sur <a href="https://www.youtube.com/watch?v=tUMahnLsF2c" target="_blank" rel="noopener">l'utilisation du Nurosym</a>, ainsi que des <a href="https://docsend.com/view/s/daq3n9p6tc7tvrvv" target="_blank" rel="noopener">ressources utiles</a>.</p>
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- red light therapy -->
   <section id="fr-rlt">
-    <div class="sec-head"><span class="sec-num"><i class="ti ti-bulb"></i></span><h2>Luminothérapie rouge (photobiomodulation)</h2></div>
+    <div class="sec-head"><span class="sec-num">6</span><h2>Luminothérapie rouge (photobiomodulation)</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>La luminothérapie rouge, aussi appelée photobiomodulation, consiste à exposer la peau à une lumière rouge ou proche infrarouge de faible puissance. Elle ne chauffe pas et ne brûle pas les tissus. La lumière est absorbée par les « centrales énergétiques » des cellules (les mitochondries), et des études en laboratoire et chez l'animal montrent qu'elle peut calmer l'inflammation. Certaines personnes l'utilisent pour les douleurs articulaires, la fatigue ou le sommeil. C'est un appoint à faible risque qui peut valoir la peine d'être essayé, mais il n'a pas été étudié spécifiquement dans le SEDh.</p>
@@ -1218,11 +1298,13 @@
       <li>Zhao J, Tian Y, Nie J, Xu J, Liu D. Red light and the sleep quality and endurance performance of Chinese female basketball players. <em>J Athl Train.</em> 2012;47(6):673–678. <a href="https://pubmed.ncbi.nlm.nih.gov/23182016/" target="_blank" rel="noopener">PMID 23182016</a></li>
       <li>Vital de Azevedo WM, de Souza K, Defante ML, et al. Photobiomodulation and sleep quality: systematic review and meta-analysis. <em>Lasers Med Sci.</em> 2026;41(1):122. <a href="https://pubmed.ncbi.nlm.nih.gov/42322437/" target="_blank" rel="noopener">PMID 42322437</a></li>
     </ol>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 5 -->
   <section id="fr-5">
-    <div class="sec-head"><span class="sec-num">5</span><h2>Santé osseuse et ostéoporose</h2></div>
+    <div class="sec-head"><span class="sec-num">7</span><h2>Santé osseuse et ostéoporose</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Les personnes atteintes de SEDh sont plus susceptibles d'avoir une densité osseuse plus faible. Cela s'explique en partie parce que la douleur et l'instabilité articulaire rendent plus difficile le maintien d'une activité et des exercices en mise en charge qui gardent les os solides. Les glissades et les chutes fréquentes ajoutent aussi un risque de fracture. La bonne nouvelle : la santé osseuse répond bien à l'exercice, à la vitamine D, au calcium et au dépistage précoce.</p>
@@ -1238,13 +1320,15 @@
     <p>Les données reliant le SEDh à une densité minérale osseuse réduite sont observationnelles et probablement multifactorielles (effets du tissu conjonctif sur la matrice osseuse, déconditionnement, réduction de la mise en charge). Traitez la santé osseuse comme chez tout patient à facteurs de risque élevés, avec un seuil plus bas pour une DXA de base vu les limitations d'activité qu'impose le SEDh.</p>
     <div class="infobox">
       <div class="itag"><i class="ti ti-vibrate"></i>Option de vibration de faible intensité</div>
-      <p>La vibration corps entier de faible intensité a été étudiée comme appoint pour la densité osseuse et l'équilibre, avec des résultats mitigés (voir section 12). Le signal étudié pour l'os est doux et de faible magnitude. La vibration de plus haute intensité des plateformes grand public bon marché est un stimulus différent et non étudié, qu'on ne peut présumer équivalent. Si elle est envisagée, c'est un appoint optionnel et non un substitut à l'exercice en mise en charge, à l'entraînement en résistance et aux mesures standard de santé osseuse.</p>
+      <p>La vibration corps entier de faible intensité a été étudiée comme appoint pour la densité osseuse et l'équilibre, avec des résultats mitigés (voir section 16). Le signal étudié pour l'os est doux et de faible magnitude. La vibration de plus haute intensité des plateformes grand public bon marché est un stimulus différent et non étudié, qu'on ne peut présumer équivalent. Si elle est envisagée, c'est un appoint optionnel et non un substitut à l'exercice en mise en charge, à l'entraînement en résistance et aux mesures standard de santé osseuse.</p>
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 6 -->
   <section id="fr-6">
-    <div class="sec-head"><span class="sec-num">6</span><h2>Surveillance cardiovasculaire</h2></div>
+    <div class="sec-head"><span class="sec-num">8</span><h2>Surveillance cardiovasculaire</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Contrairement à certaines autres formes de SED, le SEDh ne cause pas de problèmes artériels dangereux. Un petit nombre de personnes ont une racine aortique légèrement élargie ou une valve mitrale qui ne ferme pas parfaitement. Ces situations sont habituellement légères et stables. Une seule échographie du cœur au moment du diagnostic est l'examen standard.</p>
@@ -1258,11 +1342,13 @@
       <div class="ctag"><i class="ti ti-heartbeat"></i>Repère clinique</div>
       La dilatation de la racine aortique survient chez environ 2–3 % des patients SEDh et est typiquement légère et non évolutive, contrairement à l'aortopathie progressive du Marfan, du Loeys–Dietz et du SED vasculaire. Une racine aortique dilatée ou évolutive chez un patient présumé SEDh doit faire reconsidérer le diagnostic et mener à un test génétique d'un gène d'aortopathie.
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 7 -->
   <section id="fr-7">
-    <div class="sec-head"><span class="sec-num">7</span><h2>Fonction autonome et SThPO</h2></div>
+    <div class="sec-head"><span class="sec-num">9</span><h2>Fonction autonome et SThPO</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Beaucoup de personnes atteintes de SEDh ont des problèmes avec le système nerveux autonome, la partie qui contrôle le rythme cardiaque et la pression artérielle sans que vous y pensiez. La forme la plus fréquente est le SThPO (syndrome de tachycardie posturale orthostatique), où votre cœur s'emballe et vous vous sentez étourdi, faible ou épuisé en vous levant. Cela arrive parce que des vaisseaux élastiques laissent le sang s'accumuler dans les jambes. C'est inconfortable mais traitable, souvent sans médicament.</p>
@@ -1273,11 +1359,13 @@
       <li><i class="ti ti-circle-check"></i><span><span class="ck-label routine">Standard</span>Prise en charge de première ligne du SThPO : augmentation de l'apport en liquides (isotoniques) et en sel, vêtements de compression (taille haute à privilégier), réentraînement à l'exercice en position couchée/assise.</span></li>
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optionnel</span>Pharmacothérapie lorsque les mesures conservatrices sont insuffisantes : bêtabloquants, ivabradine, fludrocortisone ou midodrine, individualisée. Orienter vers un spécialiste en troubles autonomes pour les cas réfractaires.</span></li>
     </ul>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- sleep -->
   <section id="fr-sleep">
-    <div class="sec-head"><span class="sec-num"><i class="ti ti-moon"></i></span><h2>Sommeil</h2></div>
+    <div class="sec-head"><span class="sec-num">10</span><h2>Sommeil</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Beaucoup de personnes atteintes de SEDh ou de TSH ont du mal à s'endormir, à rester endormies, ou se réveillent sans se sentir reposées. La douleur, les articulations instables, un cœur qui s'emballe la nuit et la fatigue diurne peuvent nuire au sommeil, et un mauvais sommeil peut à son tour aggraver la douleur et la fatigue.</p>
@@ -1309,11 +1397,13 @@
       <li>Guilleminault C, Primeau M, Chiu HY, Yuen KM, Leger D, Metlaine A. Sleep-disordered breathing in Ehlers-Danlos syndrome: a genetic model of OSA. <em>Chest.</em> 2013;144(5):1503–1511. <a href="https://doi.org/10.1378/chest.13-0174" target="_blank" rel="noopener">doi:10.1378/chest.13-0174</a></li>
       <li>Kapur VK, Auckley DH, Chowdhuri S, et al. Clinical practice guideline for diagnostic testing for adult obstructive sleep apnea: an American Academy of Sleep Medicine clinical practice guideline. <em>J Clin Sleep Med.</em> 2017;13(3):479–504. <a href="https://doi.org/10.5664/jcsm.6506" target="_blank" rel="noopener">doi:10.5664/jcsm.6506</a></li>
     </ol>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 8 -->
   <section id="fr-8">
-    <div class="sec-head"><span class="sec-num">8</span><h2>Troubles digestifs et mastocytaires</h2></div>
+    <div class="sec-head"><span class="sec-num">11</span><h2>Troubles digestifs et mastocytaires</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Les symptômes d'estomac et d'intestin sont fréquents dans le SEDh : reflux, ballonnement, sensation d'être vite rassasié, constipation ou selles molles. Ce sont habituellement des problèmes de motilité du tube digestif plutôt que des dommages au tube digestif lui-même. Certaines personnes ont aussi des symptômes mastocytaires, où les cellules allergiques du corps sont hyperactives, causant bouffées, urticaire ou réactions alimentaires. Les deux se gèrent.</p>
@@ -1345,11 +1435,13 @@
       <div class="itag"><i class="ti ti-link"></i>Le « trio »</div>
       <p>Le SEDh, le SThPO et le SAMa coexistent bien plus que par hasard. Chez les patients ayant à la fois un SThPO et un SEDh, la prévalence rapportée du SAMa est nettement plus élevée que dans le SEDh sans SThPO. Le mécanisme commun proposé fait intervenir le tissu conjonctif, le système autonome et les mastocytes. En pratique : quand l'un est présent, dépistez les deux autres.</p>
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- bilan sanguin -->
   <section id="fr-blood">
-    <div class="sec-head"><span class="sec-num"><i class="ti ti-droplet"></i></span><h2>Bilan sanguin recommandé</h2></div>
+    <div class="sec-head"><span class="sec-num">12</span><h2>Bilan sanguin recommandé</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Aucune prise de sang ne permet de diagnostiquer le SED hypermobile. Le bilan sanguin sert à rechercher d’autres problèmes qui peuvent causer ou aggraver la fatigue, la douleur, les étourdissements ou les symptômes digestifs, comme un manque de fer ou de vitamines, un problème de thyroïde ou la maladie cœliaque. Certains tests ne sont nécessaires que si vous avez des symptômes précis.</p>
@@ -1390,11 +1482,13 @@
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optionnel</span><strong>Antigène de <em>H. pylori</em> dans les selles.</strong> <span class="cov pay">125 $ à vos frais</span> Un test de selles (et non une prise de sang) qui peut aider à rechercher <em>Helicobacter pylori</em>, une cause traitable de gastrite, d’ulcères et de dyspepsie, lorsque des symptômes digestifs ou un reflux — fréquents dans le SEDh — sont présents.</span></li>
     </ul>
     <p style="font-size:13px;">Sources : Malfait F, et al. <em>Am J Med Genet C.</em> 2017;175(1):8–26 (<a href="https://doi.org/10.1002/ajmg.c.31552" target="_blank" rel="noopener">doi</a>); Tinkle B, et al. <em>Am J Med Genet C.</em> 2017;175(1):48–69 (<a href="https://doi.org/10.1002/ajmg.c.31538" target="_blank" rel="noopener">doi</a>); Hakim A, et al. <em>Am J Med Genet C.</em> 2017;175(1):168–174 (<a href="https://doi.org/10.1002/ajmg.c.31543" target="_blank" rel="noopener">doi</a>); Raj SR, et al. Canadian Cardiovascular Society énoncé de position sur le SThPO. <em>Can J Cardiol.</em> 2020;36(3):357–372 (<a href="https://doi.org/10.1016/j.cjca.2019.12.024" target="_blank" rel="noopener">doi</a>); Rubio-Tapia A, et al. lignes directrices de l’ACG : maladie cœliaque. <em>Am J Gastroenterol.</em> 2023;118(1):59–76 (<a href="https://doi.org/10.14309/ajg.0000000000002075" target="_blank" rel="noopener">doi</a>); Valent P, et al. <em>Int Arch Allergy Immunol.</em> 2012;157(3):215–225 (<a href="https://doi.org/10.1159/000328760" target="_blank" rel="noopener">doi</a>); Pearson GJ, et al. lignes directrices 2021 de la SCC sur la dyslipidémie. <em>Can J Cardiol.</em> 2021;37(8):1129–1150 (<a href="https://doi.org/10.1016/j.cjca.2021.03.016" target="_blank" rel="noopener">doi</a>); Winkelman JW, et al. ligne directrice de l’AASM sur le syndrome des jambes sans repos. <em>J Clin Sleep Med.</em> 2025;21(1):137–152 (<a href="https://doi.org/10.5664/jcsm.11390" target="_blank" rel="noopener">doi</a>); Malinow MR, Bostom AG, Krauss RM. Homocyst(e)ine, diet, and cardiovascular diseases. <em>Circulation.</em> 1999;99(1):178–182 (<a href="https://doi.org/10.1161/01.cir.99.1.178" target="_blank" rel="noopener">doi</a>); The Lp-PLA2 Studies Collaboration. <em>Lancet.</em> 2010;375(9725):1536–1544 (<a href="https://doi.org/10.1016/S0140-6736(10)60319-4" target="_blank" rel="noopener">doi</a>); Padayatty SJ, Levine M. Vitamin C physiology. <em>Oral Dis.</em> 2016;22(6):463–493 (<a href="https://doi.org/10.1111/odi.12446" target="_blank" rel="noopener">doi</a>); Polcz AE, Barbul A. The role of vitamin A in wound healing. <em>Nutr Clin Pract.</em> 2019;34(5):695–700 (<a href="https://doi.org/10.1002/ncp.10211" target="_blank" rel="noopener">doi</a>); Chey WD, et al. ligne directrice de l’ACG : traitement de l’infection à Helicobacter pylori. <em>Am J Gastroenterol.</em> 2024;119(9):1730–1753 (<a href="https://doi.org/10.14309/ajg.0000000000002968" target="_blank" rel="noopener">doi</a>). Couverture et prix (Ontario / LifeLabs) : guide Genaissance Longevity &amp; Wellness, page Blood Tests (prix LifeLabs); <em>Barème des prestations pour les services de laboratoire</em> de l’Ontario, en vigueur le 1<sup>er</sup> avril 2026 (<a href="https://www.ontario.ca/files/2026-04/moh-ohip-schedule-of-benefits-laboratory-services-2026-04-01.pdf" target="_blank" rel="noopener">PDF</a>); ministère de la Santé, <a href="https://www.ontario.ca/document/ohip-infobulletins-2026/bulletin-260310-update-2026-27-schedule-benefits-laboratory" target="_blank" rel="noopener">INFOBulletin 260310</a>.</p>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 9 -->
   <section id="fr-9">
-    <div class="sec-head"><span class="sec-num">9</span><h2>Grossesse et anesthésie</h2></div>
+    <div class="sec-head"><span class="sec-num">13</span><h2>Grossesse et anesthésie</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Le SEDh n'est pas une raison d'éviter la grossesse. La plupart des grossesses se déroulent bien avec de la planification. Certaines femmes ont un travail plus rapide, une rupture précoce des eaux ou plus de douleurs articulaires au fil de la grossesse. Il vaut aussi la peine de dire à votre dentiste et à votre anesthésiste que vous avez un SEDh, car les anesthésiques locaux fonctionnent parfois moins bien, ce qui se gère facilement une fois qu'ils le savent.</p>
@@ -1405,11 +1499,13 @@
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optionnel</span>Physiothérapie périnéale et prénatale pour la douleur de la ceinture pelvienne liée à l'hypermobilité.</span></li>
     </ul>
     <p>Le risque obstétrical dans le SEDh est généralement plus faible et plus gérable que dans le SED vasculaire, où la grossesse comporte un risque vasculaire et de rupture utérine sérieux. Cette distinction renforce l'importance de confirmer le sous-type avant de conseiller.</p>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 10 -->
   <section id="fr-10">
-    <div class="sec-head"><span class="sec-num">10</span><h2>Conseil génétique et famille</h2></div>
+    <div class="sec-head"><span class="sec-num">14</span><h2>Conseil génétique et famille</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Le SEDh est familial. En pratique, on le voit souvent passer d'une génération à l'autre selon un patron qui ressemble à l'autosomique dominant, donc un parent atteint a environ 1 chance sur 2 qu'un enfant hérite de la prédisposition. Mais la biologie sous-jacente est plus complexe qu'un seul gène : de nombreux petits facteurs génétiques s'additionnent, ce qui explique pourquoi aucun gène unique n'apparaît au test et pourquoi les proches peuvent être touchés très différemment, certains à peine, d'autres sévèrement. Pour cette raison, on ne peut pas prédire à quel point un enfant sera atteint, et il n'existe pas de test pour confirmer le SEDh ni pour tester les membres de la famille.</p>
@@ -1420,11 +1516,13 @@
       <li><i class="ti ti-circle-check"></i><span><span class="ck-label routine">Standard</span>Offrir un test moléculaire (panel SED/aortopathie) lorsque la présentation est atypique, pour exclure le SED vasculaire, le SED classique, le Marfan et le Loeys–Dietz, qui sont testables et comportent des risques différents.</span></li>
       <li><i class="ti ti-circle-dashed"></i><span><span class="ck-label optional">Optionnel</span>Conseil reproductif. Comme aucun gène n'est identifié, le test génétique prénatal et préimplantatoire n'est pas disponible pour le SEDh lui-même, seulement pour les sous-types testables exclus s'ils sont trouvés.</span></li>
     </ul>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 11 -->
   <section id="fr-11">
-    <div class="sec-head"><span class="sec-num">11</span><h2>Mode de vie, nutrition et autogestion</h2></div>
+    <div class="sec-head"><span class="sec-num">15</span><h2>Mode de vie, nutrition et autogestion</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Les habitudes quotidiennes font une grande partie du travail dans le SEDh. Il n'existe pas de « régime SED » unique qui guérit la maladie, mais votre façon de manger, de vous hydrater, de dormir et de bouger change comment vous vous sentez d'une semaine à l'autre. L'approche ici est systémique : au lieu de traiter chaque symptôme isolément, on regarde les systèmes sous-jacents, votre intestin, votre système nerveux, l'inflammation et votre statut nutritionnel, et on soutient chacun d'eux lorsqu'il existe une base raisonnable de le faire. Le but est de donner à votre tissu conjonctif, à vos muscles et à vos systèmes d'énergie les matières premières et le calme dont ils ont besoin pour mieux fonctionner.</p>
@@ -1463,11 +1561,13 @@
       <div class="yt-grid"><div class="yt-card" data-yt="RpYmDvWp9KU"><button class="yt-thumb" type="button" aria-label="Play video: Diet, Supplements, and Nutrition - Dr. Heidi Collins - 2022"><img src="https://i.ytimg.com/vi/RpYmDvWp9KU/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"></span></button><div class="yt-meta"><span class="yt-label">Conférence la plus récente (Global Learning Conference 2022, publiée le 1er nov. 2023)</span><a class="yt-title" href="https://www.youtube.com/watch?v=RpYmDvWp9KU" target="_blank" rel="noopener">Diet, Supplements, and Nutrition - Dr. Heidi Collins - 2022</a><span class="yt-channel">The Ehlers-Danlos Society</span><span class="yt-url">https://www.youtube.com/watch?v=RpYmDvWp9KU</span></div></div><div class="yt-card" data-yt="pEfuB-UWRZM"><button class="yt-thumb" type="button" aria-label="Play video: Diet and Supplements - Dr. Heidi Collins"><img src="https://i.ytimg.com/vi/pEfuB-UWRZM/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"></span></button><div class="yt-meta"><span class="yt-label">Conférence antérieure (publiée le 17 déc. 2019)</span><a class="yt-title" href="https://www.youtube.com/watch?v=pEfuB-UWRZM" target="_blank" rel="noopener">Diet and Supplements - Dr. Heidi Collins</a><span class="yt-channel">The Ehlers-Danlos Society</span><span class="yt-url">https://www.youtube.com/watch?v=pEfuB-UWRZM</span></div></div></div>
     </div>
 
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 12 -->
   <section id="fr-12">
-    <div class="sec-head"><span class="sec-num">12</span><h2>Approches émergentes et expérimentales</h2></div>
+    <div class="sec-head"><span class="sec-num">16</span><h2>Approches émergentes et expérimentales</h2></div>
     <div class="patient">
       <div class="ptag"><i class="ti ti-user-heart"></i>Pour vous</div>
       <p>Certaines approches plus récentes sont à l'étude pour les symptômes du SEDh. Elles sont prometteuses mais pas encore prouvées; voyez-les donc comme des compléments à essayer en parallèle des traitements établis, et non comme des remplacements. Parlez-en à votre médecin avant de dépenser pour des appareils ou des thérapies vendus en ligne.</p>
@@ -1476,14 +1576,16 @@
       <div class="etag"><i class="ti ti-flask-2"></i>Expérimental — données d'essai / d'appoint seulement</div>
       <p><strong>Stimulation du nerf vague (SNV).</strong> La SNV auriculaire non invasive est à l'étude pour la douleur chronique et l'inflammation via la voie anti-inflammatoire cholinergique, et pour l'équilibre autonome dans la dysautonomie. Les premiers signaux sont intéressants, mais les données propres au SEDh sont limitées. Raisonnable comme appoint chez des patients motivés; ne remplace pas les soins de première ligne.</p>
       <p><strong>Plateformes de vibration corps entier (VCE).</strong> À l'étude comme appoint pour la densité osseuse et l'équilibre en imitant la charge en mise en charge. Les résultats d'essais sont mitigés et modestes. Peut compléter, mais non remplacer, l'exercice, la vitamine D/le calcium et le traitement standard de l'ostéoporose.</p>
-      <p><strong>Critères diagnostiques révisés.</strong> La mise à jour attendue des critères SEDh/TSH devrait élargir l'évaluation articulaire et intégrer formellement les comorbidités systémiques. Cela pourrait reclasser certains patients actuellement TSH et préciser le phénotype.</p>
+      <p><strong>Critères diagnostiques révisés.</strong> Des critères diagnostiques mis à jour pour le groupe combiné SEDh/TSH doivent paraître en mars/avril 2027 (voir Critères diagnostiques, ci-dessus). D’ici là, les critères 2017 demeurent en usage.</p>
       <p><strong>Découverte de gènes.</strong> L'étude HEDGE et de récentes méta-analyses GWAS commencent à définir l'architecture polygénique du SEDh, avec des loci candidats précoces près d'<em>ACKR3</em>, <em>SLC39A13</em>, <em>KLK15</em> et <em>PSMC3</em>. Ce sont des résultats de recherche, pas encore des tests cliniques, mais ils ouvrent la voie à un futur sous-typage moléculaire et, éventuellement, à la possibilité d'un test génétique ou d'un outil de risque polygénique. À suivre dans les prochaines années.</p>
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 13 -->
   <section id="fr-13">
-    <div class="sec-head"><span class="sec-num">13</span><h2>Résumé des recommandations</h2></div>
+    <div class="sec-head"><span class="sec-num">17</span><h2>Résumé des recommandations</h2></div>
     <div class="cardgrid">
       <div class="scard">
         <h4><i class="ti ti-stretching"></i>Musculosquelettique</h4>
@@ -1554,11 +1656,13 @@
       <div class="ctag"><i class="ti ti-checklist"></i>Transversal</div>
       Les deux interventions qui changent le plus les résultats à long terme sont une physiothérapie constante et adaptée au SED, et la reconnaissance et le traitement des comorbidités (SThPO, SAMa, digestif, humeur). Confirmer d'abord le sous-type : exclure le SED vasculaire, le Marfan et le Loeys–Dietz est l'étape critique pour la sécurité dont tout le reste dépend.
     </div>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- patient resources -->
   <section id="fr-resources">
-    <div class="sec-head"><span class="sec-num"><i class="ti ti-heart-handshake"></i></span><h2>Cliniques et ressources pour les patients</h2></div>
+    <div class="sec-head"><span class="sec-num">18</span><h2>Cliniques et ressources pour les patients</h2></div>
     <ul class="checklist ui">
       <li><i class="ti ti-map-pin"></i><span><strong>MEND-CO Physiotherapy</strong> (Toronto, ON; en personne et en virtuel) : équipe multidisciplinaire de physiothérapeutes et de diététistes agréés axée sur les troubles du spectre de l'hypermobilité et les syndromes d'Ehlers-Danlos; aucun diagnostic confirmé requis. <a href="https://www.mend-cophysiotherapy.ca/" target="_blank" rel="noopener">Site web</a> · <a href="https://mendcophysiotherapy.noterro.com/" target="_blank" rel="noopener">Réservation en ligne (en personne ou télésanté)</a> · Fondatrice : <a href="https://www.linkedin.com/in/laura-lopez-hernandez-b312b43b1/" target="_blank" rel="noopener">Laura Lopez Hernandez</a></span></li>
       <li><i class="ti ti-map-pin"></i><span><strong>GTA Spine</strong> (Mississauga, ON; 600 Burnhamthorpe Rd W) : clinique de physiothérapie et de chiropratique offrant la physiothérapie, les soins chiropratiques, la massothérapie, l'acupuncture, les orthèses sur mesure, la thérapie par ondes de choc focalisées et l'entraînement sportif. Partenaire de référence de Genaissance. <a href="https://www.gtaspine.com/" target="_blank" rel="noopener">gtaspine.com</a></span></li>
@@ -1567,11 +1671,13 @@
       <li><i class="ti ti-map-pin"></i><span><strong>Fondation EDS Canada</strong> : organisme de bienfaisance canadien pour les personnes atteintes de SED/TSH et de douleur chronique (services de soutien, rencontres virtuelles, éducation). <a href="https://edscanada.org/" target="_blank" rel="noopener">edscanada.org</a></span></li>
       <li><i class="ti ti-map-pin"></i><span><strong>La Société Ehlers-Danlos</strong> : organisation internationale de patients et de recherche offrant information, groupes de soutien et répertoire de professionnels de la santé. <a href="https://www.ehlers-danlos.com/fr/" target="_blank" rel="noopener">ehlers-danlos.com/fr</a> · <a href="https://www.ehlers-danlos.com/healthcare-professionals-directory/" target="_blank" rel="noopener">Trouver un professionnel</a></span></li>
     </ul>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <!-- 14 -->
   <section id="fr-14">
-    <div class="sec-head"><span class="sec-num">14</span><h2>Références</h2></div>
+    <div class="sec-head"><span class="sec-num">19</span><h2>Références</h2></div>
     <ol class="refs ui">
       <li>Malfait F, Francomano C, Byers P, et al. The 2017 international classification of the Ehlers–Danlos syndromes. <em>Am J Med Genet C Semin Med Genet.</em> 2017;175(1):8–26.</li>
       <li>Tinkle B, Castori M, Berglund B, et al. Hypermobile Ehlers–Danlos syndrome (a.k.a. Ehlers–Danlos syndrome Type III and Ehlers–Danlos syndrome hypermobility type): Clinical description and natural history. <em>Am J Med Genet C Semin Med Genet.</em> 2017;175(1):48–69.</li>
@@ -1590,7 +1696,13 @@
       <li>Hakim A. Hypermobile Ehlers-Danlos Syndrome. In: Adam MP, et al., eds. <em>GeneReviews®</em>. University of Washington, Seattle; 2004, updated 22 Feb 2024. <a href="https://www.ncbi.nlm.nih.gov/books/NBK1279/" target="_blank" rel="noopener">NBK1279</a>.</li>
       <li>Gensemer C, Petrucci T, Beck T, et al. KLK15 alters connective tissues in hypermobile Ehlers-Danlos syndrome. <em>iScience.</em> 2025;28(9):113343. <a href="https://doi.org/10.1016/j.isci.2025.113343" target="_blank" rel="noopener">doi:10.1016/j.isci.2025.113343</a>.</li>
       <li>Forghani I, See J, et al. Hypermobile Ehlers–Danlos syndrome: diagnostic challenges and the role of genetic testing. <em>Genes (Basel).</em> 2025;16(5):530.</li>
+      <li>Mendoza-Londono R, Bloom L, Bowen J, et al. The Road to 2026 Steering Committee: Review of the Ehlers–Danlos syndromes and hypermobility spectrum disorders, and rationale for classification and nomenclature recommendations. <em>Am J Med Genet C Semin Med Genet.</em> Published online December 2, 2026. <a href="https://doi.org/10.1002/ajmg.c.70056" target="_blank" rel="noopener">doi:10.1002/ajmg.c.70056</a></li>
+      <li>The Ehlers–Danlos Society. Understanding the changes to EDS and HSD (updated December 2, 2026). <a href="https://www.ehlers-danlos.com/understanding-the-changes-to-eds-and-hsd/" target="_blank" rel="noopener">ehlers-danlos.com</a></li>
+      <li>The Ehlers–Danlos Society. How does this impact diagnosis? (updated December 2, 2026). <a href="https://www.ehlers-danlos.com/understanding-the-changes-to-eds-and-hsd/how-does-this-impact-diagnosis/" target="_blank" rel="noopener">ehlers-danlos.com</a></li>
+      <li>The Ehlers–Danlos Society. The Road to 2026: FAQs (hEDS/HSD Criteria Review Study). <a href="https://www.ehlers-danlos.com/road-to-2026/faqs/" target="_blank" rel="noopener">ehlers-danlos.com</a></li>
     </ol>
+  
+    <p class="backtop ui"><a href="#top">↑ Retour en haut</a></p>
   </section>
 
   <div class="footnote ui">
@@ -1616,8 +1728,16 @@
     }
     window.scrollTo(0,0);
   }
-  // default English
+  // default English; a deep link to a French anchor opens the French version
   setLang('en');
+  if(/^#fr-/.test(location.hash)){
+    setLang('fr');
+    var _t=document.getElementById(location.hash.slice(1));
+    if(_t){_t.scrollIntoView();}
+  } else if(/^#en-/.test(location.hash)){
+    var _e=document.getElementById(location.hash.slice(1));
+    if(_e){_e.scrollIntoView();}
+  }
 </script>
 
 </body>
