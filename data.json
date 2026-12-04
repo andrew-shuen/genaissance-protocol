@@ -216,6 +216,42 @@
     },
     {
       "group": "learn",
+      "file": "cnv-16p11.html",
+      "title": {
+        "en": "16p11.2 deletion",
+        "fr": "Délétion 16p11.2"
+      },
+      "desc": {
+        "en": "Recurrent ~600 kb deletion; developmental delay and autism risk",
+        "fr": "Délétion récurrente d'environ 600 kb; retard et risque d'autisme"
+      }
+    },
+    {
+      "group": "learn",
+      "file": "cnv-1q21.html",
+      "title": {
+        "en": "1q21.1 microdeletion",
+        "fr": "Microdélétion 1q21.1"
+      },
+      "desc": {
+        "en": "Recurrent ~1.35 Mb deletion; often mild, sometimes none",
+        "fr": "Délétion récurrente d'environ 1,35 Mb; souvent légère, parfois absente"
+      }
+    },
+    {
+      "group": "learn",
+      "file": "cnv-15q11.html",
+      "title": {
+        "en": "15q11.2 (BP1–BP2)",
+        "fr": "15q11.2 (BP1–BP2)"
+      },
+      "desc": {
+        "en": "Not Prader–Willi or Angelman; incomplete penetrance",
+        "fr": "Ni Prader-Willi ni Angelman; pénétrance incomplète"
+      }
+    },
+    {
+      "group": "learn",
       "file": "aneuploidy.html",
       "title": {
         "en": "Aneuploidy",
@@ -998,6 +1034,18 @@
     },
     {
       "group": "cardiac",
+      "file": "short-qt.html",
+      "title": {
+        "en": "Short QT syndrome",
+        "fr": "Syndrome du QT court"
+      },
+      "desc": {
+        "en": "KCNH2, KCNQ1, KCNJ2",
+        "fr": "KCNH2, KCNQ1, KCNJ2"
+      }
+    },
+    {
+      "group": "cardiac",
       "file": "brugada.html",
       "title": "Brugada syndrome",
       "desc": {
@@ -1385,11 +1433,83 @@
     },
     {
       "group": "pediatric",
+      "file": "trisomy-18.html",
+      "title": {
+        "en": "Trisomy 18 (Edwards syndrome)",
+        "fr": "Trisomie 18 (syndrome d'Edwards)"
+      },
+      "desc": {
+        "en": "Chromosome 18, serious anomalies",
+        "fr": "Chromosome 18, anomalies graves"
+      }
+    },
+    {
+      "group": "pediatric",
+      "file": "trisomy-13.html",
+      "title": {
+        "en": "Trisomy 13 (Patau syndrome)",
+        "fr": "Trisomie 13 (syndrome de Patau)"
+      },
+      "desc": {
+        "en": "Chromosome 13, serious anomalies",
+        "fr": "Chromosome 13, anomalies graves"
+      }
+    },
+    {
+      "group": "pediatric",
+      "file": "trisomy-x.html",
+      "title": {
+        "en": "Trisomy X (47,XXX)",
+        "fr": "Trisomie X (47,XXX)"
+      },
+      "desc": {
+        "en": "Extra X chromosome in girls and women",
+        "fr": "Chromosome X supplémentaire"
+      }
+    },
+    {
+      "group": "pediatric",
+      "file": "xyy.html",
+      "title": {
+        "en": "47,XYY syndrome",
+        "fr": "Syndrome 47,XYY"
+      },
+      "desc": {
+        "en": "Extra Y chromosome",
+        "fr": "Chromosome Y supplémentaire"
+      }
+    },
+    {
+      "group": "pediatric",
+      "file": "mps2.html",
+      "title": {
+        "en": "MPS II (Hunter syndrome)",
+        "fr": "MPS II (syndrome de Hunter)"
+      },
+      "desc": {
+        "en": "IDS, X-linked, lysosomal",
+        "fr": "IDS, lié à l'X, lysosomal"
+      }
+    },
+    {
+      "group": "pediatric",
       "file": "rett.html",
       "title": "Rett syndrome",
       "desc": {
         "en": "MECP2, regression",
         "fr": "MECP2, régression"
+      }
+    },
+    {
+      "group": "pediatric",
+      "file": "myhre.html",
+      "title": {
+        "en": "Myhre syndrome",
+        "fr": "Syndrome de Myhre"
+      },
+      "desc": {
+        "en": "SMAD4 gain of function",
+        "fr": "SMAD4, gain de fonction"
       }
     },
     {
