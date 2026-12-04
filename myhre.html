@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myhre syndrome</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<style>
+:root{--ink:#15212b;--ink-soft:#3c4a55;--ink-faint:#6a7681;--line:#dde6ec;--paper:#fff;--cream:#f4f9fc;--brand:#0083d0;--brand-dark:#005f9e;--brand-bg:#e3f2fb;--brand-line:#9cd0ef;--radius:14px;}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:17px;line-height:1.62}
+.ui{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 18px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+.btn{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-soft);padding:7px 13px;border-radius:999px}
+.btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 80px}
+.masthead{padding:38px 0 22px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--brand-dark)}
+h1.title{font-size:36px;line-height:1.12;margin:.28em 0 .15em}
+.standfirst{font-size:18px;color:var(--ink-soft);margin:0 0 16px}
+.authorpanel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.authorpanel .name{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+.authorpanel .role{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13.5px;color:var(--ink-faint)}
+section{padding-top:28px} h2.sec{font-size:24px;margin:0 0 10px}
+.patient{background:var(--brand-bg);border:1px solid var(--brand-line);border-left:4px solid var(--brand);border-radius:9px;padding:14px 16px;margin:12px 0 16px}
+.patient .lbl{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-dark);margin-bottom:6px}
+a{color:var(--brand-dark)}
+.footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft)}
+[data-lang]{display:none} body.lang-en [data-lang="en"]{display:revert} body.lang-fr [data-lang="fr"]{display:revert}
+@media(max-width:600px){h1.title{font-size:30px}}
+@media print{.topbar{display:none} body{background:#fff} a{color:inherit;text-decoration:none}}
+</style>
+<link rel="stylesheet" href="site-banner.css">
+<script src="site-banner.js" defer></script>
+</head>
+<body class="lang-en">
+<div class="topbar ui">
+  <a class="btn" href="index.html"><span data-lang="en">All protocols</span><span data-lang="fr">Tous les protocoles</span></a>
+  <div>
+    <button class="btn active" id="enTab" onclick="setLang('en')">English</button>
+    <button class="btn" id="frTab" onclick="setLang('fr')">Français</button>
+  </div>
+</div>
+<div class="wrap">
+<header class="masthead">
+  <div class="eyebrow" data-lang="en">Medical Genetics · Genaissance</div>
+  <div class="eyebrow" data-lang="fr">Génétique médicale · Genaissance</div>
+  <h1 class="title" data-lang="en">Myhre syndrome</h1>
+  <h1 class="title" data-lang="fr">Syndrome de Myhre</h1>
+  <p class="standfirst" data-lang="en">A rare connective-tissue condition caused by a gain-of-function <a href="smad4.html">SMAD4</a> variant. It is not the same as <a href="smad4.html">SMAD4</a>-related juvenile polyposis.</p>
+  <p class="standfirst" data-lang="fr">Une condition rare du tissu conjonctif causée par un variant gain de fonction de <a href="smad4.html">SMAD4</a>. Ce n’est pas la polypose juvénile liée à <a href="smad4.html">SMAD4</a>.</p>
+  <div class="authorpanel"><div class="name">Dr. Andrew Shuen, MD PhD FRCPC DABMGG</div>
+    <div class="role" data-lang="en">Medical Genetics · Genaissance</div>
+    <div class="role" data-lang="fr">Génétique médicale · Genaissance</div>
+  </div>
+  <p class="ui" style="margin-top:12px;color:var(--ink-faint);font-size:13px;">MedlinePlus Genetics · <a href="smad4.html">SMAD4</a> · GeneReviews NBK425723</p>
+</header>
+<section>
+  <h2 class="sec"><span data-lang="en">1. Overview</span><span data-lang="fr">1. Aperçu</span></h2>
+  <div data-lang="en"><div class="patient"><div class="lbl">For patients and families</div><p>Myhre syndrome affects connective tissue. Features vary, and some become clearer with age. Common findings include short stature, limited joint movement, a characteristic face, learning or behavioural differences, hearing loss, extra scar tissue in the skin and internal organs, and heart or lung problems. Growth is reduced in most people, often starting before birth. Almost 100 people have been reported; how common it is overall is not known.</p></div></div>
+  <div data-lang="fr"><div class="patient"><div class="lbl">Pour les patients et les familles</div><p>Le syndrome de Myhre touche le tissu conjonctif. Les signes varient, et certains deviennent plus clairs avec l’âge. Les constats fréquents comprennent une petite taille, une mobilité articulaire limitée, un visage caractéristique, des différences d’apprentissage ou de comportement, une surdité, un excès de tissu cicatriciel dans la peau et les organes, et des problèmes cardiaques ou pulmonaires. La croissance est réduite chez la plupart des personnes, souvent dès avant la naissance. Près de 100 personnes ont été rapportées; la fréquence globale n’est pas connue.</p></div></div>
+</section><section>
+  <h2 class="sec"><span data-lang="en">2. Gene</span><span data-lang="fr">2. Gène</span></h2>
+  <div data-lang="en"><p>It is caused by pathogenic variants in <em><a href="smad4.html">SMAD4</a></em> that make the protein abnormally stable, so TGF-β signalling stays active longer than it should. One altered copy is enough (autosomal dominant). Almost all cases are new in the person (de novo). Rarely, a person inherits the variant from an affected parent.</p><p>This is a different <em><a href="smad4.html">SMAD4</a></em> problem from the loss-of-function variants that cause juvenile polyposis and, with some variants, hereditary hemorrhagic telangiectasia. See the <a href="smad4.html">SMAD4</a> card for that cancer-risk condition.</p></div>
+  <div data-lang="fr"><p>Il est causé par des variants pathogènes de <em><a href="smad4.html">SMAD4</a></em> qui rendent la protéine anormalement stable, de sorte que la signalisation TGF-β reste active plus longtemps qu’elle ne devrait. Une copie modifiée suffit (autosomique dominante). Presque tous les cas sont nouveaux chez la personne (de novo). Rarement, une personne hérite le variant d’un parent atteint.</p><p>C’est un problème de <em><a href="smad4.html">SMAD4</a></em> différent des variants perte de fonction qui causent la polypose juvénile et, pour certains variants, la télangiectasie hémorragique héréditaire. Voir la fiche <a href="smad4.html">SMAD4</a> pour cette condition de risque de cancer.</p></div>
+</section><section>
+  <h2 class="sec"><span data-lang="en">3. Clinical features</span><span data-lang="fr">3. Signes cliniques</span></h2>
+  <div data-lang="en"><p>MedlinePlus Genetics describes short stature, short fingers and toes, stiff joints, a narrow mouth and a protruding lower jaw, mild to moderate intellectual disability in most people, autism-like features that vary, childhood-onset hearing loss, thickened skin and noticeable scars, congenital heart defects, valve or vessel narrowing, and airway or lung narrowing and fibrosis. Heart and airway complications can be life-threatening. An increased chance of some tumours, including endometrial cancer, is reported.</p></div>
+  <div data-lang="fr"><p>MedlinePlus Genetics décrit une petite taille, des doigts et orteils courts, des articulations raides, une bouche étroite et un menton proéminent, une déficience intellectuelle légère à modérée chez la plupart des personnes, des traits de type autistique variables, une surdité débutant dans l’enfance, une peau épaissie et des cicatrices marquées, des malformations cardiaques, un rétrécissement de valves ou de vaisseaux, et un rétrécissement ou une fibrose des voies aériennes et des poumons. Les complications cardiaques et respiratoires peuvent menacer le pronostic vital. Un risque accru de certaines tumeurs, dont le cancer de l’endomètre, est rapporté.</p></div>
+</section><section>
+  <h2 class="sec"><span data-lang="en">4. Testing</span><span data-lang="fr">4. Tests</span></h2>
+  <div data-lang="en"><p>Diagnosis is a <em><a href="smad4.html">SMAD4</a></em> test interpreted as a gain-of-function variant, together with the clinical picture. A variant of uncertain significance should not be treated as a diagnosis. Care is with genetics and the specialists the person needs (cardiology, airway, audiology).</p></div>
+  <div data-lang="fr"><p>Le diagnostic est un test <em><a href="smad4.html">SMAD4</a></em> interprété comme un variant gain de fonction, avec le tableau clinique. Un variant de signification incertaine ne doit pas être traité comme un diagnostic. Les soins se font avec la génétique et les spécialistes dont la personne a besoin (cardiologie, voies aériennes, audiologie).</p></div>
+</section><section>
+  <h2 class="sec"><span data-lang="en">5. Sources</span><span data-lang="fr">5. Sources</span></h2>
+  <div data-lang="en"><ul><li>MedlinePlus Genetics. Myhre syndrome. <a href="https://medlineplus.gov/genetics/condition/myhre-syndrome/" target="_blank" rel="noopener">medlineplus.gov</a></li><li>Lin AE, et al. Myhre Syndrome. GeneReviews. <a href="https://www.ncbi.nlm.nih.gov/books/NBK425723/" target="_blank" rel="noopener">NBK425723</a></li></ul></div>
+  <div data-lang="fr"><ul><li>MedlinePlus Genetics. Myhre syndrome. <a href="https://medlineplus.gov/genetics/condition/myhre-syndrome/" target="_blank" rel="noopener">medlineplus.gov</a></li><li>Lin AE, et al. Myhre Syndrome. GeneReviews. <a href="https://www.ncbi.nlm.nih.gov/books/NBK425723/" target="_blank" rel="noopener">NBK425723</a></li></ul></div>
+</section>
+<div class="footer">
+  <p data-lang="en"><strong>Disclaimer.</strong> This card supports, and does not replace, individual genetic counselling. Confirm the laboratory report and current guidance before clinical use.</p>
+  <p data-lang="fr"><strong>Avis.</strong> Cette fiche soutient, et ne remplace pas, un conseil génétique individuel. Confirmez le rapport de laboratoire et les guides en vigueur avant tout usage clinique.</p>
+  <p>© 2026 Dr. Andrew Shuen · Medical Genetics · Genaissance</p>
+</div>
+</div>
+<script>
+function setLang(l){
+  document.body.classList.remove('lang-en','lang-fr');
+  document.body.classList.add('lang-'+l);
+  document.getElementById('enTab').classList.toggle('active', l==='en');
+  document.getElementById('frTab').classList.toggle('active', l==='fr');
+  document.documentElement.lang = l;
+}
+</script>
+</body>
+</html>
