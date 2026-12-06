@@ -123,7 +123,7 @@ Each referral type looks like this:
   "summary": { "en": "Family or personal history of cancer", "fr": "..." },
   "about":   { "en": "You have been referred because ...", "fr": "..." },
   "expect":  { "en": "We will review your history ...", "fr": "..." },
-  "primers": [ { "label": { "en": "Cancer genetics 101", "fr": "..." }, "anchor": "cancer-genetics-101" } ],
+  "primers": [ { "label": { "en": "Cancer genetics 101", "fr": "..." }, "file": "cancer-genetics-101.html" } ],
   "questionnaires": [
     {
       "who":   { "en": "Please complete this questionnaire", "fr": "..." },
@@ -140,8 +140,9 @@ Field by field:
   them reassuring and jargon-free.
 - **primers** — the "Learn more before your visit" chips. Each chip links to one of three
   kinds of destination on the main page:
-    - `"anchor": "genetics-101"` — opens an in-page primer (Genetics 101, What to expect,
-      Cascade testing, Genetic privacy, Cancer genetics 101, Possible results, etc.)
+    - `"file": "genetics-101.html"` — opens a primer page (Genetics 101, What to expect,
+      Cascade testing, Genetic privacy, Cancer genetics 101, Possible results, and the other
+      Learn the basics pages). Older links such as `index.html#genetics-101` still open the same page.
     - `"file": "gene-panel.html"` — opens a specific card page (gene panels, liquid biopsy,
       skin biopsy, an individual gene page, etc.)
     - `"section": "cancer"` — jumps to the main page and opens a whole section

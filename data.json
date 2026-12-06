@@ -103,8 +103,7 @@
   "protocols": [
     {
       "group": "learn",
-      "panel": "overlay",
-      "anchor": "genetics-101",
+      "file": "genetics-101.html",
       "title": "Genetics 101",
       "desc": {
         "en": "How genes and inheritance work",
@@ -113,8 +112,7 @@
     },
     {
       "group": "learn",
-      "panel": "overlay-cancer101",
-      "anchor": "cancer-genetics-101",
+      "file": "cancer-genetics-101.html",
       "title": {
         "en": "Cancer genetics 101",
         "fr": "Génétique du cancer en bref"
@@ -126,8 +124,7 @@
     },
     {
       "group": "learn",
-      "panel": "overlay-process",
-      "anchor": "what-to-expect",
+      "file": "what-to-expect.html",
       "title": {
         "en": "What to expect from testing",
         "fr": "À quoi s'attendre du test"
@@ -139,8 +136,7 @@
     },
     {
       "group": "learn",
-      "panel": "overlay-results",
-      "anchor": "possible-results",
+      "file": "possible-results.html",
       "title": {
         "en": "Possible results",
         "fr": "Résultats possibles"
@@ -152,8 +148,7 @@
     },
     {
       "group": "learn",
-      "panel": "overlay-risk",
-      "anchor": "penetrance-risk",
+      "file": "penetrance-risk.html",
       "title": {
         "en": "Penetrance and risk",
         "fr": "Pénétrance et risque"
@@ -165,8 +160,7 @@
     },
     {
       "group": "learn",
-      "panel": "overlay-repeats",
-      "anchor": "triplet-repeats",
+      "file": "triplet-repeats.html",
       "title": {
         "en": "Triplet repeat expansions",
         "fr": "Expansions de triplets"
@@ -178,8 +172,7 @@
     },
     {
       "group": "learn",
-      "panel": "overlay-cascade",
-      "anchor": "cascade-testing",
+      "file": "cascade-testing.html",
       "title": {
         "en": "Cascade testing",
         "fr": "Dépistage en cascade"
@@ -191,8 +184,7 @@
     },
     {
       "group": "learn",
-      "panel": "overlay-gina",
-      "anchor": "genetic-privacy",
+      "file": "genetic-privacy.html",
       "title": {
         "en": "Genetic privacy",
         "fr": "Vie privée génétique"

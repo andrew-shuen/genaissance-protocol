@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genetics 101 — Patient guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<style>
+
+  :root{
+    --ink:#15212b; --ink-soft:#3c4a55; --ink-faint:#6a7681;
+    --line:#dde6ec; --line-soft:#eef3f6; --paper:#ffffff; --cream:#f4f9fc;
+    --brand:#0083d0; --brand-dark:#005f9e; --brand-bg:#e3f2fb; --brand-line:#9cd0ef;
+    --accent:#0083d0; --accent-bg:#e3f2fb; --accent-line:#9cd0ef;
+    --amber:#9a5b00; --amber-bg:#fdf0db; --amber-line:#f0a93a;
+    --red:#b3271e; --red-bg:#fcebe9; --red-line:#f0a097;
+    --purple:#3c3489; --purple-bg:#eeedfe; --purple-line:#b3aef0;
+    --radius:14px; --radius-sm:9px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 22px 80px;}
+  .ui{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; line-height:1.2;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* Language toggle */
+  .langbar{
+    position:sticky; top:0; z-index:50; background:var(--paper);
+    border-bottom:1px solid var(--line); padding:10px 22px;
+    display:flex; gap:8px; justify-content:space-between; align-items:center;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  .langbar-left{display:flex; gap:8px; align-items:center;}
+  .langbar-right{display:flex; gap:8px; align-items:center;}
+  .langbar button{
+    border:1px solid var(--brand-line); background:var(--paper); color:var(--brand-dark);
+    padding:7px 18px; border-radius:999px; cursor:pointer; font-size:14px; font-weight:600;
+    letter-spacing:.02em;
+  }
+  .langbar-right button.active{background:var(--brand); color:#fff; border-color:var(--brand);}
+  .langbar .util-btn{border-color:var(--line); color:var(--ink-soft); padding:7px 14px;
+    display:inline-flex; align-items:center; gap:6px;}
+  .langbar .util-btn:hover{background:var(--cream); color:var(--brand-dark); border-color:var(--brand-line);}
+  .langbar .util-btn.active{background:var(--brand-bg); color:var(--brand-dark); border-color:var(--brand-line);}
+  @media(max-width:560px){
+    .langbar{flex-wrap:wrap; gap:8px;}
+    .langbar .util-btn{padding:7px 11px; font-size:13px;}
+  }
+
+  /* Masthead */
+  .masthead{padding:46px 0 26px; border-bottom:3px double var(--line);}
+  .eyebrow{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; text-transform:uppercase;
+    letter-spacing:.16em; font-size:12px; color:var(--brand-dark); font-weight:700;}
+  .masthead h1{font-size:38px; margin:12px 0 8px;}
+  .standfirst{font-size:20px; color:var(--ink-soft); margin:0 0 22px;}
+  .authpanel{
+    background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--brand);
+    border-radius:var(--radius-sm); padding:16px 18px; font-size:15.5px; color:var(--ink-soft);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  .authpanel strong{color:var(--ink);}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .chip{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12.5px;
+    background:var(--brand-bg); color:var(--brand-dark); border:1px solid var(--brand-line);
+    padding:5px 11px; border-radius:999px; font-weight:600;}
+  .legend{display:flex; flex-wrap:wrap; gap:16px; margin-top:18px; font-size:13.5px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--ink-soft);}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .swatch{width:14px; height:14px; border-radius:4px; display:inline-block;}
+
+  /* TOC */
+  .toc{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; margin:30px 0; }
+  .toc h2{font-size:15px; text-transform:uppercase; letter-spacing:.12em; margin:0 0 14px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--brand-dark);}
+  .toc ol{columns:2; column-gap:34px; margin:0; padding-left:20px; font-size:15.5px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .toc li{margin-bottom:8px; break-inside:avoid;}
+  @media(max-width:640px){.toc ol{columns:1;}}
+
+  /* Sections */
+  section{padding:30px 0; border-top:1px solid var(--line-soft);}
+  .secnum{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+    background:var(--brand); color:#fff; border-radius:9px; font-weight:700; font-size:17px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; margin-right:12px; vertical-align:middle;}
+  h2.sec{font-size:27px; margin:0 0 16px; display:flex; align-items:center;}
+  h3{font-size:20px; color:var(--brand-dark); margin:26px 0 8px;}
+
+  /* Patient panel */
+  .patient{background:var(--brand-bg); border:1px solid var(--brand-line);
+    border-radius:var(--radius); padding:18px 20px; margin:14px 0 20px;}
+  .patient .ptag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12px;
+    text-transform:uppercase; letter-spacing:.13em; color:var(--brand-dark); font-weight:700;
+    display:flex; align-items:center; gap:7px; margin-bottom:8px;}
+  .patient p{margin:8px 0; color:#1f3a4d;}
+
+  /* Gene/subtype pill header */
+  .genehead{display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:24px 0 6px;}
+  .genepill{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700;
+    background:var(--ink); color:#fff; padding:6px 14px; border-radius:8px; font-size:15px;}
+  .badge{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12.5px; font-weight:700;
+    padding:4px 11px; border-radius:999px;}
+  .badge.high{background:var(--red-bg); color:var(--red); border:1px solid var(--red-line);}
+  .badge.mod{background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-line);}
+  .badge.low{background:var(--brand-bg); color:var(--brand-dark); border:1px solid var(--brand-line);}
+
+  /* Checklist */
+  .check{list-style:none; padding:0; margin:14px 0;}
+  .check li{display:flex; gap:11px; padding:9px 0; border-bottom:1px solid var(--line-soft);
+    align-items:flex-start;}
+  .check li i{font-size:20px; flex-shrink:0; margin-top:1px;}
+  .ti-check{color:var(--brand);} .ti-minus{color:var(--ink-faint);} .ti-x{color:var(--red);}
+  .tag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:11px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.06em; padding:2px 8px; border-radius:5px; margin-left:6px;
+    white-space:nowrap;}
+  .tag.routine{background:var(--brand-bg); color:var(--brand-dark);}
+  .tag.optional{background:var(--amber-bg); color:var(--amber);}
+  .tag.notrec{background:var(--line-soft); color:var(--ink-faint);}
+
+  /* Tables */
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:15.5px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  th,td{text-align:left; padding:11px 13px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:var(--cream); color:var(--brand-dark); font-size:13px; text-transform:uppercase;
+    letter-spacing:.05em;}
+  .pill{display:inline-block; padding:3px 10px; border-radius:999px; font-size:12.5px; font-weight:700;}
+  .pill.high{background:var(--red-bg); color:var(--red);}
+  .pill.mod{background:var(--amber-bg); color:var(--amber);}
+  .pill.low{background:var(--brand-bg); color:var(--brand-dark);}
+
+  /* Callouts */
+  .rec{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--brand);
+    border-radius:var(--radius-sm); padding:14px 18px; margin:16px 0;}
+  .info{background:var(--brand-bg); border:1px solid var(--brand-line); border-radius:var(--radius-sm);
+    padding:14px 18px; margin:16px 0;}
+  .info .ptag, .emerging .ptag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12px;
+    text-transform:uppercase; letter-spacing:.13em; font-weight:700; display:flex; align-items:center;
+    gap:7px; margin-bottom:6px;}
+  .info .ptag{color:var(--brand-dark);}
+  .emerging{background:var(--purple-bg); border:1px solid var(--purple-line); border-radius:var(--radius-sm);
+    padding:14px 18px; margin:16px 0;}
+  .emerging .ptag{color:var(--purple);}
+
+  /* Summary cards */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:18px 0;}
+  .card{background:var(--paper); border:1px solid var(--line); border-top:3px solid var(--brand);
+    border-radius:var(--radius-sm); padding:15px 17px; font-size:15px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .card h4{margin:0 0 7px; font-size:15px; color:var(--brand-dark);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .card.amber{border-top-color:var(--amber-line);}
+  .card.amber h4{color:var(--amber);}
+
+  /* References */
+  ol.refs{font-size:14.5px; color:var(--ink-soft); line-height:1.5;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding-left:22px;}
+  ol.refs li{margin-bottom:10px;}
+
+  .footer{margin-top:40px; padding-top:18px; border-top:3px double var(--line);
+    font-size:13.5px; color:var(--ink-faint); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+
+  .lang-fr{display:none;}
+
+  /* ============== ON-SCREEN PDF PREVIEW (mirrors print layout) ============== */
+  body.pdf-preview{background:#5b6b78;}
+  body.pdf-preview .wrap{
+    max-width:816px;            /* 8.5in at 96dpi */
+    background:#fff; margin:24px auto 60px;
+    padding:54px 57px;          /* ~ Letter margins */
+    box-shadow:0 6px 28px rgba(0,0,0,.28); border-radius:2px;
+  }
+  body.pdf-preview{font-size:14px; line-height:1.45;}
+  body.pdf-preview .toc{display:none;}
+  body.pdf-preview .masthead{padding:0 0 16px; margin-bottom:6px;}
+  body.pdf-preview .masthead h1{font-size:30px; margin:8px 0 6px;}
+  body.pdf-preview .standfirst{font-size:16px; margin-bottom:16px;}
+  body.pdf-preview section{padding:14px 0;}
+  body.pdf-preview h2.sec{font-size:20px; margin:0 0 9px;}
+  body.pdf-preview .secnum{width:28px; height:28px; font-size:15px; margin-right:10px;}
+  body.pdf-preview h3{font-size:15.5px; margin:14px 0 5px;}
+  body.pdf-preview .patient{margin:9px 0 13px; padding:12px 15px;}
+  body.pdf-preview .patient p{margin:6px 0;}
+  body.pdf-preview .check li{padding:7px 0;}
+  body.pdf-preview table{font-size:12.5px;}
+  body.pdf-preview .rec,
+  body.pdf-preview .info,
+  body.pdf-preview .emerging{font-size:13px; padding:11px 14px;}
+  body.pdf-preview .cards{grid-template-columns:1fr 1fr; gap:11px;}
+  body.pdf-preview .card{font-size:13px;}
+  body.pdf-preview ol.refs{font-size:12.5px;}
+
+  /* ===================== PRINT / PDF ===================== */
+  @page{
+    size:Letter;
+    margin:16mm 15mm 15mm;
+  }
+  @media print{
+    :root{ --cream:#fff; }
+    html,body{background:#fff !important;}
+    body{
+      font-size:10.5pt; line-height:1.4; color:#15212b;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .wrap{max-width:100%; padding:0;}
+
+    /* Hide on-screen UI; print only the active language */
+    .langbar{display:none !important;}
+    .toc{display:none !important;}                 /* TOC not useful in a flat PDF */
+    .lang-fr[style*="block"]{}                      /* respect JS-set display */
+
+    a{color:#15212b !important; text-decoration:none;}
+
+    /* Masthead tightened, centred feel, no oversize gaps */
+    .masthead{padding:0 0 14px; margin-bottom:6px;}
+    .masthead h1{font-size:23pt; margin:8px 0 6px;}
+    .standfirst{font-size:12pt; margin-bottom:14px;}
+    .eyebrow{font-size:8.5pt;}
+    .authpanel{font-size:10pt; padding:10px 12px;}
+    .meta{margin-top:10px;}
+    .chip{font-size:8.5pt; padding:3px 8px;}
+    .legend{font-size:9pt; margin-top:12px; gap:12px;}
+
+    /* Section flow: avoid orphaned headers, keep blocks intact */
+    section{
+      padding:12px 0; border-top:1px solid var(--line-soft);
+      break-inside:auto;
+    }
+    h2.sec{
+      font-size:15pt; margin:0 0 8px;
+      break-after:avoid; page-break-after:avoid;
+    }
+    h3{
+      font-size:11.5pt; margin:12px 0 4px;
+      break-after:avoid; page-break-after:avoid;
+    }
+    .secnum{width:26px; height:26px; font-size:12pt; margin-right:9px;}
+
+    /* Keep cohesive units together */
+    .patient,.rec,.info,.emerging,.card,
+    .genehead,.check li,tr,thead,
+    .cards .card{
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .genehead{break-after:avoid; page-break-after:avoid;}
+    .patient{margin:8px 0 12px; padding:11px 14px;}
+    .patient p{margin:5px 0;}
+
+    /* Checklists tighter */
+    .check li{padding:6px 0;}
+    .check li i{font-size:13pt;}
+    .tag{font-size:7.5pt; padding:1px 6px;}
+
+    /* Tables print cleanly, headers repeat across page breaks */
+    table{font-size:9pt; margin:10px 0; break-inside:auto;}
+    thead{display:table-header-group;}
+    th,td{padding:6px 8px;}
+    .pill{font-size:8pt; padding:2px 7px;}
+
+    /* Callouts */
+    .rec,.info,.emerging{padding:9px 12px; margin:10px 0; font-size:9.5pt;}
+    .info .ptag,.emerging .ptag,.patient .ptag{font-size:8.5pt; margin-bottom:4px;}
+
+    /* Summary cards: 2-up grid that fits the page width */
+    .cards{
+      grid-template-columns:1fr 1fr; gap:9px; margin:10px 0;
+      break-inside:auto;
+    }
+    .card{padding:10px 12px; font-size:9.5pt;}
+    .card h4{font-size:10pt; margin-bottom:5px;}
+
+    /* References: avoid splitting a single citation across pages */
+    ol.refs{font-size:9pt;}
+    ol.refs li{margin-bottom:6px; break-inside:avoid; page-break-inside:avoid;}
+
+    /* Each major section can start fresh if it would otherwise be cramped;
+       use sparingly: force a fresh page before the summary and references */
+
+    .footer{
+      margin-top:18px; padding-top:12px; font-size:8.5pt;
+      break-inside:avoid;
+    }
+
+    /* Repeating running footer with page numbers */
+    @page{
+      @bottom-center{
+        content:"Genetics 101";
+        font-family:Helvetica,Arial,sans-serif; font-size:7.5pt; color:#6a7681;
+      }
+      @bottom-right{
+        content:"Page " counter(page) " of " counter(pages);
+        font-family:Helvetica,Arial,sans-serif; font-size:7.5pt; color:#6a7681;
+      }
+    }
+  }
+
+  /* ---- figures (ported from primer, ATM palette) ---- */
+  .fig{margin:18px 0 6px; border:1px solid var(--line); border-radius:var(--radius);
+    background:#fbfdfe; padding:18px 16px 12px;}
+  .fig svg{width:100%; height:auto; display:block;}
+  .fig figcaption{margin-top:10px; font-size:13px; color:var(--ink-faint); line-height:1.45;
+    text-align:center; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .fig-key{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--brand-dark); font-weight:700;}
+  .fig text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  @media print{
+    .fig{break-inside:avoid; page-break-inside:avoid; padding:10px 12px; margin:10px 0 4px;}
+    .fig figcaption{font-size:8.5pt;}
+  }
+
+  /* author panel (shared with protocol pages) */
+  .authorpanel{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:15px 18px; display:flex; gap:14px; align-items:flex-start;
+  }
+  .authorpanel .who{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .authorpanel .name{font-weight:700; font-size:15px; color:var(--ink);}
+  .authorpanel .role{font-size:13.5px; color:var(--ink-faint); line-height:1.5;}
+  .authorpanel i{color:var(--brand); font-size:26px; margin-top:2px;}
+  .authorpanel{margin-top:18px;}
+  #lang-en [data-lang="fr"], #lang-fr [data-lang="en"]{display:none;}
+
+  .lead{font-size:19px; color:var(--ink-soft);}
+  .analogy{font-style:italic; color:var(--ink-soft); margin:12px 0; padding:2px 0 2px 14px; border-left:3px solid var(--brand-line);}
+  .term{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--brand);
+    border-radius:var(--radius-sm); padding:14px 16px; margin:16px 0;}
+  .term h3{margin:0 0 6px;}
+  .term p:last-child{margin-bottom:0;}
+  ol.ll-steps{margin:8px 0 0 22px; padding:0;}
+  ol.ll-steps > li{margin:0 0 10px;}
+  ol.ll-steps ul{margin:6px 0 0 18px;}
+  ol.ll-steps a{word-break:break-word;}
+  .primer-intro{padding-top:6px;}
+  a.primer-link{font-weight:700;}
+
+  section, #lifelabs, #fr-lifelabs{scroll-margin-top:150px;}
+</style>
+<link rel="stylesheet" href="site-banner.css">
+<script src="site-banner.js" defer></script>
+</head>
+<body>
+<div class="langbar ui">
+  <div class="langbar-left">
+    <button id="btn-pdf" class="util-btn" onclick="togglePdfView()" title="Preview the print/PDF layout on screen"><i class="ti ti-file-type-pdf"></i> PDF view</button>
+    <button id="btn-print" class="util-btn" onclick="window.print()" title="Print or save as PDF"><i class="ti ti-printer"></i> Print / Save PDF</button>
+    <a class="util-btn" href="index.html" title="Back to all protocols" style="text-decoration:none"><i class="ti ti-arrow-left"></i> All protocols</a>
+  </div>
+  <div class="langbar-right">
+    <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+    <button id="btn-fr" onclick="setLang('fr')">Français</button>
+  </div>
+</div>
+<div class="wrap">
+<div class="lang-en" id="lang-en">
+<header class="masthead">
+  <div class="eyebrow">Patient Education · Genetics Concepts</div>
+  <h1>Genetics 101</h1>
+  <p class="standfirst">A plain-language primer on genes and how conditions are inherited.</p>
+  <div class="authorpanel"><i class="ti ti-stethoscope"></i><div class="who"><div class="name">Dr. Andrew Shuen, MD PhD FRCPC DABMGG</div><div class="role">Medical Genetics · Genaissance</div></div></div>
+  <div class="meta"><span class="chip">Patient primer</span><span class="chip">Learn the basics</span></div>
+</header>
+<nav class="toc ui"><h2>Contents</h2><ol>
+<li><a href="#en1">What is a gene?</a></li><li><a href="#en2">What is a variant (or mutation)?</a></li><li><a href="#en3">How conditions are inherited</a></li><li><a href="#en4">A few more terms you may see</a></li>
+</ol></nav>
+<div class="primer-intro"><p class="lead">This primer explains the words you will see in the protocols. You do not need any science background. If a term in your report is not covered here, ask your genetics team.</p></div>
+<section id="en1"><h2 class="sec"><span class="secnum">1</span> What is a gene?</h2>
+<p>Your body is built and run from a set of instructions called DNA. DNA is divided into sections, and each section that carries the instructions for one job is called a gene. A gene might tell the body how to repair damaged cells, how to build a protein, or how to control growth.</p>
+<p>You have roughly 20,000 genes. You inherit two copies of almost every gene: one from your biological mother and one from your biological father.</p>
+<p class="analogy">Think of DNA as a very long cookbook, and each gene as a single recipe in it.</p>
+<figure class="fig">
+<svg aria-label="Diagram showing how a cell contains chromosomes, which contain DNA, which is divided into genes." role="img" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+<!-- cell -->
+<circle cx="70" cy="100" fill="#e8f2fb" r="52" stroke="#0083d0" stroke-width="2"></circle>
+<circle cx="70" cy="100" fill="#bcdcf0" r="26" stroke="#005a9e" stroke-width="1.5"></circle>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="70" y="170">Cell</text>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="70" y="104">nucleus</text>
+<!-- arrow -->
+<path d="M132 100 H172" marker-end="url(#en-ah)" stroke="#5d716c" stroke-width="1.5"></path>
+<!-- chromosome (X shape) -->
+<g transform="translate(210,100)">
+<path d="M-12 -38 Q -4 -10 -12 18 M12 -38 Q 4 -10 12 18 M-12 38 Q -4 10 -12 -18 M12 38 Q 4 10 12 -18" fill="none" stroke="#005a9e" stroke-linecap="round" stroke-width="9"></path>
+<circle fill="#0083d0" r="6"></circle>
+</g>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="210" y="170">Chromosome</text>
+<!-- arrow -->
+<path d="M240 100 H290" marker-end="url(#en-ah)" stroke="#5d716c" stroke-width="1.5"></path>
+<!-- DNA double helix segment -->
+<g fill="none" stroke="#0083d0" stroke-width="2.4" transform="translate(300,60)">
+<path d="M10 0 Q 35 20 10 40 T 10 80"></path>
+<path d="M40 0 Q 15 20 40 40 T 40 80"></path>
+</g>
+<g stroke="#9fd4ee" stroke-width="1.6">
+<line x1="316" x2="334" y1="68" y2="68"></line><line x1="318" x2="332" y1="88" y2="88"></line>
+<line x1="316" x2="334" y1="108" y2="108"></line><line x1="318" x2="332" y1="128" y2="128"></line>
+</g>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="325" y="170">DNA</text>
+<!-- arrow -->
+<path d="M352 100 H392" marker-end="url(#en-ah)" stroke="#5d716c" stroke-width="1.5"></path>
+<!-- gene = highlighted stretch of DNA -->
+<g transform="translate(410,90)">
+<rect fill="#fff" height="24" rx="6" stroke="#dde7e4" width="170" x="0" y="-6"></rect>
+<rect fill="#0083d0" height="24" rx="6" width="52" x="0" y="-6"></rect>
+<rect fill="#cfe4f5" height="24" width="40" x="70" y="-6"></rect>
+<rect fill="#bcdcf0" height="24" rx="6" width="42" x="128" y="-6"></rect>
+</g>
+<text fill="#0b3a63" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" text-anchor="middle" x="436" y="78">gene</text>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="495" y="170">Genes</text>
+<defs>
+<marker id="en-ah" markerHeight="8" markerWidth="8" orient="auto" refX="6" refY="3">
+<path d="M0 0 L6 3 L0 6 Z" fill="#5d716c"></path>
+</marker>
+</defs>
+</svg>
+<figcaption>Every cell holds your chromosomes. Each chromosome is one long, tightly coiled strand of <span class="fig-key">DNA</span>, and a <span class="fig-key">gene</span> is a section of that strand carrying the instructions for one job.</figcaption>
+</figure>
+</section><section id="en2"><h2 class="sec"><span class="secnum">2</span> What is a variant (or mutation)?</h2>
+<p>A variant is a change in the spelling of a gene. Some variants make no difference. Some change how the gene works. When a variant stops a gene from doing its job properly, it can raise the risk of a health condition.</p>
+<p>Laboratories do not simply call a variant "good" or "bad." Each is placed on a five-step scale based on how strong the evidence is. The two ends, benign and pathogenic, are confident calls. The steps beside them, likely benign and likely pathogenic, lean one way but with less certainty. In the middle sits the VUS, a variant of uncertain significance, where there is not yet enough evidence to say which way it falls. A VUS is not a diagnosis, and it is not used to guide treatment; many are eventually reclassified toward benign as more data accumulate.</p>
+<p class="analogy">A typo in a recipe. Most typos you would never notice; a few change the dish, and sometimes you cannot yet tell which.</p>
+<figure class="fig">
+<svg aria-label="A five-step scale of variant classification from benign on the left to pathogenic on the right, with the VUS in the uncertain middle. A pointer marks the VUS position." role="img" viewBox="0 0 600 188" xmlns="http://www.w3.org/2000/svg">
+<!-- segmented bar -->
+<g>
+<rect fill="#2f9e8f" height="30" width="104" x="40" y="70"></rect>
+<rect fill="#9ccab0" height="30" width="104" x="144" y="70"></rect>
+<rect fill="#e7d27a" height="30" width="104" x="248" y="70"></rect>
+<rect fill="#d99a6c" height="30" width="104" x="352" y="70"></rect>
+<rect fill="#b5462f" height="30" width="104" x="456" y="70"></rect>
+<rect fill="none" height="30" stroke="#fff" stroke-width="0" width="520" x="40" y="70"></rect>
+<!-- dividers -->
+<g stroke="#fbfdfc" stroke-width="2">
+<line x1="144" x2="144" y1="70" y2="100"></line>
+<line x1="248" x2="248" y1="70" y2="100"></line>
+<line x1="352" x2="352" y1="70" y2="100"></line>
+<line x1="456" x2="456" y1="70" y2="100"></line>
+</g>
+</g>
+<!-- tier labels -->
+<g fill="#0b3a63" font-family="Inter,sans-serif" font-size="11" text-anchor="middle">
+<text font-weight="600" x="92" y="120">Benign</text>
+<text x="196" y="120">Likely</text><text x="196" y="133">benign</text>
+<text fill="#7a5c00" font-weight="700" x="300" y="120">VUS</text>
+<text x="404" y="120">Likely</text><text x="404" y="133">pathogenic</text>
+<text fill="#8a2f1c" font-weight="600" x="508" y="120">Pathogenic</text>
+</g>
+<!-- short codes under bar -->
+<g fill="#5d716c" font-family="IBM Plex Mono,monospace" font-size="9.5" text-anchor="middle">
+<text x="92" y="152">B</text>
+<text x="196" y="152">LB</text>
+<text x="300" y="152">VUS</text>
+<text x="404" y="152">LP</text>
+<text x="508" y="152">P</text>
+</g>
+<!-- pointer to VUS -->
+<g>
+<path d="M300 40 L308 58 L292 58 Z" fill="#7a5c00"></path>
+<line stroke="#7a5c00" stroke-width="2" x1="300" x2="300" y1="58" y2="70"></line>
+<text fill="#7a5c00" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="300" y="30">uncertain</text>
+</g>
+<!-- end arrows -->
+<g fill="#5d716c" font-family="Inter,sans-serif" font-size="10">
+<text text-anchor="start" x="40" y="176">harmless &larr;</text>
+<text text-anchor="end" x="560" y="176">&rarr; harmful</text>
+</g>
+</svg>
+<figcaption>The five-step classification scale. A <span class="fig-key" style="color:#7a5c00">VUS</span> sits in the uncertain middle, where evidence is not yet sufficient to call a variant benign or pathogenic. Only the <span class="fig-key" style="color:#8a2f1c">pathogenic</span> and likely pathogenic tiers are used to guide medical decisions.</figcaption>
+</figure>
+<figure class="fig">
+<svg aria-label="Two copies of a gene. One is working normally; the other carries a harmful variant marked in red." role="img" viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg">
+<!-- working copy -->
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="150" y="26">Working copy</text>
+<g transform="translate(40,40)">
+<rect fill="#fff" height="34" rx="8" stroke="#dde7e4" width="220" x="0" y="0"></rect>
+<rect fill="#0083d0" height="34" rx="8" width="60" x="0" y="0"></rect>
+<rect fill="#bcdcf0" height="34" width="50" x="80" y="0"></rect>
+<rect fill="#cfe4f5" height="34" rx="8" width="70" x="150" y="0"></rect>
+</g>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="150" y="104">reads correctly</text>
+<!-- altered copy -->
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="450" y="26">Copy with a variant</text>
+<g transform="translate(340,40)">
+<rect fill="#fff" height="34" rx="8" stroke="#dde7e4" width="220" x="0" y="0"></rect>
+<rect fill="#0083d0" height="34" rx="8" width="60" x="0" y="0"></rect>
+<rect fill="#bcdcf0" height="34" width="50" x="80" y="0"></rect>
+<rect fill="#cfe4f5" height="34" rx="8" width="70" x="150" y="0"></rect>
+<!-- the typo -->
+<rect fill="#b5462f" height="44" rx="3" width="16" x="98" y="-5"></rect>
+<text fill="#b5462f" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="700" text-anchor="middle" x="106" y="-10">!</text>
+</g>
+<text fill="#b5462f" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="450" y="104">one change alters the instruction</text>
+</svg>
+<figcaption>You carry two copies of almost every gene. A <span class="fig-key" style="color:#b5462f">variant</span> is a change in one copy's spelling. Whether that matters depends on the gene and the inheritance pattern below.</figcaption>
+</figure>
+</section><section id="en3"><h2 class="sec"><span class="secnum">3</span> How conditions are inherited</h2>
+<p>Because you carry two copies of each gene, what matters is whether a condition needs one altered copy or both. The patterns below describe that.</p>
+<div class="term">
+<h3>Autosomal dominant (AD)</h3>
+<p>One altered copy of the gene is enough to raise risk, even though the other copy is normal. A parent who carries it has, on average, a 50% chance of passing it to each child. Most hereditary cancer genes, including BRCA1, BRCA2, and TP53, follow this pattern.</p>
+</div>
+<figure class="fig">
+<svg aria-label="A carrier father (square) and an unaffected mother (circle). On average half the children carry the variant." role="img" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+<!-- parents -->
+<g font-family="Inter,sans-serif">
+<!-- carrier father (square, left) -->
+<rect fill="#fdeae5" height="44" rx="6" stroke="#b5462f" stroke-width="2.5" width="44" x="98" y="18"></rect>
+<text fill="#b5462f" font-size="13" font-weight="600" text-anchor="middle" x="120" y="45">A/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="120" y="82">carrier father</text>
+<!-- unaffected mother (circle, right) -->
+<circle cx="320" cy="40" fill="#e8f2fb" r="22" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="13" font-weight="600" text-anchor="middle" x="320" y="45">n/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="320" y="82">unaffected mother</text>
+</g>
+<!-- connector -->
+<path d="M142 40 H298" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M220 40 V108" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M90 108 H350" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M90 108 V120 M177 108 V120 M263 108 V120 M350 108 V120" stroke="#5d716c" stroke-width="1.4"></path>
+<!-- children -->
+<g font-family="Inter,sans-serif">
+<circle cx="90" cy="145" fill="#fdeae5" r="19" stroke="#b5462f" stroke-width="2.5"></circle>
+<text fill="#b5462f" font-size="12" font-weight="600" text-anchor="middle" x="90" y="150">A/n</text>
+<circle cx="177" cy="145" fill="#e8f2fb" r="19" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="12" font-weight="600" text-anchor="middle" x="177" y="150">n/n</text>
+<circle cx="263" cy="145" fill="#fdeae5" r="19" stroke="#b5462f" stroke-width="2.5"></circle>
+<text fill="#b5462f" font-size="12" font-weight="600" text-anchor="middle" x="263" y="150">A/n</text>
+<circle cx="350" cy="145" fill="#e8f2fb" r="19" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="12" font-weight="600" text-anchor="middle" x="350" y="150">n/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="220" y="185">each child: 50% chance of carrying the variant</text>
+</g>
+<!-- legend -->
+<g font-family="Inter,sans-serif" font-size="11">
+<circle cx="430" cy="40" fill="#fdeae5" r="9" stroke="#b5462f" stroke-width="2"></circle>
+<text fill="#0b3a63" x="446" y="44">carries variant (A)</text>
+<circle cx="430" cy="68" fill="#e8f2fb" r="9" stroke="#0083d0" stroke-width="2"></circle>
+<text fill="#0b3a63" x="446" y="72">two normal copies (n)</text>
+</g>
+</svg>
+<figcaption>Autosomal dominant: a single altered copy <span class="fig-key" style="color:#b5462f">(A)</span> is enough. On average, half of the children inherit it.</figcaption>
+</figure>
+<div class="term">
+<h3>De novo (a new variant)</h3>
+<p>Sometimes a dominant variant is not inherited from either parent but appears for the first time in the child, arising in the egg, the sperm, or early development. This is called a de novo variant. Neither parent carries it, yet the child is affected. The child can still pass it on to their own children in the usual autosomal dominant way, with a 50% chance each. A de novo finding often means the chance of the same condition in the parents' future children is low, though not zero.</p>
+</div>
+<figure class="fig">
+<svg aria-label="De novo: two parents with two normal copies each, and one child who carries a new variant that neither parent has." role="img" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+<g font-family="Inter,sans-serif">
+<!-- father, unaffected (square, left) -->
+<rect fill="#e8f2fb" height="44" rx="6" stroke="#0083d0" stroke-width="2.5" width="44" x="168" y="18"></rect>
+<text fill="#0b3a63" font-size="13" font-weight="600" text-anchor="middle" x="190" y="45">n/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="190" y="82">father, no variant</text>
+<!-- mother, unaffected (circle, right) -->
+<circle cx="310" cy="40" fill="#e8f2fb" r="22" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="13" font-weight="600" text-anchor="middle" x="310" y="45">n/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="310" y="82">mother, no variant</text>
+</g>
+<path d="M212 40 H288" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M250 40 V112" stroke="#5d716c" stroke-width="1.4"></path>
+<!-- single child, affected with new variant -->
+<circle cx="250" cy="145" fill="#fdeae5" r="20" stroke="#b5462f" stroke-width="2.5"></circle>
+<text fill="#b5462f" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="250" y="150">A/n</text>
+<!-- starburst marking the new variant -->
+<g stroke="#b5462f" stroke-width="1.6">
+<line x1="250" x2="250" y1="118" y2="110"></line><line x1="272" x2="278" y1="124" y2="118"></line>
+<line x1="228" x2="222" y1="124" y2="118"></line>
+</g>
+<text fill="#b5462f" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="250" y="184">child, new variant</text>
+<!-- legend -->
+<g font-family="Inter,sans-serif" font-size="11">
+<circle cx="430" cy="40" fill="#fdeae5" r="9" stroke="#b5462f" stroke-width="2"></circle>
+<text fill="#0b3a63" x="446" y="44">new variant (A)</text>
+<circle cx="430" cy="68" fill="#e8f2fb" r="9" stroke="#0083d0" stroke-width="2"></circle>
+<text fill="#0b3a63" x="446" y="72">two normal copies (n)</text>
+</g>
+</svg>
+<figcaption>De novo: neither parent carries the variant, yet it appears <span class="fig-key" style="color:#b5462f">new</span> in the child. The affected child can still pass it on with a 50% chance, like any autosomal dominant variant.</figcaption>
+</figure>
+<div class="term">
+<h3>Autosomal recessive (AR)</h3>
+<p>Both copies of the gene must be altered for the condition to appear. A person with only one altered copy is a "carrier," usually healthy, but able to pass that copy on. A condition appears when a child inherits an altered copy from each parent. MUTYH-associated polyposis follows this pattern.</p>
+</div>
+<figure class="fig">
+<svg aria-label="Two carrier parents. On average one in four children is affected, two are carriers, one is unaffected." role="img" viewBox="0 0 560 205" xmlns="http://www.w3.org/2000/svg">
+<g font-family="Inter,sans-serif">
+<!-- two carrier parents: father (square, left), mother (circle, right) -->
+<rect fill="#fff3da" height="44" rx="6" stroke="#d99a1c" stroke-width="2.5" width="44" x="158" y="16"></rect>
+<text fill="#8a5d00" font-size="13" font-weight="600" text-anchor="middle" x="180" y="43">A/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="180" y="80">carrier father</text>
+<circle cx="320" cy="38" fill="#fff3da" r="22" stroke="#d99a1c" stroke-width="2.5"></circle>
+<text fill="#8a5d00" font-size="13" font-weight="600" text-anchor="middle" x="320" y="43">A/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="320" y="80">carrier mother</text>
+</g>
+<path d="M202 38 H298" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M250 38 V106" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M100 106 H400" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M100 106 V118 M200 106 V118 M300 106 V118 M400 106 V118" stroke="#5d716c" stroke-width="1.4"></path>
+<g font-family="Inter,sans-serif">
+<!-- affected -->
+<circle cx="100" cy="143" fill="#fdeae5" r="19" stroke="#b5462f" stroke-width="2.5"></circle>
+<text fill="#b5462f" font-size="12" font-weight="600" text-anchor="middle" x="100" y="148">A/A</text>
+<text fill="#b5462f" font-size="10" text-anchor="middle" x="100" y="178">affected</text>
+<!-- carriers -->
+<circle cx="200" cy="143" fill="#fff3da" r="19" stroke="#d99a1c" stroke-width="2.5"></circle>
+<text fill="#8a5d00" font-size="12" font-weight="600" text-anchor="middle" x="200" y="148">A/n</text>
+<text fill="#8a5d00" font-size="10" text-anchor="middle" x="200" y="178">carrier</text>
+<circle cx="300" cy="143" fill="#fff3da" r="19" stroke="#d99a1c" stroke-width="2.5"></circle>
+<text fill="#8a5d00" font-size="12" font-weight="600" text-anchor="middle" x="300" y="148">A/n</text>
+<text fill="#8a5d00" font-size="10" text-anchor="middle" x="300" y="178">carrier</text>
+<!-- unaffected -->
+<circle cx="400" cy="143" fill="#e8f2fb" r="19" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="12" font-weight="600" text-anchor="middle" x="400" y="148">n/n</text>
+<text fill="#0b3a63" font-size="10" text-anchor="middle" x="400" y="178">unaffected</text>
+</g>
+<!-- legend -->
+<g font-family="Inter,sans-serif" font-size="10.5">
+<text fill="#5d716c" text-anchor="middle" x="470" y="128">per child,</text>
+<text fill="#5d716c" text-anchor="middle" x="470" y="143">on average:</text>
+<text fill="#b5462f" font-weight="600" text-anchor="middle" x="470" y="162">1 in 4 affected</text>
+</g>
+</svg>
+<figcaption>Autosomal recessive: both copies must be altered. When both parents are carriers, on average one child in four is affected, two are carriers, and one is unaffected.</figcaption>
+</figure>
+<div class="term">
+<h3>X-linked</h3>
+<p>The altered gene sits on the X chromosome, one of the two chromosomes that determine sex. Males have one X and one Y; females have two X chromosomes. Because of this, an X-linked condition affects males and females differently, and there are two patterns depending on whether one altered copy is enough.</p>
+<p style="margin-top:8px;font-size:.86rem;color:var(--muted)">In the figures below, a <strong>square</strong> is male and a <strong>circle</strong> is female, the standard way family trees are drawn in genetics.</p>
+</div>
+<h3>X-linked recessive</h3>
+<p style="margin:0 0 4px">A male is affected if his single X carries the variant, because he has no second X to compensate. A female usually needs both of her X copies altered to be affected, so she is typically an unaffected carrier with just one. Most carrier mothers are healthy but can pass the variant on.</p>
+<figure class="fig">
+<svg aria-label="X-linked recessive: a carrier mother and unaffected father. Sons have a 50 percent chance of being affected; daughters have a 50 percent chance of being carriers." role="img" viewBox="0 0 560 215" xmlns="http://www.w3.org/2000/svg">
+<g font-family="Inter,sans-serif">
+<!-- unaffected father (square, left) -->
+<rect fill="#e8f2fb" height="44" rx="6" stroke="#0083d0" stroke-width="2.5" width="44" x="168" y="18"></rect>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="190" y="84">unaffected father</text>
+<!-- carrier mother (circle, right) -->
+<circle cx="310" cy="40" fill="#fff3da" r="22" stroke="#d99a1c" stroke-width="2.5"></circle>
+<line stroke="#d99a1c" stroke-width="2.5" x1="310" x2="310" y1="18" y2="62"></line>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="310" y="84">carrier mother</text>
+</g>
+<path d="M212 40 H288" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M250 40 V108" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M110 108 H390" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M110 108 V120 M203 108 V120 M297 108 V120 M390 108 V120" stroke="#5d716c" stroke-width="1.4"></path>
+<g font-family="Inter,sans-serif">
+<!-- daughter unaffected -->
+<circle cx="110" cy="145" fill="#e8f2fb" r="18" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="110" y="180">daughter</text>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="110" y="193">unaffected</text>
+<!-- daughter carrier -->
+<circle cx="203" cy="145" fill="#fff3da" r="18" stroke="#d99a1c" stroke-width="2.5"></circle>
+<line stroke="#d99a1c" stroke-width="2.5" x1="203" x2="203" y1="127" y2="163"></line>
+<text fill="#8a5d00" font-size="9.5" text-anchor="middle" x="203" y="180">daughter</text>
+<text fill="#8a5d00" font-size="9.5" text-anchor="middle" x="203" y="193">carrier</text>
+<!-- son unaffected -->
+<rect fill="#e8f2fb" height="36" rx="6" stroke="#0083d0" stroke-width="2.5" width="36" x="279" y="127"></rect>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="297" y="180">son</text>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="297" y="193">unaffected</text>
+<!-- son affected -->
+<rect fill="#b5462f" height="36" rx="6" stroke="#b5462f" stroke-width="2.5" width="36" x="372" y="127"></rect>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="390" y="180">son</text>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="390" y="193">affected</text>
+</g>
+<!-- legend -->
+<g font-family="Inter,sans-serif" font-size="10.5">
+<rect fill="#fff" height="15" rx="3" stroke="#5d716c" stroke-width="1.5" width="15" x="450" y="28"></rect>
+<text fill="#0b3a63" x="472" y="40">male</text>
+<circle cx="457" cy="58" fill="#fff" r="8" stroke="#5d716c" stroke-width="1.5"></circle>
+<text fill="#0b3a63" x="472" y="62">female</text>
+<rect fill="#b5462f" height="15" rx="3" stroke="#b5462f" stroke-width="1.5" width="15" x="450" y="78"></rect>
+<text fill="#0b3a63" x="472" y="90">affected</text>
+<rect fill="#fff3da" height="15" rx="3" stroke="#d99a1c" stroke-width="1.5" width="15" x="450" y="104"></rect>
+<line stroke="#d99a1c" stroke-width="1.5" x1="457.5" x2="457.5" y1="104" y2="119"></line>
+<text fill="#0b3a63" x="472" y="116">carrier</text>
+</g>
+</svg>
+<figcaption>X-linked recessive, carrier mother &times; unaffected father: each son has a 50% chance of being <span class="fig-key" style="color:#b5462f">affected</span>, and each daughter has a 50% chance of being a <span class="fig-key" style="color:#8a5d00">carrier</span>. Examples include haemophilia and Duchenne muscular dystrophy.</figcaption>
+</figure>
+<h3>X-linked dominant</h3>
+<p style="margin:0 0 4px">One altered X copy is enough to cause the condition. An affected mother carries the variant on one of her two X chromosomes, so each child, son or daughter, has about a 50% chance of inheriting it and being affected. Affected males often have more pronounced features than affected females, because they have no second X to offset the change.</p>
+<figure class="fig">
+<svg aria-label="X-linked dominant with an affected mother: each child, son or daughter, has about a 50 percent chance of being affected." role="img" viewBox="0 0 560 215" xmlns="http://www.w3.org/2000/svg">
+<g font-family="Inter,sans-serif">
+<!-- unaffected father (square, left) -->
+<rect fill="#e8f2fb" height="44" rx="6" stroke="#0083d0" stroke-width="2.5" width="44" x="168" y="18"></rect>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="190" y="84">unaffected father</text>
+<!-- affected mother (circle, right) -->
+<circle cx="310" cy="40" fill="#fdeae5" r="22" stroke="#b5462f" stroke-width="2.5"></circle>
+<line stroke="#b5462f" stroke-width="2.5" x1="310" x2="310" y1="18" y2="62"></line>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="310" y="84">affected mother</text>
+</g>
+<path d="M212 40 H288" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M250 40 V108" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M110 108 H390" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M110 108 V120 M203 108 V120 M297 108 V120 M390 108 V120" stroke="#5d716c" stroke-width="1.4"></path>
+<g font-family="Inter,sans-serif">
+<!-- daughter affected -->
+<circle cx="110" cy="145" fill="#b5462f" r="18" stroke="#b5462f" stroke-width="2.5"></circle>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="110" y="180">daughter</text>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="110" y="193">affected</text>
+<!-- daughter unaffected -->
+<circle cx="203" cy="145" fill="#e8f2fb" r="18" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="203" y="180">daughter</text>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="203" y="193">unaffected</text>
+<!-- son affected -->
+<rect fill="#b5462f" height="36" rx="6" stroke="#b5462f" stroke-width="2.5" width="36" x="279" y="127"></rect>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="297" y="180">son</text>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="297" y="193">affected</text>
+<!-- son unaffected -->
+<rect fill="#e8f2fb" height="36" rx="6" stroke="#0083d0" stroke-width="2.5" width="36" x="372" y="127"></rect>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="390" y="180">son</text>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="390" y="193">unaffected</text>
+</g>
+<!-- legend -->
+<g font-family="Inter,sans-serif" font-size="10.5">
+<rect fill="#fdeae5" height="15" rx="2" stroke="#b5462f" stroke-width="1.5" width="15" x="450" y="36"></rect>
+<text fill="#0b3a63" x="472" y="48">affected</text>
+<circle cx="457" cy="70" fill="#e8f2fb" r="8" stroke="#0083d0" stroke-width="1.5"></circle>
+<text fill="#0b3a63" x="472" y="74">unaffected</text>
+</g>
+</svg>
+<figcaption>X-linked dominant, affected mother &times; unaffected father: each child, daughter or son, has about a 50% chance of being <span class="fig-key" style="color:#b5462f">affected</span>. In some X-linked dominant conditions, affected males do not survive to birth, so those families see mainly affected daughters.</figcaption>
+</figure>
+<div class="term">
+<h3>Polygenic</h3>
+<p>Risk comes not from one altered gene but from the combined effect of many common genetic differences, each adding a small amount. This is summarised as a polygenic risk score (PRS). Unlike the patterns above, polygenic risk is not passed down in a simple yes or no way; it reflects the overall mix of variants a person happens to inherit.</p>
+</div>
+<figure class="fig">
+<svg aria-label="Many small genetic effects add up into a bell-shaped curve of risk across a population, from lower to higher." role="img" viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg">
+<!-- many small dots stacking -->
+<g fill="#4ca6dd">
+<circle cx="40" cy="30" r="4"></circle><circle cx="62" cy="24" r="4"></circle><circle cx="84" cy="34" r="4"></circle>
+<circle cx="106" cy="22" r="4"></circle><circle cx="128" cy="32" r="4"></circle><circle cx="150" cy="26" r="4"></circle>
+<circle cx="50" cy="44" r="4"></circle><circle cx="95" cy="46" r="4"></circle><circle cx="140" cy="44" r="4"></circle>
+</g>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="95" y="14">many common variants, each with a tiny effect</text>
+<!-- plus to curve -->
+<path d="M180 38 H214" marker-end="url(#en-ah2)" stroke="#5d716c" stroke-width="1.5"></path>
+<!-- bell curve -->
+<g transform="translate(230,40)">
+<defs>
+<clippath id="en-bellClip">
+<path d="M0 110 C 70 110, 100 14, 150 14 C 200 14, 230 110, 300 110 Z"></path>
+</clippath>
+</defs>
+<!-- base curve fill (teal) -->
+<path d="M0 110 C 70 110, 100 14, 150 14 C 200 14, 230 110, 300 110 Z" fill="#e8f2fb"></path>
+<!-- high-risk region: red fill clipped to the curve, covering the upper-end tail -->
+<rect clip-path="url(#en-bellClip)" fill="#f3b8ab" height="110" width="68" x="232" y="0"></rect>
+<!-- curve outline on top -->
+<path d="M0 110 C 70 110, 100 14, 150 14 C 200 14, 230 110, 300 110 Z" fill="none" stroke="#0083d0" stroke-width="2"></path>
+<!-- axis -->
+<line stroke="#0b3a63" stroke-width="1.5" x1="0" x2="300" y1="110" y2="110"></line>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="10.5" x="20" y="128">lower risk</text>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="150" y="128">average</text>
+<text fill="#b5462f" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="end" x="300" y="128">higher risk</text>
+<!-- label for the red region -->
+<text fill="#8a2f1c" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="266" y="50">highest</text>
+<text fill="#8a2f1c" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="266" y="61">risk</text>
+</g>
+<defs>
+<marker id="en-ah2" markerHeight="8" markerWidth="8" orient="auto" refX="6" refY="3">
+<path d="M0 0 L6 3 L0 6 Z" fill="#5d716c"></path>
+</marker>
+</defs>
+</svg>
+<figcaption>Polygenic risk: hundreds of small effects combine. Most people land near the middle of the curve; those at the upper end, shaded <span class="fig-key" style="color:#b5462f">red</span>, carry the highest genetic risk.</figcaption>
+</figure>
+<h3>Mitochondrial inheritance</h3>
+<p style="margin:0 0 4px">A small number of genes sit outside the cell nucleus, inside the mitochondria, the structures that power our cells. These genes are passed down almost entirely through the egg, so a condition caused by a mitochondrial gene comes from the mother and can be passed by a mother to all of her children, sons and daughters alike. Fathers do not pass these genes on. The amount of altered mitochondrial DNA can vary from person to person, which is one reason the same variant can cause different degrees of illness within a family.</p>
+<h3>Epigenetic imprinting</h3>
+<p style="margin:0 0 4px">For most genes, the copy from each parent works the same way. For a few genes, only one parent's copy is normally switched on, while the other is kept quiet, a process called imprinting. For these genes the parent the copy came from matters. If the working copy is missing or altered, a condition can appear even though the other copy looks normal, because that other copy was never meant to be active. This is why a handful of conditions depend not just on which variant is inherited, but on whether it came from the mother or the father.</p>
+</section><section id="en4"><h2 class="sec"><span class="secnum">4</span> A few more terms you may see</h2>
+<div class="term">
+<h3>Carrier</h3>
+<p>Someone who has one altered copy of a recessive gene. Usually healthy, but can pass the copy to children.</p>
+</div>
+<div class="term">
+<h3>Penetrance</h3>
+<p>The chance that someone carrying a harmful variant actually develops the related condition. High penetrance means most carriers are affected; lower penetrance means many are not. This is why a variant raises risk rather than guaranteeing an outcome.</p>
+</div>
+<p style="margin-top:22px;color:var(--muted);font-size:.84rem">This primer is general education and does not replace a consultation. Your own report should be interpreted with your genetics team.</p>
+</section>
+<div class="footer"><p>This page is a patient information resource intended to support, not replace, individual genetic counselling. Prepared for Medical Genetics · Genaissance.</p><p>© 2026 Dr. Andrew Shuen · Medical Genetics · Genaissance</p></div>
+</div>
+<div class="lang-fr" id="lang-fr">
+<header class="masthead">
+  <div class="eyebrow">Information aux patients · Notions de génétique</div>
+  <h1>La génétique en bref</h1>
+  <p class="standfirst">Une introduction en langage clair aux gènes et à la transmission des maladies.</p>
+  <div class="authorpanel"><i class="ti ti-stethoscope"></i><div class="who"><div class="name">Dr. Andrew Shuen, MD PhD FRCPC DABMGG</div><div class="role">Génétique médicale · Genaissance</div></div></div>
+  <div class="meta"><span class="chip">Introduction pour les patients</span><span class="chip">Notions de base</span></div>
+</header>
+<nav class="toc ui"><h2>Sommaire</h2><ol>
+<li><a href="#fr1">Qu&#x27;est-ce qu&#x27;un gène?</a></li><li><a href="#fr2">Qu&#x27;est-ce qu&#x27;un variant (ou une mutation)?</a></li><li><a href="#fr3">Comment les maladies se transmettent</a></li><li><a href="#fr4">Quelques autres termes que vous pourriez voir</a></li>
+</ol></nav>
+<div class="primer-intro"><p class="lead">Cette introduction explique les mots que vous verrez dans les protocoles. Aucune formation scientifique n'est n&eacute;cessaire. Si un terme de votre rapport n'est pas expliqu&eacute; ici, demandez &agrave; votre &eacute;quipe de g&eacute;n&eacute;tique.</p></div>
+<section id="fr1"><h2 class="sec"><span class="secnum">1</span> Qu&#x27;est-ce qu&#x27;un gène?</h2>
+<p>Votre corps est construit et fonctionne &agrave; partir d'un ensemble d'instructions appel&eacute; ADN. L'ADN est divis&eacute; en sections, et chaque section qui porte les instructions d'une t&acirc;che s'appelle un g&egrave;ne. Un g&egrave;ne peut indiquer au corps comment r&eacute;parer des cellules endommag&eacute;es, comment fabriquer une prot&eacute;ine ou comment contr&ocirc;ler la croissance.</p>
+<p>Vous avez environ 20 000 g&egrave;nes. Vous h&eacute;ritez de deux copies de presque chaque g&egrave;ne : une de votre m&egrave;re biologique et une de votre p&egrave;re biologique.</p>
+<p class="analogy">Imaginez l'ADN comme un tr&egrave;s long livre de recettes, et chaque g&egrave;ne comme une seule recette &agrave; l'int&eacute;rieur.</p>
+<figure class="fig">
+<svg aria-label="Diagram showing how a cell contains chromosomes, which contain DNA, which is divided into genes." role="img" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+<!-- cell -->
+<circle cx="70" cy="100" fill="#e8f2fb" r="52" stroke="#0083d0" stroke-width="2"></circle>
+<circle cx="70" cy="100" fill="#bcdcf0" r="26" stroke="#005a9e" stroke-width="1.5"></circle>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="70" y="170">Cellule</text>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="70" y="104">noyau</text>
+<!-- arrow -->
+<path d="M132 100 H172" marker-end="url(#fr-ah)" stroke="#5d716c" stroke-width="1.5"></path>
+<!-- chromosome (X shape) -->
+<g transform="translate(210,100)">
+<path d="M-12 -38 Q -4 -10 -12 18 M12 -38 Q 4 -10 12 18 M-12 38 Q -4 10 -12 -18 M12 38 Q 4 10 12 -18" fill="none" stroke="#005a9e" stroke-linecap="round" stroke-width="9"></path>
+<circle fill="#0083d0" r="6"></circle>
+</g>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="210" y="170">Chromosome</text>
+<!-- arrow -->
+<path d="M240 100 H290" marker-end="url(#fr-ah)" stroke="#5d716c" stroke-width="1.5"></path>
+<!-- DNA double helix segment -->
+<g fill="none" stroke="#0083d0" stroke-width="2.4" transform="translate(300,60)">
+<path d="M10 0 Q 35 20 10 40 T 10 80"></path>
+<path d="M40 0 Q 15 20 40 40 T 40 80"></path>
+</g>
+<g stroke="#9fd4ee" stroke-width="1.6">
+<line x1="316" x2="334" y1="68" y2="68"></line><line x1="318" x2="332" y1="88" y2="88"></line>
+<line x1="316" x2="334" y1="108" y2="108"></line><line x1="318" x2="332" y1="128" y2="128"></line>
+</g>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="325" y="170">ADN</text>
+<!-- arrow -->
+<path d="M352 100 H392" marker-end="url(#fr-ah)" stroke="#5d716c" stroke-width="1.5"></path>
+<!-- gene = highlighted stretch of DNA -->
+<g transform="translate(410,90)">
+<rect fill="#fff" height="24" rx="6" stroke="#dde7e4" width="170" x="0" y="-6"></rect>
+<rect fill="#0083d0" height="24" rx="6" width="52" x="0" y="-6"></rect>
+<rect fill="#cfe4f5" height="24" width="40" x="70" y="-6"></rect>
+<rect fill="#bcdcf0" height="24" rx="6" width="42" x="128" y="-6"></rect>
+</g>
+<text fill="#0b3a63" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" text-anchor="middle" x="436" y="78">g&egrave;ne</text>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="495" y="170">G&egrave;nes</text>
+<defs>
+<marker id="fr-ah" markerHeight="8" markerWidth="8" orient="auto" refX="6" refY="3">
+<path d="M0 0 L6 3 L0 6 Z" fill="#5d716c"></path>
+</marker>
+</defs>
+</svg>
+<figcaption>Chaque cellule contient vos chromosomes. Chaque chromosome est un long brin d'<span class="fig-key">ADN</span> &eacute;troitement enroul&eacute;, et un <span class="fig-key">g&egrave;ne</span> est une section de ce brin qui porte les instructions d'une t&acirc;che.</figcaption>
+</figure>
+</section><section id="fr2"><h2 class="sec"><span class="secnum">2</span> Qu&#x27;est-ce qu&#x27;un variant (ou une mutation)?</h2>
+<p>Un variant est un changement dans l'orthographe d'un g&egrave;ne. Certains variants n'ont aucun effet. D'autres modifient le fonctionnement du g&egrave;ne. Lorsqu'un variant emp&ecirc;che un g&egrave;ne de faire son travail correctement, il peut augmenter le risque d'un probl&egrave;me de sant&eacute;.</p>
+<p>Les laboratoires ne qualifient pas simplement un variant de &laquo; bon &raquo; ou &laquo; mauvais &raquo;. Chacun est plac&eacute; sur une &eacute;chelle &agrave; cinq niveaux selon la solidit&eacute; des donn&eacute;es. Les deux extr&eacute;mit&eacute;s, b&eacute;nin et pathog&egrave;ne, sont des conclusions fiables. Les niveaux voisins, probablement b&eacute;nin et probablement pathog&egrave;ne, penchent d'un c&ocirc;t&eacute; mais avec moins de certitude. Au centre se trouve le VSI, un variant de signification incertaine, pour lequel les donn&eacute;es sont insuffisantes pour trancher. Un VSI n'est pas un diagnostic et ne sert pas &agrave; orienter le traitement; beaucoup sont reclass&eacute;s vers &laquo; b&eacute;nin &raquo; &agrave; mesure que les donn&eacute;es s'accumulent.</p>
+<p class="analogy">Une faute de frappe dans une recette. La plupart passent inaper&ccedil;ues; quelques-unes changent le plat, et parfois on ne peut pas encore savoir lesquelles.</p>
+<figure class="fig">
+<svg aria-label="A five-step scale of variant classification from benign on the left to pathogenic on the right, with the VUS in the uncertain middle. A pointer marks the VUS position." role="img" viewBox="0 0 600 188" xmlns="http://www.w3.org/2000/svg">
+<!-- segmented bar -->
+<g>
+<rect fill="#2f9e8f" height="30" width="104" x="40" y="70"></rect>
+<rect fill="#9ccab0" height="30" width="104" x="144" y="70"></rect>
+<rect fill="#e7d27a" height="30" width="104" x="248" y="70"></rect>
+<rect fill="#d99a6c" height="30" width="104" x="352" y="70"></rect>
+<rect fill="#b5462f" height="30" width="104" x="456" y="70"></rect>
+<rect fill="none" height="30" stroke="#fff" stroke-width="0" width="520" x="40" y="70"></rect>
+<!-- dividers -->
+<g stroke="#fbfdfc" stroke-width="2">
+<line x1="144" x2="144" y1="70" y2="100"></line>
+<line x1="248" x2="248" y1="70" y2="100"></line>
+<line x1="352" x2="352" y1="70" y2="100"></line>
+<line x1="456" x2="456" y1="70" y2="100"></line>
+</g>
+</g>
+<!-- tier labels -->
+<g fill="#0b3a63" font-family="Inter,sans-serif" font-size="11" text-anchor="middle">
+<text font-weight="600" x="92" y="120">B&eacute;nin</text>
+<text x="196" y="120">Probabl.</text><text x="196" y="133">b&eacute;nin</text>
+<text fill="#7a5c00" font-weight="700" x="300" y="120">VSI</text>
+<text x="404" y="120">Probabl.</text><text x="404" y="133">pathog&egrave;ne</text>
+<text fill="#8a2f1c" font-weight="600" x="508" y="120">Pathog&egrave;ne</text>
+</g>
+<!-- short codes under bar -->
+<g fill="#5d716c" font-family="IBM Plex Mono,monospace" font-size="9.5" text-anchor="middle">
+<text x="92" y="152">B</text>
+<text x="196" y="152">PB</text>
+<text x="300" y="152">VSI</text>
+<text x="404" y="152">PP</text>
+<text x="508" y="152">P</text>
+</g>
+<!-- pointer to VUS -->
+<g>
+<path d="M300 40 L308 58 L292 58 Z" fill="#7a5c00"></path>
+<line stroke="#7a5c00" stroke-width="2" x1="300" x2="300" y1="58" y2="70"></line>
+<text fill="#7a5c00" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="300" y="30">incertain</text>
+</g>
+<!-- end arrows -->
+<g fill="#5d716c" font-family="Inter,sans-serif" font-size="10">
+<text text-anchor="start" x="40" y="176">sans danger &larr;</text>
+<text text-anchor="end" x="560" y="176">&rarr; nocif</text>
+</g>
+</svg>
+<figcaption>L'&eacute;chelle de classification &agrave; cinq niveaux. Un <span class="fig-key" style="color:#7a5c00">VSI</span> occupe le centre incertain, l&agrave; o&ugrave; les donn&eacute;es ne suffisent pas encore &agrave; qualifier un variant de b&eacute;nin ou de pathog&egrave;ne. Seuls les niveaux <span class="fig-key" style="color:#8a2f1c">pathog&egrave;ne</span> et probablement pathog&egrave;ne servent &agrave; orienter les d&eacute;cisions m&eacute;dicales.</figcaption>
+</figure>
+<figure class="fig">
+<svg aria-label="Two copies of a gene. One is working normally; the other carries a harmful variant marked in red." role="img" viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg">
+<!-- working copy -->
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="150" y="26">Copie fonctionnelle</text>
+<g transform="translate(40,40)">
+<rect fill="#fff" height="34" rx="8" stroke="#dde7e4" width="220" x="0" y="0"></rect>
+<rect fill="#0083d0" height="34" rx="8" width="60" x="0" y="0"></rect>
+<rect fill="#bcdcf0" height="34" width="50" x="80" y="0"></rect>
+<rect fill="#cfe4f5" height="34" rx="8" width="70" x="150" y="0"></rect>
+</g>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="150" y="104">se lit correctement</text>
+<!-- altered copy -->
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="450" y="26">Copie avec un variant</text>
+<g transform="translate(340,40)">
+<rect fill="#fff" height="34" rx="8" stroke="#dde7e4" width="220" x="0" y="0"></rect>
+<rect fill="#0083d0" height="34" rx="8" width="60" x="0" y="0"></rect>
+<rect fill="#bcdcf0" height="34" width="50" x="80" y="0"></rect>
+<rect fill="#cfe4f5" height="34" rx="8" width="70" x="150" y="0"></rect>
+<!-- the typo -->
+<rect fill="#b5462f" height="44" rx="3" width="16" x="98" y="-5"></rect>
+<text fill="#b5462f" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="700" text-anchor="middle" x="106" y="-10">!</text>
+</g>
+<text fill="#b5462f" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="450" y="104">un changement modifie l'instruction</text>
+</svg>
+<figcaption>Vous portez deux copies de presque chaque g&egrave;ne. Un <span class="fig-key" style="color:#b5462f">variant</span> est un changement dans l'orthographe d'une copie. Son importance d&eacute;pend du g&egrave;ne et du mode de transmission ci-dessous.</figcaption>
+</figure>
+</section><section id="fr3"><h2 class="sec"><span class="secnum">3</span> Comment les maladies se transmettent</h2>
+<p>Comme vous portez deux copies de chaque g&egrave;ne, ce qui compte est de savoir si une maladie n&eacute;cessite une copie alt&eacute;r&eacute;e ou les deux. Les modes ci-dessous l'expliquent.</p>
+<div class="term">
+<h3>Autosomique dominant (AD)</h3>
+<p>Une seule copie alt&eacute;r&eacute;e du g&egrave;ne suffit &agrave; augmenter le risque, m&ecirc;me si l'autre copie est normale. Un parent porteur a, en moyenne, 50 % de risque de la transmettre &agrave; chaque enfant. La plupart des g&egrave;nes de cancer h&eacute;r&eacute;ditaire, dont BRCA1, BRCA2 et TP53, suivent ce mode.</p>
+</div>
+<figure class="fig">
+<svg aria-label="A carrier father (square) and an unaffected mother (circle). On average half the children carry the variant." role="img" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+<!-- parents -->
+<g font-family="Inter,sans-serif">
+<!-- carrier father (square, left) -->
+<rect fill="#fdeae5" height="44" rx="6" stroke="#b5462f" stroke-width="2.5" width="44" x="98" y="18"></rect>
+<text fill="#b5462f" font-size="13" font-weight="600" text-anchor="middle" x="120" y="45">A/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="120" y="82">p&egrave;re porteur</text>
+<!-- unaffected mother (circle, right) -->
+<circle cx="320" cy="40" fill="#e8f2fb" r="22" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="13" font-weight="600" text-anchor="middle" x="320" y="45">n/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="320" y="82">m&egrave;re non atteinte</text>
+</g>
+<!-- connector -->
+<path d="M142 40 H298" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M220 40 V108" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M90 108 H350" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M90 108 V120 M177 108 V120 M263 108 V120 M350 108 V120" stroke="#5d716c" stroke-width="1.4"></path>
+<!-- children -->
+<g font-family="Inter,sans-serif">
+<circle cx="90" cy="145" fill="#fdeae5" r="19" stroke="#b5462f" stroke-width="2.5"></circle>
+<text fill="#b5462f" font-size="12" font-weight="600" text-anchor="middle" x="90" y="150">A/n</text>
+<circle cx="177" cy="145" fill="#e8f2fb" r="19" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="12" font-weight="600" text-anchor="middle" x="177" y="150">n/n</text>
+<circle cx="263" cy="145" fill="#fdeae5" r="19" stroke="#b5462f" stroke-width="2.5"></circle>
+<text fill="#b5462f" font-size="12" font-weight="600" text-anchor="middle" x="263" y="150">A/n</text>
+<circle cx="350" cy="145" fill="#e8f2fb" r="19" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="12" font-weight="600" text-anchor="middle" x="350" y="150">n/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="220" y="185">chaque enfant : 50 % de risque de porter le variant</text>
+</g>
+<!-- legend -->
+<g font-family="Inter,sans-serif" font-size="11">
+<circle cx="430" cy="40" fill="#fdeae5" r="9" stroke="#b5462f" stroke-width="2"></circle>
+<text fill="#0b3a63" x="446" y="44">porte le variant (A)</text>
+<circle cx="430" cy="68" fill="#e8f2fb" r="9" stroke="#0083d0" stroke-width="2"></circle>
+<text fill="#0b3a63" x="446" y="72">deux copies normales (n)</text>
+</g>
+</svg>
+<figcaption>Autosomique dominant : une seule copie alt&eacute;r&eacute;e <span class="fig-key" style="color:#b5462f">(A)</span> suffit. En moyenne, la moiti&eacute; des enfants en h&eacute;ritent.</figcaption>
+</figure>
+<div class="term">
+<h3>De novo (un nouveau variant)</h3>
+<p>Parfois, un variant dominant n'est h&eacute;rit&eacute; d'aucun parent mais appara&icirc;t pour la premi&egrave;re fois chez l'enfant, dans l'ovule, le spermatozo&iuml;de ou t&ocirc;t durant le d&eacute;veloppement. On parle alors d'un variant de novo. Aucun parent ne le porte, et pourtant l'enfant est atteint. L'enfant peut tout de m&ecirc;me le transmettre &agrave; ses propres enfants de la fa&ccedil;on autosomique dominante habituelle, avec 50 % de risque &agrave; chaque fois. Un r&eacute;sultat de novo signifie souvent que le risque de la m&ecirc;me maladie chez les futurs enfants des parents est faible, mais pas nul.</p>
+</div>
+<figure class="fig">
+<svg aria-label="De novo: two parents with two normal copies each, and one child who carries a new variant that neither parent has." role="img" viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+<g font-family="Inter,sans-serif">
+<!-- father, unaffected (square, left) -->
+<rect fill="#e8f2fb" height="44" rx="6" stroke="#0083d0" stroke-width="2.5" width="44" x="168" y="18"></rect>
+<text fill="#0b3a63" font-size="13" font-weight="600" text-anchor="middle" x="190" y="45">n/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="190" y="82">p&egrave;re, sans variant</text>
+<!-- mother, unaffected (circle, right) -->
+<circle cx="310" cy="40" fill="#e8f2fb" r="22" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="13" font-weight="600" text-anchor="middle" x="310" y="45">n/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="310" y="82">m&egrave;re, sans variant</text>
+</g>
+<path d="M212 40 H288" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M250 40 V112" stroke="#5d716c" stroke-width="1.4"></path>
+<!-- single child, affected with new variant -->
+<circle cx="250" cy="145" fill="#fdeae5" r="20" stroke="#b5462f" stroke-width="2.5"></circle>
+<text fill="#b5462f" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="250" y="150">A/n</text>
+<!-- starburst marking the new variant -->
+<g stroke="#b5462f" stroke-width="1.6">
+<line x1="250" x2="250" y1="118" y2="110"></line><line x1="272" x2="278" y1="124" y2="118"></line>
+<line x1="228" x2="222" y1="124" y2="118"></line>
+</g>
+<text fill="#b5462f" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="250" y="184">enfant, nouveau variant</text>
+<!-- legend -->
+<g font-family="Inter,sans-serif" font-size="11">
+<circle cx="430" cy="40" fill="#fdeae5" r="9" stroke="#b5462f" stroke-width="2"></circle>
+<text fill="#0b3a63" x="446" y="44">nouveau variant (A)</text>
+<circle cx="430" cy="68" fill="#e8f2fb" r="9" stroke="#0083d0" stroke-width="2"></circle>
+<text fill="#0b3a63" x="446" y="72">deux copies normales (n)</text>
+</g>
+</svg>
+<figcaption>De novo : aucun parent ne porte le variant, qui appara&icirc;t pourtant <span class="fig-key" style="color:#b5462f">nouveau</span> chez l'enfant. L'enfant atteint peut tout de m&ecirc;me le transmettre avec 50 % de risque, comme tout variant autosomique dominant.</figcaption>
+</figure>
+<div class="term">
+<h3>Autosomique r&eacute;cessif (AR)</h3>
+<p>Les deux copies du g&egrave;ne doivent &ecirc;tre alt&eacute;r&eacute;es pour que la maladie apparaisse. Une personne avec une seule copie alt&eacute;r&eacute;e est &laquo; porteuse &raquo;, g&eacute;n&eacute;ralement en bonne sant&eacute;, mais capable de transmettre cette copie. La maladie appara&icirc;t lorsqu'un enfant h&eacute;rite d'une copie alt&eacute;r&eacute;e de chaque parent. La polypose associ&eacute;e &agrave; MUTYH suit ce mode.</p>
+</div>
+<figure class="fig">
+<svg aria-label="Two carrier parents. On average one in four children is affected, two are carriers, one is unaffected." role="img" viewBox="0 0 560 205" xmlns="http://www.w3.org/2000/svg">
+<g font-family="Inter,sans-serif">
+<!-- two carrier parents: father (square, left), mother (circle, right) -->
+<rect fill="#fff3da" height="44" rx="6" stroke="#d99a1c" stroke-width="2.5" width="44" x="158" y="16"></rect>
+<text fill="#8a5d00" font-size="13" font-weight="600" text-anchor="middle" x="180" y="43">A/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="180" y="80">p&egrave;re porteur</text>
+<circle cx="320" cy="38" fill="#fff3da" r="22" stroke="#d99a1c" stroke-width="2.5"></circle>
+<text fill="#8a5d00" font-size="13" font-weight="600" text-anchor="middle" x="320" y="43">A/n</text>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="320" y="80">m&egrave;re porteuse</text>
+</g>
+<path d="M202 38 H298" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M250 38 V106" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M100 106 H400" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M100 106 V118 M200 106 V118 M300 106 V118 M400 106 V118" stroke="#5d716c" stroke-width="1.4"></path>
+<g font-family="Inter,sans-serif">
+<!-- affected -->
+<circle cx="100" cy="143" fill="#fdeae5" r="19" stroke="#b5462f" stroke-width="2.5"></circle>
+<text fill="#b5462f" font-size="12" font-weight="600" text-anchor="middle" x="100" y="148">A/A</text>
+<text fill="#b5462f" font-size="10" text-anchor="middle" x="100" y="178">atteint</text>
+<!-- carriers -->
+<circle cx="200" cy="143" fill="#fff3da" r="19" stroke="#d99a1c" stroke-width="2.5"></circle>
+<text fill="#8a5d00" font-size="12" font-weight="600" text-anchor="middle" x="200" y="148">A/n</text>
+<text fill="#8a5d00" font-size="10" text-anchor="middle" x="200" y="178">porteur</text>
+<circle cx="300" cy="143" fill="#fff3da" r="19" stroke="#d99a1c" stroke-width="2.5"></circle>
+<text fill="#8a5d00" font-size="12" font-weight="600" text-anchor="middle" x="300" y="148">A/n</text>
+<text fill="#8a5d00" font-size="10" text-anchor="middle" x="300" y="178">porteur</text>
+<!-- unaffected -->
+<circle cx="400" cy="143" fill="#e8f2fb" r="19" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="12" font-weight="600" text-anchor="middle" x="400" y="148">n/n</text>
+<text fill="#0b3a63" font-size="10" text-anchor="middle" x="400" y="178">non atteint</text>
+</g>
+<!-- legend -->
+<g font-family="Inter,sans-serif" font-size="10.5">
+<text fill="#5d716c" text-anchor="middle" x="470" y="128">par enfant,</text>
+<text fill="#5d716c" text-anchor="middle" x="470" y="143">en moyenne :</text>
+<text fill="#b5462f" font-weight="600" text-anchor="middle" x="470" y="162">1 sur 4 atteint</text>
+</g>
+</svg>
+<figcaption>Autosomique r&eacute;cessif : les deux copies doivent &ecirc;tre alt&eacute;r&eacute;es. Lorsque les deux parents sont porteurs, en moyenne un enfant sur quatre est atteint, deux sont porteurs et un n'est pas atteint.</figcaption>
+</figure>
+<div class="term">
+<h3>Li&eacute; &agrave; l'X</h3>
+<p>Le g&egrave;ne alt&eacute;r&eacute; se trouve sur le chromosome X, l'un des deux chromosomes qui d&eacute;terminent le sexe. Les hommes ont un X et un Y; les femmes ont deux chromosomes X. De ce fait, une maladie li&eacute;e &agrave; l'X touche les hommes et les femmes diff&eacute;remment, et il existe deux modes selon qu'une seule copie alt&eacute;r&eacute;e suffit ou non.</p>
+<p style="margin-top:8px;font-size:.86rem;color:var(--muted)">Dans les figures ci-dessous, un <strong>carr&eacute;</strong> repr&eacute;sente un homme et un <strong>cercle</strong> une femme, la fa&ccedil;on habituelle de dessiner les arbres g&eacute;n&eacute;alogiques en g&eacute;n&eacute;tique.</p>
+</div>
+<h3>Li&eacute; &agrave; l'X r&eacute;cessif</h3>
+<p style="margin:0 0 4px">Un homme est atteint si son unique X porte le variant, car il n'a pas de second X pour compenser. Une femme doit g&eacute;n&eacute;ralement avoir ses deux copies X alt&eacute;r&eacute;es pour &ecirc;tre atteinte; avec une seule, elle est habituellement porteuse sans &ecirc;tre atteinte. La plupart des m&egrave;res porteuses sont en bonne sant&eacute; mais peuvent transmettre le variant.</p>
+<figure class="fig">
+<svg aria-label="X-linked recessive: a carrier mother and unaffected father. Sons have a 50 percent chance of being affected; daughters have a 50 percent chance of being carriers." role="img" viewBox="0 0 560 215" xmlns="http://www.w3.org/2000/svg">
+<g font-family="Inter,sans-serif">
+<!-- unaffected father (square, left) -->
+<rect fill="#e8f2fb" height="44" rx="6" stroke="#0083d0" stroke-width="2.5" width="44" x="168" y="18"></rect>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="190" y="84">p&egrave;re non atteint</text>
+<!-- carrier mother (circle, right) -->
+<circle cx="310" cy="40" fill="#fff3da" r="22" stroke="#d99a1c" stroke-width="2.5"></circle>
+<line stroke="#d99a1c" stroke-width="2.5" x1="310" x2="310" y1="18" y2="62"></line>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="310" y="84">m&egrave;re porteuse</text>
+</g>
+<path d="M212 40 H288" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M250 40 V108" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M110 108 H390" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M110 108 V120 M203 108 V120 M297 108 V120 M390 108 V120" stroke="#5d716c" stroke-width="1.4"></path>
+<g font-family="Inter,sans-serif">
+<!-- daughter unaffected -->
+<circle cx="110" cy="145" fill="#e8f2fb" r="18" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="110" y="180">fille</text>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="110" y="193">non atteint</text>
+<!-- daughter carrier -->
+<circle cx="203" cy="145" fill="#fff3da" r="18" stroke="#d99a1c" stroke-width="2.5"></circle>
+<line stroke="#d99a1c" stroke-width="2.5" x1="203" x2="203" y1="127" y2="163"></line>
+<text fill="#8a5d00" font-size="9.5" text-anchor="middle" x="203" y="180">fille</text>
+<text fill="#8a5d00" font-size="9.5" text-anchor="middle" x="203" y="193">porteuse</text>
+<!-- son unaffected -->
+<rect fill="#e8f2fb" height="36" rx="6" stroke="#0083d0" stroke-width="2.5" width="36" x="279" y="127"></rect>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="297" y="180">fils</text>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="297" y="193">non atteint</text>
+<!-- son affected -->
+<rect fill="#b5462f" height="36" rx="6" stroke="#b5462f" stroke-width="2.5" width="36" x="372" y="127"></rect>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="390" y="180">fils</text>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="390" y="193">atteint</text>
+</g>
+<!-- legend -->
+<g font-family="Inter,sans-serif" font-size="10.5">
+<rect fill="#fff" height="15" rx="3" stroke="#5d716c" stroke-width="1.5" width="15" x="450" y="28"></rect>
+<text fill="#0b3a63" x="472" y="40">homme</text>
+<circle cx="457" cy="58" fill="#fff" r="8" stroke="#5d716c" stroke-width="1.5"></circle>
+<text fill="#0b3a63" x="472" y="62">femme</text>
+<rect fill="#b5462f" height="15" rx="3" stroke="#b5462f" stroke-width="1.5" width="15" x="450" y="78"></rect>
+<text fill="#0b3a63" x="472" y="90">atteint</text>
+<rect fill="#fff3da" height="15" rx="3" stroke="#d99a1c" stroke-width="1.5" width="15" x="450" y="104"></rect>
+<line stroke="#d99a1c" stroke-width="1.5" x1="457.5" x2="457.5" y1="104" y2="119"></line>
+<text fill="#0b3a63" x="472" y="116">porteur</text>
+</g>
+</svg>
+<figcaption>Li&eacute; &agrave; l'X r&eacute;cessif, m&egrave;re porteuse &times; p&egrave;re non atteint : chaque fils a 50 % de risque d'&ecirc;tre <span class="fig-key" style="color:#b5462f">atteint</span>, et chaque fille a 50 % de risque d'&ecirc;tre <span class="fig-key" style="color:#8a5d00">porteuse</span>. L'h&eacute;mophilie et la dystrophie musculaire de Duchenne en sont des exemples.</figcaption>
+</figure>
+<h3>Li&eacute; &agrave; l'X dominant</h3>
+<p style="margin:0 0 4px">Une seule copie X alt&eacute;r&eacute;e suffit &agrave; causer la maladie. Une m&egrave;re atteinte porte le variant sur l'un de ses deux chromosomes X; chaque enfant, fille ou fils, a donc environ 50 % de risque d'en h&eacute;riter et d'&ecirc;tre atteint. Les hommes atteints pr&eacute;sentent souvent des signes plus marqu&eacute;s que les femmes atteintes, car ils n'ont pas de second X pour compenser le changement.</p>
+<figure class="fig">
+<svg aria-label="X-linked dominant with an affected mother: each child, son or daughter, has about a 50 percent chance of being affected." role="img" viewBox="0 0 560 215" xmlns="http://www.w3.org/2000/svg">
+<g font-family="Inter,sans-serif">
+<!-- unaffected father (square, left) -->
+<rect fill="#e8f2fb" height="44" rx="6" stroke="#0083d0" stroke-width="2.5" width="44" x="168" y="18"></rect>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="190" y="84">p&egrave;re non atteint</text>
+<!-- affected mother (circle, right) -->
+<circle cx="310" cy="40" fill="#fdeae5" r="22" stroke="#b5462f" stroke-width="2.5"></circle>
+<line stroke="#b5462f" stroke-width="2.5" x1="310" x2="310" y1="18" y2="62"></line>
+<text fill="#5d716c" font-size="11" text-anchor="middle" x="310" y="84">m&egrave;re atteinte</text>
+</g>
+<path d="M212 40 H288" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M250 40 V108" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M110 108 H390" stroke="#5d716c" stroke-width="1.4"></path>
+<path d="M110 108 V120 M203 108 V120 M297 108 V120 M390 108 V120" stroke="#5d716c" stroke-width="1.4"></path>
+<g font-family="Inter,sans-serif">
+<!-- daughter affected -->
+<circle cx="110" cy="145" fill="#b5462f" r="18" stroke="#b5462f" stroke-width="2.5"></circle>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="110" y="180">fille</text>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="110" y="193">atteinte</text>
+<!-- daughter unaffected -->
+<circle cx="203" cy="145" fill="#e8f2fb" r="18" stroke="#0083d0" stroke-width="2.5"></circle>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="203" y="180">fille</text>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="203" y="193">non atteinte</text>
+<!-- son affected -->
+<rect fill="#b5462f" height="36" rx="6" stroke="#b5462f" stroke-width="2.5" width="36" x="279" y="127"></rect>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="297" y="180">fils</text>
+<text fill="#b5462f" font-size="9.5" text-anchor="middle" x="297" y="193">atteint</text>
+<!-- son unaffected -->
+<rect fill="#e8f2fb" height="36" rx="6" stroke="#0083d0" stroke-width="2.5" width="36" x="372" y="127"></rect>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="390" y="180">fils</text>
+<text fill="#0b3a63" font-size="9.5" text-anchor="middle" x="390" y="193">non atteint</text>
+</g>
+<!-- legend -->
+<g font-family="Inter,sans-serif" font-size="10.5">
+<rect fill="#fdeae5" height="15" rx="2" stroke="#b5462f" stroke-width="1.5" width="15" x="450" y="36"></rect>
+<text fill="#0b3a63" x="472" y="48">atteint</text>
+<circle cx="457" cy="70" fill="#e8f2fb" r="8" stroke="#0083d0" stroke-width="1.5"></circle>
+<text fill="#0b3a63" x="472" y="74">non atteint</text>
+</g>
+</svg>
+<figcaption>Li&eacute; &agrave; l'X dominant, m&egrave;re atteinte &times; p&egrave;re non atteint : chaque enfant, fille ou fils, a environ 50 % de risque d'&ecirc;tre <span class="fig-key" style="color:#b5462f">atteint</span>. Dans certaines maladies li&eacute;es &agrave; l'X dominantes, les gar&ccedil;ons atteints ne survivent pas jusqu'&agrave; la naissance; ces familles comptent alors surtout des filles atteintes.</figcaption>
+</figure>
+<div class="term">
+<h3>Polyg&eacute;nique</h3>
+<p>Le risque ne vient pas d'un seul g&egrave;ne alt&eacute;r&eacute;, mais de l'effet combin&eacute; de nombreuses diff&eacute;rences g&eacute;n&eacute;tiques courantes, chacune ajoutant une petite part. On le r&eacute;sume par un score de risque polyg&eacute;nique (SRP). Contrairement aux modes ci-dessus, le risque polyg&eacute;nique ne se transmet pas de fa&ccedil;on simple &laquo; oui ou non &raquo;; il refl&egrave;te l'ensemble des variants dont une personne a h&eacute;rit&eacute;.</p>
+</div>
+<figure class="fig">
+<svg aria-label="Many small genetic effects add up into a bell-shaped curve of risk across a population, from lower to higher." role="img" viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg">
+<!-- many small dots stacking -->
+<g fill="#4ca6dd">
+<circle cx="40" cy="30" r="4"></circle><circle cx="62" cy="24" r="4"></circle><circle cx="84" cy="34" r="4"></circle>
+<circle cx="106" cy="22" r="4"></circle><circle cx="128" cy="32" r="4"></circle><circle cx="150" cy="26" r="4"></circle>
+<circle cx="50" cy="44" r="4"></circle><circle cx="95" cy="46" r="4"></circle><circle cx="140" cy="44" r="4"></circle>
+</g>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="95" y="14">de nombreux variants courants, chacun &agrave; effet minime</text>
+<!-- plus to curve -->
+<path d="M180 38 H214" marker-end="url(#fr-ah2)" stroke="#5d716c" stroke-width="1.5"></path>
+<!-- bell curve -->
+<g transform="translate(230,40)">
+<defs>
+<clippath id="fr-bellClip">
+<path d="M0 110 C 70 110, 100 14, 150 14 C 200 14, 230 110, 300 110 Z"></path>
+</clippath>
+</defs>
+<!-- base curve fill (teal) -->
+<path d="M0 110 C 70 110, 100 14, 150 14 C 200 14, 230 110, 300 110 Z" fill="#e8f2fb"></path>
+<!-- high-risk region: red fill clipped to the curve, covering the upper-end tail -->
+<rect clip-path="url(#fr-bellClip)" fill="#f3b8ab" height="110" width="68" x="232" y="0"></rect>
+<!-- curve outline on top -->
+<path d="M0 110 C 70 110, 100 14, 150 14 C 200 14, 230 110, 300 110 Z" fill="none" stroke="#0083d0" stroke-width="2"></path>
+<!-- axis -->
+<line stroke="#0b3a63" stroke-width="1.5" x1="0" x2="300" y1="110" y2="110"></line>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="10.5" x="20" y="128">risque plus faible</text>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle" x="150" y="128">moyenne</text>
+<text fill="#b5462f" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" text-anchor="end" x="300" y="128">risque plus &eacute;lev&eacute;</text>
+<!-- label for the red region -->
+<text fill="#8a2f1c" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="266" y="50">le plus</text>
+<text fill="#8a2f1c" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="266" y="61">&agrave; risque</text>
+</g>
+<defs>
+<marker id="fr-ah2" markerHeight="8" markerWidth="8" orient="auto" refX="6" refY="3">
+<path d="M0 0 L6 3 L0 6 Z" fill="#5d716c"></path>
+</marker>
+</defs>
+</svg>
+<figcaption>Risque polyg&eacute;nique : des centaines de petits effets se combinent. La plupart des gens se situent au centre de la courbe; les personnes &agrave; l'extr&eacute;mit&eacute; sup&eacute;rieure, en <span class="fig-key" style="color:#b5462f">rouge</span>, portent le risque g&eacute;n&eacute;tique le plus &eacute;lev&eacute;.</figcaption>
+</figure>
+<h3>H&eacute;r&eacute;dit&eacute; mitochondriale</h3>
+<p style="margin:0 0 4px">Un petit nombre de g&egrave;nes se trouvent &agrave; l'ext&eacute;rieur du noyau de la cellule, dans les mitochondries, les structures qui fournissent l'&eacute;nergie &agrave; nos cellules. Ces g&egrave;nes sont transmis presque enti&egrave;rement par l'ovule; une maladie caus&eacute;e par un g&egrave;ne mitochondrial provient donc de la m&egrave;re et peut &ecirc;tre transmise par une m&egrave;re &agrave; tous ses enfants, fils comme filles. Les p&egrave;res ne transmettent pas ces g&egrave;nes. La proportion d'ADN mitochondrial alt&eacute;r&eacute; peut varier d'une personne &agrave; l'autre, ce qui explique en partie pourquoi un m&ecirc;me variant peut causer une atteinte plus ou moins marqu&eacute;e au sein d'une famille.</p>
+<h3>Empreinte &eacute;pig&eacute;n&eacute;tique</h3>
+<p style="margin:0 0 4px">Pour la plupart des g&egrave;nes, la copie de chaque parent fonctionne de la m&ecirc;me fa&ccedil;on. Pour quelques g&egrave;nes, seule la copie d'un parent est normalement active, tandis que l'autre est mise en veille, un processus appel&eacute; empreinte. Pour ces g&egrave;nes, le parent dont provient la copie a son importance. Si la copie active est manquante ou alt&eacute;r&eacute;e, une maladie peut appara&icirc;tre m&ecirc;me si l'autre copie semble normale, car cette autre copie n'a jamais &eacute;t&eacute; destin&eacute;e &agrave; &ecirc;tre active. C'est pourquoi un petit nombre de maladies d&eacute;pendent non seulement du variant h&eacute;rit&eacute;, mais aussi de savoir s'il provient de la m&egrave;re ou du p&egrave;re.</p>
+</section><section id="fr4"><h2 class="sec"><span class="secnum">4</span> Quelques autres termes que vous pourriez voir</h2>
+<div class="term">
+<h3>Porteur</h3>
+<p>Une personne qui a une copie alt&eacute;r&eacute;e d'un g&egrave;ne r&eacute;cessif. G&eacute;n&eacute;ralement en bonne sant&eacute;, mais peut transmettre la copie &agrave; ses enfants.</p>
+</div>
+<div class="term">
+<h3>P&eacute;n&eacute;trance</h3>
+<p>La probabilit&eacute; qu'une personne porteuse d'un variant nocif d&eacute;veloppe r&eacute;ellement la maladie associ&eacute;e. Une p&eacute;n&eacute;trance &eacute;lev&eacute;e signifie que la plupart des porteurs sont atteints; une p&eacute;n&eacute;trance plus faible signifie que beaucoup ne le sont pas. C'est pourquoi un variant augmente le risque sans garantir une issue.</p>
+</div>
+<p style="margin-top:22px;color:var(--muted);font-size:.84rem">Cette introduction est une information g&eacute;n&eacute;rale et ne remplace pas une consultation. Votre propre rapport doit &ecirc;tre interpr&eacute;t&eacute; avec votre &eacute;quipe de g&eacute;n&eacute;tique.</p>
+</section>
+<div class="footer"><p>Cette page est un document d'information destiné aux patients, visant à soutenir, et non à remplacer, le conseil génétique individuel. Préparé pour la Génétique médicale · Genaissance.</p><p>© 2026 Dr. Andrew Shuen · Génétique médicale · Genaissance</p></div>
+</div>
+</div>
+<script>
+var TITLES = {en:"Genetics 101 — Patient guide",fr:"La génétique en bref — Guide pour les patients"};
+function revealHash(){
+  if((location.hash || "") !== "#lifelabs") return;
+  var id = document.documentElement.lang === "fr" ? "fr-lifelabs" : "lifelabs";
+  var el = document.getElementById(id);
+  if(el) el.scrollIntoView({block:"start"});
+}
+function setLang(l){
+  document.getElementById('lang-en').style.display = (l === 'en') ? 'block' : 'none';
+  document.getElementById('lang-fr').style.display = (l === 'fr') ? 'block' : 'none';
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.getElementById('btn-fr').classList.toggle('active', l === 'fr');
+  document.documentElement.lang = l;
+  document.title = TITLES[l];
+  if((location.hash || "") === "#lifelabs") revealHash();
+  else window.scrollTo(0, 0);
+}
+function togglePdfView(){
+  var on = document.body.classList.toggle('pdf-preview');
+  document.getElementById('btn-pdf').classList.toggle('active', on);
+  window.scrollTo(0, 0);
+}
+setLang('en');
+</script>
+</body>
+</html>

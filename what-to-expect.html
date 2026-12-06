@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What to expect from testing — Patient guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<style>
+
+  :root{
+    --ink:#15212b; --ink-soft:#3c4a55; --ink-faint:#6a7681;
+    --line:#dde6ec; --line-soft:#eef3f6; --paper:#ffffff; --cream:#f4f9fc;
+    --brand:#0083d0; --brand-dark:#005f9e; --brand-bg:#e3f2fb; --brand-line:#9cd0ef;
+    --accent:#0083d0; --accent-bg:#e3f2fb; --accent-line:#9cd0ef;
+    --amber:#9a5b00; --amber-bg:#fdf0db; --amber-line:#f0a93a;
+    --red:#b3271e; --red-bg:#fcebe9; --red-line:#f0a097;
+    --purple:#3c3489; --purple-bg:#eeedfe; --purple-line:#b3aef0;
+    --radius:14px; --radius-sm:9px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 22px 80px;}
+  .ui{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; line-height:1.2;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* Language toggle */
+  .langbar{
+    position:sticky; top:0; z-index:50; background:var(--paper);
+    border-bottom:1px solid var(--line); padding:10px 22px;
+    display:flex; gap:8px; justify-content:space-between; align-items:center;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  .langbar-left{display:flex; gap:8px; align-items:center;}
+  .langbar-right{display:flex; gap:8px; align-items:center;}
+  .langbar button{
+    border:1px solid var(--brand-line); background:var(--paper); color:var(--brand-dark);
+    padding:7px 18px; border-radius:999px; cursor:pointer; font-size:14px; font-weight:600;
+    letter-spacing:.02em;
+  }
+  .langbar-right button.active{background:var(--brand); color:#fff; border-color:var(--brand);}
+  .langbar .util-btn{border-color:var(--line); color:var(--ink-soft); padding:7px 14px;
+    display:inline-flex; align-items:center; gap:6px;}
+  .langbar .util-btn:hover{background:var(--cream); color:var(--brand-dark); border-color:var(--brand-line);}
+  .langbar .util-btn.active{background:var(--brand-bg); color:var(--brand-dark); border-color:var(--brand-line);}
+  @media(max-width:560px){
+    .langbar{flex-wrap:wrap; gap:8px;}
+    .langbar .util-btn{padding:7px 11px; font-size:13px;}
+  }
+
+  /* Masthead */
+  .masthead{padding:46px 0 26px; border-bottom:3px double var(--line);}
+  .eyebrow{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; text-transform:uppercase;
+    letter-spacing:.16em; font-size:12px; color:var(--brand-dark); font-weight:700;}
+  .masthead h1{font-size:38px; margin:12px 0 8px;}
+  .standfirst{font-size:20px; color:var(--ink-soft); margin:0 0 22px;}
+  .authpanel{
+    background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--brand);
+    border-radius:var(--radius-sm); padding:16px 18px; font-size:15.5px; color:var(--ink-soft);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  .authpanel strong{color:var(--ink);}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .chip{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12.5px;
+    background:var(--brand-bg); color:var(--brand-dark); border:1px solid var(--brand-line);
+    padding:5px 11px; border-radius:999px; font-weight:600;}
+  .legend{display:flex; flex-wrap:wrap; gap:16px; margin-top:18px; font-size:13.5px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--ink-soft);}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .swatch{width:14px; height:14px; border-radius:4px; display:inline-block;}
+
+  /* TOC */
+  .toc{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; margin:30px 0; }
+  .toc h2{font-size:15px; text-transform:uppercase; letter-spacing:.12em; margin:0 0 14px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--brand-dark);}
+  .toc ol{columns:2; column-gap:34px; margin:0; padding-left:20px; font-size:15.5px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .toc li{margin-bottom:8px; break-inside:avoid;}
+  @media(max-width:640px){.toc ol{columns:1;}}
+
+  /* Sections */
+  section{padding:30px 0; border-top:1px solid var(--line-soft);}
+  .secnum{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+    background:var(--brand); color:#fff; border-radius:9px; font-weight:700; font-size:17px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; margin-right:12px; vertical-align:middle;}
+  h2.sec{font-size:27px; margin:0 0 16px; display:flex; align-items:center;}
+  h3{font-size:20px; color:var(--brand-dark); margin:26px 0 8px;}
+
+  /* Patient panel */
+  .patient{background:var(--brand-bg); border:1px solid var(--brand-line);
+    border-radius:var(--radius); padding:18px 20px; margin:14px 0 20px;}
+  .patient .ptag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12px;
+    text-transform:uppercase; letter-spacing:.13em; color:var(--brand-dark); font-weight:700;
+    display:flex; align-items:center; gap:7px; margin-bottom:8px;}
+  .patient p{margin:8px 0; color:#1f3a4d;}
+
+  /* Gene/subtype pill header */
+  .genehead{display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:24px 0 6px;}
+  .genepill{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700;
+    background:var(--ink); color:#fff; padding:6px 14px; border-radius:8px; font-size:15px;}
+  .badge{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12.5px; font-weight:700;
+    padding:4px 11px; border-radius:999px;}
+  .badge.high{background:var(--red-bg); color:var(--red); border:1px solid var(--red-line);}
+  .badge.mod{background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-line);}
+  .badge.low{background:var(--brand-bg); color:var(--brand-dark); border:1px solid var(--brand-line);}
+
+  /* Checklist */
+  .check{list-style:none; padding:0; margin:14px 0;}
+  .check li{display:flex; gap:11px; padding:9px 0; border-bottom:1px solid var(--line-soft);
+    align-items:flex-start;}
+  .check li i{font-size:20px; flex-shrink:0; margin-top:1px;}
+  .ti-check{color:var(--brand);} .ti-minus{color:var(--ink-faint);} .ti-x{color:var(--red);}
+  .tag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:11px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.06em; padding:2px 8px; border-radius:5px; margin-left:6px;
+    white-space:nowrap;}
+  .tag.routine{background:var(--brand-bg); color:var(--brand-dark);}
+  .tag.optional{background:var(--amber-bg); color:var(--amber);}
+  .tag.notrec{background:var(--line-soft); color:var(--ink-faint);}
+
+  /* Tables */
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:15.5px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  th,td{text-align:left; padding:11px 13px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:var(--cream); color:var(--brand-dark); font-size:13px; text-transform:uppercase;
+    letter-spacing:.05em;}
+  .pill{display:inline-block; padding:3px 10px; border-radius:999px; font-size:12.5px; font-weight:700;}
+  .pill.high{background:var(--red-bg); color:var(--red);}
+  .pill.mod{background:var(--amber-bg); color:var(--amber);}
+  .pill.low{background:var(--brand-bg); color:var(--brand-dark);}
+
+  /* Callouts */
+  .rec{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--brand);
+    border-radius:var(--radius-sm); padding:14px 18px; margin:16px 0;}
+  .info{background:var(--brand-bg); border:1px solid var(--brand-line); border-radius:var(--radius-sm);
+    padding:14px 18px; margin:16px 0;}
+  .info .ptag, .emerging .ptag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12px;
+    text-transform:uppercase; letter-spacing:.13em; font-weight:700; display:flex; align-items:center;
+    gap:7px; margin-bottom:6px;}
+  .info .ptag{color:var(--brand-dark);}
+  .emerging{background:var(--purple-bg); border:1px solid var(--purple-line); border-radius:var(--radius-sm);
+    padding:14px 18px; margin:16px 0;}
+  .emerging .ptag{color:var(--purple);}
+
+  /* Summary cards */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:18px 0;}
+  .card{background:var(--paper); border:1px solid var(--line); border-top:3px solid var(--brand);
+    border-radius:var(--radius-sm); padding:15px 17px; font-size:15px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .card h4{margin:0 0 7px; font-size:15px; color:var(--brand-dark);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .card.amber{border-top-color:var(--amber-line);}
+  .card.amber h4{color:var(--amber);}
+
+  /* References */
+  ol.refs{font-size:14.5px; color:var(--ink-soft); line-height:1.5;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding-left:22px;}
+  ol.refs li{margin-bottom:10px;}
+
+  .footer{margin-top:40px; padding-top:18px; border-top:3px double var(--line);
+    font-size:13.5px; color:var(--ink-faint); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+
+  .lang-fr{display:none;}
+
+  /* ============== ON-SCREEN PDF PREVIEW (mirrors print layout) ============== */
+  body.pdf-preview{background:#5b6b78;}
+  body.pdf-preview .wrap{
+    max-width:816px;            /* 8.5in at 96dpi */
+    background:#fff; margin:24px auto 60px;
+    padding:54px 57px;          /* ~ Letter margins */
+    box-shadow:0 6px 28px rgba(0,0,0,.28); border-radius:2px;
+  }
+  body.pdf-preview{font-size:14px; line-height:1.45;}
+  body.pdf-preview .toc{display:none;}
+  body.pdf-preview .masthead{padding:0 0 16px; margin-bottom:6px;}
+  body.pdf-preview .masthead h1{font-size:30px; margin:8px 0 6px;}
+  body.pdf-preview .standfirst{font-size:16px; margin-bottom:16px;}
+  body.pdf-preview section{padding:14px 0;}
+  body.pdf-preview h2.sec{font-size:20px; margin:0 0 9px;}
+  body.pdf-preview .secnum{width:28px; height:28px; font-size:15px; margin-right:10px;}
+  body.pdf-preview h3{font-size:15.5px; margin:14px 0 5px;}
+  body.pdf-preview .patient{margin:9px 0 13px; padding:12px 15px;}
+  body.pdf-preview .patient p{margin:6px 0;}
+  body.pdf-preview .check li{padding:7px 0;}
+  body.pdf-preview table{font-size:12.5px;}
+  body.pdf-preview .rec,
+  body.pdf-preview .info,
+  body.pdf-preview .emerging{font-size:13px; padding:11px 14px;}
+  body.pdf-preview .cards{grid-template-columns:1fr 1fr; gap:11px;}
+  body.pdf-preview .card{font-size:13px;}
+  body.pdf-preview ol.refs{font-size:12.5px;}
+
+  /* ===================== PRINT / PDF ===================== */
+  @page{
+    size:Letter;
+    margin:16mm 15mm 15mm;
+  }
+  @media print{
+    :root{ --cream:#fff; }
+    html,body{background:#fff !important;}
+    body{
+      font-size:10.5pt; line-height:1.4; color:#15212b;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .wrap{max-width:100%; padding:0;}
+
+    /* Hide on-screen UI; print only the active language */
+    .langbar{display:none !important;}
+    .toc{display:none !important;}                 /* TOC not useful in a flat PDF */
+    .lang-fr[style*="block"]{}                      /* respect JS-set display */
+
+    a{color:#15212b !important; text-decoration:none;}
+
+    /* Masthead tightened, centred feel, no oversize gaps */
+    .masthead{padding:0 0 14px; margin-bottom:6px;}
+    .masthead h1{font-size:23pt; margin:8px 0 6px;}
+    .standfirst{font-size:12pt; margin-bottom:14px;}
+    .eyebrow{font-size:8.5pt;}
+    .authpanel{font-size:10pt; padding:10px 12px;}
+    .meta{margin-top:10px;}
+    .chip{font-size:8.5pt; padding:3px 8px;}
+    .legend{font-size:9pt; margin-top:12px; gap:12px;}
+
+    /* Section flow: avoid orphaned headers, keep blocks intact */
+    section{
+      padding:12px 0; border-top:1px solid var(--line-soft);
+      break-inside:auto;
+    }
+    h2.sec{
+      font-size:15pt; margin:0 0 8px;
+      break-after:avoid; page-break-after:avoid;
+    }
+    h3{
+      font-size:11.5pt; margin:12px 0 4px;
+      break-after:avoid; page-break-after:avoid;
+    }
+    .secnum{width:26px; height:26px; font-size:12pt; margin-right:9px;}
+
+    /* Keep cohesive units together */
+    .patient,.rec,.info,.emerging,.card,
+    .genehead,.check li,tr,thead,
+    .cards .card{
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .genehead{break-after:avoid; page-break-after:avoid;}
+    .patient{margin:8px 0 12px; padding:11px 14px;}
+    .patient p{margin:5px 0;}
+
+    /* Checklists tighter */
+    .check li{padding:6px 0;}
+    .check li i{font-size:13pt;}
+    .tag{font-size:7.5pt; padding:1px 6px;}
+
+    /* Tables print cleanly, headers repeat across page breaks */
+    table{font-size:9pt; margin:10px 0; break-inside:auto;}
+    thead{display:table-header-group;}
+    th,td{padding:6px 8px;}
+    .pill{font-size:8pt; padding:2px 7px;}
+
+    /* Callouts */
+    .rec,.info,.emerging{padding:9px 12px; margin:10px 0; font-size:9.5pt;}
+    .info .ptag,.emerging .ptag,.patient .ptag{font-size:8.5pt; margin-bottom:4px;}
+
+    /* Summary cards: 2-up grid that fits the page width */
+    .cards{
+      grid-template-columns:1fr 1fr; gap:9px; margin:10px 0;
+      break-inside:auto;
+    }
+    .card{padding:10px 12px; font-size:9.5pt;}
+    .card h4{font-size:10pt; margin-bottom:5px;}
+
+    /* References: avoid splitting a single citation across pages */
+    ol.refs{font-size:9pt;}
+    ol.refs li{margin-bottom:6px; break-inside:avoid; page-break-inside:avoid;}
+
+    /* Each major section can start fresh if it would otherwise be cramped;
+       use sparingly: force a fresh page before the summary and references */
+
+    .footer{
+      margin-top:18px; padding-top:12px; font-size:8.5pt;
+      break-inside:avoid;
+    }
+
+    /* Repeating running footer with page numbers */
+    @page{
+      @bottom-center{
+        content:"What to expect from testing";
+        font-family:Helvetica,Arial,sans-serif; font-size:7.5pt; color:#6a7681;
+      }
+      @bottom-right{
+        content:"Page " counter(page) " of " counter(pages);
+        font-family:Helvetica,Arial,sans-serif; font-size:7.5pt; color:#6a7681;
+      }
+    }
+  }
+
+  /* ---- figures (ported from primer, ATM palette) ---- */
+  .fig{margin:18px 0 6px; border:1px solid var(--line); border-radius:var(--radius);
+    background:#fbfdfe; padding:18px 16px 12px;}
+  .fig svg{width:100%; height:auto; display:block;}
+  .fig figcaption{margin-top:10px; font-size:13px; color:var(--ink-faint); line-height:1.45;
+    text-align:center; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .fig-key{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--brand-dark); font-weight:700;}
+  .fig text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  @media print{
+    .fig{break-inside:avoid; page-break-inside:avoid; padding:10px 12px; margin:10px 0 4px;}
+    .fig figcaption{font-size:8.5pt;}
+  }
+
+  /* author panel (shared with protocol pages) */
+  .authorpanel{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:15px 18px; display:flex; gap:14px; align-items:flex-start;
+  }
+  .authorpanel .who{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .authorpanel .name{font-weight:700; font-size:15px; color:var(--ink);}
+  .authorpanel .role{font-size:13.5px; color:var(--ink-faint); line-height:1.5;}
+  .authorpanel i{color:var(--brand); font-size:26px; margin-top:2px;}
+  .authorpanel{margin-top:18px;}
+  #lang-en [data-lang="fr"], #lang-fr [data-lang="en"]{display:none;}
+
+  .lead{font-size:19px; color:var(--ink-soft);}
+  .analogy{font-style:italic; color:var(--ink-soft); margin:12px 0; padding:2px 0 2px 14px; border-left:3px solid var(--brand-line);}
+  .term{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--brand);
+    border-radius:var(--radius-sm); padding:14px 16px; margin:16px 0;}
+  .term h3{margin:0 0 6px;}
+  .term p:last-child{margin-bottom:0;}
+  ol.ll-steps{margin:8px 0 0 22px; padding:0;}
+  ol.ll-steps > li{margin:0 0 10px;}
+  ol.ll-steps ul{margin:6px 0 0 18px;}
+  ol.ll-steps a{word-break:break-word;}
+  .primer-intro{padding-top:6px;}
+  a.primer-link{font-weight:700;}
+
+  section, #lifelabs, #fr-lifelabs{scroll-margin-top:150px;}
+</style>
+<link rel="stylesheet" href="site-banner.css">
+<script src="site-banner.js" defer></script>
+</head>
+<body>
+<div class="langbar ui">
+  <div class="langbar-left">
+    <button id="btn-pdf" class="util-btn" onclick="togglePdfView()" title="Preview the print/PDF layout on screen"><i class="ti ti-file-type-pdf"></i> PDF view</button>
+    <button id="btn-print" class="util-btn" onclick="window.print()" title="Print or save as PDF"><i class="ti ti-printer"></i> Print / Save PDF</button>
+    <a class="util-btn" href="index.html" title="Back to all protocols" style="text-decoration:none"><i class="ti ti-arrow-left"></i> All protocols</a>
+  </div>
+  <div class="langbar-right">
+    <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+    <button id="btn-fr" onclick="setLang('fr')">Français</button>
+  </div>
+</div>
+<div class="wrap">
+<div class="lang-en" id="lang-en">
+<header class="masthead">
+  <div class="eyebrow">Patient Education · Genetics Concepts</div>
+  <h1>What to expect from testing</h1>
+  <p class="standfirst">The steps from your first visit to your results.</p>
+  <div class="authorpanel"><i class="ti ti-stethoscope"></i><div class="who"><div class="name">Dr. Andrew Shuen, MD PhD FRCPC DABMGG</div><div class="role">Medical Genetics · Genaissance</div></div></div>
+  <div class="meta"><span class="chip">Patient primer</span><span class="chip">Learn the basics</span></div>
+</header>
+<nav class="toc ui"><h2>Contents</h2><ol>
+<li><a href="#en1">Cost and your choice</a></li><li><a href="#en2">Before the test</a></li><li><a href="#en3">Sample collection for genetic testing</a></li><li><a href="#en4">Results and follow-up</a></li><li><a href="#en5">What a result can mean for your family</a></li>
+</ol></nav>
+<div class="primer-intro"><p class="lead">Genetic testing is a process with several steps, not a single appointment. Knowing the path ahead can make it feel more manageable. Here is what it usually looks like in this clinic.</p>
+<figure class="fig">
+<svg aria-label="A six-step path: prepare, pre-test counselling, consent, sample collection, results, and follow-up." role="img" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="en-stepdown" markerHeight="9" markerWidth="9" orient="auto" refX="4" refY="7"><path d="M0 0 L8 0 L4 7 Z" fill="#7fb3ab"></path></marker>
+</defs>
+<!-- vertical step list -->
+<g font-family="Inter,sans-serif">
+<!-- step 1 -->
+<circle cx="40" cy="30" fill="#0083d0" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="35">1</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="26">Prepare</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="42">Family tree (pedigree) and questionnaires completed</text>
+<line marker-end="url(#en-stepdown)" stroke="#7fb3ab" stroke-width="1.6" x1="40" x2="40" y1="45" y2="63"></line>
+<!-- step 2 -->
+<circle cx="40" cy="80" fill="#0083d0" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="85">2</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="76">Pre-test counselling</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="92">We review your history and whether testing is right for you</text>
+<line marker-end="url(#en-stepdown)" stroke="#7fb3ab" stroke-width="1.6" x1="40" x2="40" y1="95" y2="113"></line>
+<!-- step 3 -->
+<circle cx="40" cy="130" fill="#0083d0" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="135">3</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="126">Consent</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="142">You sign the consent form electronically (e-JotForm)</text>
+<line marker-end="url(#en-stepdown)" stroke="#7fb3ab" stroke-width="1.6" x1="40" x2="40" y1="145" y2="163"></line>
+<!-- step 4 -->
+<circle cx="40" cy="180" fill="#0083d0" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="185">4</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="176">Give a sample</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="192">Ontario: blood draw at LifeLabs. Elsewhere: a Fulgent cheek-swab kit is mailed to you</text>
+<line marker-end="url(#en-stepdown)" stroke="#7fb3ab" stroke-width="1.6" x1="40" x2="40" y1="195" y2="213"></line>
+<!-- step 5 -->
+<circle cx="40" cy="230" fill="#0083d0" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="235">5</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="226">Results (about 1&ndash;2 months)</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="242">The laboratory analyses your sample; Dr. Shuen reviews the report</text>
+<line marker-end="url(#en-stepdown)" stroke="#7fb3ab" stroke-width="1.6" x1="40" x2="40" y1="245" y2="263"></line>
+<!-- step 6 -->
+<circle cx="40" cy="280" fill="#005a9e" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="285">6</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="276">Follow-up visit</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="292">We discuss the results with you</text>
+</g>
+</svg>
+<figcaption>The usual path: preparation, pre-test counselling, consent, sample, results in about one to two months, and a follow-up to discuss them.</figcaption>
+</figure></div>
+<section id="en1"><h2 class="sec"><span class="secnum">1</span> Cost and your choice</h2>
+<p>Testing is always your choice. You can take time to decide, ask questions at any point, and change your mind, even after signing the consent form. Choosing not to test will not affect the rest of your care.</p>
+</section><section id="en2"><h2 class="sec"><span class="secnum">2</span> Before the test</h2>
+<p>Pre-test counselling happens once your family tree and questionnaires are complete, so the visit can focus on your situation. We talk through what the test can and cannot tell you, the possible results, and what each would mean, so you can decide whether to proceed. If testing is appropriate, you sign the consent form electronically through e-JotForm.</p>
+</section><section id="en3"><h2 class="sec"><span class="secnum">3</span> Sample collection for genetic testing</h2>
+<p><strong>In Ontario:</strong> most patients have a blood draw at LifeLabs. The clinic will send you the requisition.</p>
+<p><strong>Outside Ontario:</strong> most patients are mailed a Fulgent Genetics buccal (cheek) swab kit.</p>
+<div class="term lifelabs" id="lifelabs">
+<h3>Instructions for blood tests at LifeLabs</h3>
+<ol class="ll-steps">
+<li>Book an appointment online at LifeLabs. <a href="https://locations.lifelabs.com/locationfinder" rel="noopener" target="_blank">https://locations.lifelabs.com/locationfinder</a><ul><li>For genetic testing, only book appointments from Monday - Thursday, LifeLabs does not do sendouts on Fridays. Fasting is not required for genetic tests.</li><li>For tests that include testosterone or a fasting glucose, book your appointment in the morning before 10 am and avoid eating your breakfast until after the blood work.</li><li>For tests that include thyroid profiles, testosterone, estrogen, cortisol, ptau, beta amyloid, avoid taking your B vitamins 2-3 days before the blood draw.</li><li>For tests that include an Omega 3 index, avoid taking your fish oils and omega 3 supplement the day of the test.</li></ul></li>
+<li>Download a copy of your blood test requisitions from PocketMD &gt; Medical History &gt; Documents.</li>
+<li>Please bring a paper copy of:<ul><li>The test requisition form (this is the form that the genetics lab requires to know which test to perform)</li><li>MOH general blood requisition form</li></ul></li>
+<li>Alternatively, you may email LifeLabs a PDF of your forms to <a href="mailto:mailmyreqON@LifeLabs.com">mailmyreqON@LifeLabs.com</a> as an attachment. <strong>IMPORTANT: Attach only one PDF file per email to LifeLabs. DO NOT attach more than one PDF in an email.</strong> Use your first name and last name as the subject line. LifeLabs will email you a confirmation code. Bring the code with you to LifeLabs and they will print out the requisition when you go for your blood work.</li>
+<li>Please remember to bring your health card.</li>
+</ol>
+</div>
+</section><section id="en4"><h2 class="sec"><span class="secnum">4</span> Results and follow-up</h2>
+<p>Results usually take about one to two months. Dr. Shuen reviews the report once it arrives. Once your results are ready, the clinic will email you a Calendly link to book a follow-up visit to go through them with you. You do not need to call for the results themselves; you will be contacted to arrange the follow-up. If you have any questions in the meantime, or if something changes, such as new symptoms or a new diagnosis in the family, please contact the clinic at info@genaissance.ca and we will be glad to help.</p>
+</section><section id="en5"><h2 class="sec"><span class="secnum">5</span> What a result can mean for your family</h2>
+<p>If a variant is found, your relatives may share the same chance of carrying it, and testing aimed at that specific variant can tell them whether they do. This is called cascade testing, and it is often simpler and faster than the first test in the family. We will talk through who might benefit and how to share the news at your follow-up.</p>
+<p style="margin-top:-4px"><a class="primer-link" href="cascade-testing.html">Read more: Cascade testing &rarr;</a></p>
+<p style="margin-top:22px;color:var(--muted);font-size:.84rem">Timelines and steps are typical and may vary with your situation and the laboratory used. Your genetics team will confirm the specifics for your test.</p>
+</section>
+<div class="footer"><p>This page is a patient information resource intended to support, not replace, individual genetic counselling. Prepared for Medical Genetics · Genaissance.</p><p>© 2026 Dr. Andrew Shuen · Medical Genetics · Genaissance</p></div>
+</div>
+<div class="lang-fr" id="lang-fr">
+<header class="masthead">
+  <div class="eyebrow">Information aux patients · Notions de génétique</div>
+  <h1>À quoi s&#x27;attendre du test</h1>
+  <p class="standfirst">Les étapes, de la première visite aux résultats.</p>
+  <div class="authorpanel"><i class="ti ti-stethoscope"></i><div class="who"><div class="name">Dr. Andrew Shuen, MD PhD FRCPC DABMGG</div><div class="role">Génétique médicale · Genaissance</div></div></div>
+  <div class="meta"><span class="chip">Introduction pour les patients</span><span class="chip">Notions de base</span></div>
+</header>
+<nav class="toc ui"><h2>Sommaire</h2><ol>
+<li><a href="#fr1">Coûts et votre choix</a></li><li><a href="#fr2">Avant le test</a></li><li><a href="#fr3">Prélèvement pour le test génétique</a></li><li><a href="#fr4">Résultats et suivi</a></li><li><a href="#fr5">Ce qu&#x27;un résultat peut signifier pour votre famille</a></li>
+</ol></nav>
+<div class="primer-intro"><p class="lead">Le test g&eacute;n&eacute;tique est un processus en plusieurs &eacute;tapes, et non un seul rendez-vous. Conna&icirc;tre le parcours &agrave; venir peut le rendre plus facile &agrave; g&eacute;rer. Voici comment cela se d&eacute;roule habituellement dans cette clinique.</p>
+<figure class="fig">
+<svg aria-label="Un parcours en six &eacute;tapes : pr&eacute;paration, counseling pr&eacute;test, consentement, pr&eacute;l&egrave;vement, r&eacute;sultats et suivi." role="img" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="fr-stepdown" markerHeight="9" markerWidth="9" orient="auto" refX="4" refY="7"><path d="M0 0 L8 0 L4 7 Z" fill="#7fb3ab"></path></marker>
+</defs>
+<!-- vertical step list -->
+<g font-family="Inter,sans-serif">
+<!-- step 1 -->
+<circle cx="40" cy="30" fill="#0083d0" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="35">1</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="26">Pr&eacute;paration</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="42">Arbre g&eacute;n&eacute;alogique (pedigree) et questionnaires remplis</text>
+<line marker-end="url(#fr-stepdown)" stroke="#7fb3ab" stroke-width="1.6" x1="40" x2="40" y1="45" y2="63"></line>
+<!-- step 2 -->
+<circle cx="40" cy="80" fill="#0083d0" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="85">2</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="76">Counseling pr&eacute;test</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="92">Nous passons en revue votre histoire et la pertinence du test</text>
+<line marker-end="url(#fr-stepdown)" stroke="#7fb3ab" stroke-width="1.6" x1="40" x2="40" y1="95" y2="113"></line>
+<!-- step 3 -->
+<circle cx="40" cy="130" fill="#0083d0" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="135">3</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="126">Consentement</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="142">Vous signez le formulaire de consentement en ligne (e-JotForm)</text>
+<line marker-end="url(#fr-stepdown)" stroke="#7fb3ab" stroke-width="1.6" x1="40" x2="40" y1="145" y2="163"></line>
+<!-- step 4 -->
+<circle cx="40" cy="180" fill="#0083d0" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="185">4</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="176">&Eacute;chantillon</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="192">Ontario : prise de sang chez LifeLabs. Ailleurs : une trousse d&rsquo;&eacute;couvillon Fulgent vous est post&eacute;e</text>
+<line marker-end="url(#fr-stepdown)" stroke="#7fb3ab" stroke-width="1.6" x1="40" x2="40" y1="195" y2="213"></line>
+<!-- step 5 -->
+<circle cx="40" cy="230" fill="#0083d0" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="235">5</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="226">R&eacute;sultats (environ 1 &agrave; 2 mois)</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="242">Le laboratoire analyse l'&eacute;chantillon; le Dr Shuen examine le rapport</text>
+<line marker-end="url(#fr-stepdown)" stroke="#7fb3ab" stroke-width="1.6" x1="40" x2="40" y1="245" y2="263"></line>
+<!-- step 6 -->
+<circle cx="40" cy="280" fill="#005a9e" r="15"></circle><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="40" y="285">6</text>
+<text fill="#0b3a63" font-size="12.5" font-weight="600" x="68" y="276">Visite de suivi</text>
+<text fill="#5d716c" font-size="10.5" x="68" y="292">Nous discutons des r&eacute;sultats avec vous</text>
+</g>
+</svg>
+<figcaption>Le parcours habituel : pr&eacute;paration, counseling pr&eacute;test, consentement, &eacute;chantillon, r&eacute;sultats en environ un &agrave; deux mois, et un suivi pour en discuter.</figcaption>
+</figure></div>
+<section id="fr1"><h2 class="sec"><span class="secnum">1</span> Coûts et votre choix</h2>
+<p>Le test demeure toujours votre choix. Vous pouvez prendre le temps de d&eacute;cider, poser des questions &agrave; tout moment et changer d'avis, m&ecirc;me apr&egrave;s avoir sign&eacute; le formulaire de consentement. Refuser le test n'aura aucune incidence sur le reste de vos soins.</p>
+</section><section id="fr2"><h2 class="sec"><span class="secnum">2</span> Avant le test</h2>
+<p>Le counseling pr&eacute;test a lieu une fois votre arbre g&eacute;n&eacute;alogique et vos questionnaires remplis, afin que la visite puisse se concentrer sur votre situation. Nous expliquons ce que le test peut et ne peut pas r&eacute;v&eacute;ler, les r&eacute;sultats possibles et leur signification, pour que vous puissiez d&eacute;cider de poursuivre ou non. Si le test est appropri&eacute;, vous signez le formulaire de consentement en ligne au moyen d'e-JotForm.</p>
+</section><section id="fr3"><h2 class="sec"><span class="secnum">3</span> Prélèvement pour le test génétique</h2>
+<p><strong>En Ontario :</strong> la plupart des patients font une prise de sang chez LifeLabs. La clinique vous enverra la requ&ecirc;te.</p>
+<p><strong>Hors de l&rsquo;Ontario :</strong> la plupart des patients re&ccedil;oivent par la poste une trousse d&rsquo;&eacute;couvillon buccal (joue) de Fulgent Genetics.</p>
+<div class="term lifelabs" id="fr-lifelabs">
+<h3>Instructions pour les analyses sanguines chez LifeLabs</h3>
+<ol class="ll-steps">
+<li>Prenez rendez-vous en ligne chez LifeLabs. <a href="https://locations.lifelabs.com/locationfinder" rel="noopener" target="_blank">https://locations.lifelabs.com/locationfinder</a><ul><li>Pour les tests g&eacute;n&eacute;tiques, prenez rendez-vous uniquement du lundi au jeudi; LifeLabs n&rsquo;effectue pas d&rsquo;envois le vendredi. Le je&ucirc;ne n&rsquo;est pas n&eacute;cessaire pour les tests g&eacute;n&eacute;tiques.</li><li>Pour les analyses qui comprennent la testost&eacute;rone ou une glyc&eacute;mie &agrave; jeun, prenez rendez-vous le matin avant 10 h et attendez apr&egrave;s la prise de sang pour d&eacute;jeuner.</li><li>Pour les analyses qui comprennent un bilan thyro&iuml;dien, la testost&eacute;rone, l&rsquo;&oelig;strog&egrave;ne, le cortisol, la ptau ou la b&ecirc;ta-amylo&iuml;de, &eacute;vitez de prendre vos vitamines B 2 &agrave; 3 jours avant la prise de sang.</li><li>Pour les analyses qui comprennent un indice d&rsquo;om&eacute;ga-3, &eacute;vitez de prendre vos huiles de poisson et vos suppl&eacute;ments d&rsquo;om&eacute;ga-3 le jour du test.</li></ul></li>
+<li>T&eacute;l&eacute;chargez une copie de vos requ&ecirc;tes d&rsquo;analyses sanguines dans PocketMD &gt; Medical History &gt; Documents.</li>
+<li>Veuillez apporter une copie papier :<ul><li>du formulaire de requ&ecirc;te du test (le formulaire dont le laboratoire de g&eacute;n&eacute;tique a besoin pour savoir quel test effectuer);</li><li>du formulaire g&eacute;n&eacute;ral de requ&ecirc;te d&rsquo;analyses sanguines du minist&egrave;re de la Sant&eacute; (MOH).</li></ul></li>
+<li>Vous pouvez aussi envoyer &agrave; LifeLabs un PDF de vos formulaires en pi&egrave;ce jointe &agrave; <a href="mailto:mailmyreqON@LifeLabs.com">mailmyreqON@LifeLabs.com</a>. <strong>IMPORTANT : joignez un seul fichier PDF par courriel &agrave; LifeLabs. NE joignez PAS plus d&rsquo;un PDF dans un m&ecirc;me courriel.</strong> Indiquez votre pr&eacute;nom et votre nom comme objet du courriel. LifeLabs vous enverra un code de confirmation par courriel. Apportez ce code chez LifeLabs; on imprimera la requ&ecirc;te lors de votre prise de sang.</li>
+<li>N&rsquo;oubliez pas d&rsquo;apporter votre carte sant&eacute;.</li>
+</ol>
+</div>
+</section><section id="fr4"><h2 class="sec"><span class="secnum">4</span> Résultats et suivi</h2>
+<p>Les r&eacute;sultats prennent habituellement environ un &agrave; deux mois. Le Dr Shuen examine le rapport d&egrave;s sa r&eacute;ception. Lorsque vos r&eacute;sultats sont pr&ecirc;ts, la clinique vous envoie par courriel un lien Calendly pour r&eacute;server une visite de suivi afin de les passer en revue avec vous. Vous n'avez pas besoin d'appeler pour obtenir les r&eacute;sultats eux-m&ecirc;mes; on communiquera avec vous pour fixer le suivi. Si vous avez des questions entre-temps, ou si quelque chose change, comme de nouveaux sympt&ocirc;mes ou un nouveau diagnostic dans la famille, veuillez communiquer avec la clinique &agrave; info@genaissance.ca et nous serons heureux de vous aider.</p>
+</section><section id="fr5"><h2 class="sec"><span class="secnum">5</span> Ce qu&#x27;un résultat peut signifier pour votre famille</h2>
+<p>Si un variant est trouv&eacute;, vos proches peuvent partager le m&ecirc;me risque d'en &ecirc;tre porteurs, et un test ciblant ce variant pr&eacute;cis peut leur indiquer si c'est le cas. C'est ce qu'on appelle le d&eacute;pistage en cascade, souvent plus simple et plus rapide que le premier test dans la famille. Nous discuterons de qui pourrait en b&eacute;n&eacute;ficier et de la fa&ccedil;on d'en parler lors de votre suivi.</p>
+<p style="margin-top:-4px"><a class="primer-link" href="cascade-testing.html">En savoir plus : D&eacute;pistage en cascade &rarr;</a></p>
+<p style="margin-top:22px;color:var(--muted);font-size:.84rem">Les d&eacute;lais et les &eacute;tapes sont typiques et peuvent varier selon votre situation et le laboratoire utilis&eacute;. Votre &eacute;quipe de g&eacute;n&eacute;tique confirmera les d&eacute;tails de votre test.</p>
+</section>
+<div class="footer"><p>Cette page est un document d'information destiné aux patients, visant à soutenir, et non à remplacer, le conseil génétique individuel. Préparé pour la Génétique médicale · Genaissance.</p><p>© 2026 Dr. Andrew Shuen · Génétique médicale · Genaissance</p></div>
+</div>
+</div>
+<script>
+var TITLES = {en:"What to expect from testing — Patient guide",fr:"À quoi s'attendre du test — Guide pour les patients"};
+function revealHash(){
+  if((location.hash || "") !== "#lifelabs") return;
+  var id = document.documentElement.lang === "fr" ? "fr-lifelabs" : "lifelabs";
+  var el = document.getElementById(id);
+  if(el) el.scrollIntoView({block:"start"});
+}
+function setLang(l){
+  document.getElementById('lang-en').style.display = (l === 'en') ? 'block' : 'none';
+  document.getElementById('lang-fr').style.display = (l === 'fr') ? 'block' : 'none';
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.getElementById('btn-fr').classList.toggle('active', l === 'fr');
+  document.documentElement.lang = l;
+  document.title = TITLES[l];
+  if((location.hash || "") === "#lifelabs") revealHash();
+  else window.scrollTo(0, 0);
+}
+function togglePdfView(){
+  var on = document.body.classList.toggle('pdf-preview');
+  document.getElementById('btn-pdf').classList.toggle('active', on);
+  window.scrollTo(0, 0);
+}
+setLang('en');
+</script>
+</body>
+</html>
