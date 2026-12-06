@@ -62,14 +62,14 @@
             "en": "Genetics 101",
             "fr": "La génétique en bref"
           },
-          "anchor": "genetics-101"
+          "file": "genetics-101.html"
         },
         {
           "label": {
             "en": "Cancer genetics 101",
             "fr": "Génétique du cancer en bref"
           },
-          "anchor": "cancer-genetics-101"
+          "file": "cancer-genetics-101.html"
         },
         {
           "label": {
@@ -104,21 +104,21 @@
             "en": "What to expect from testing",
             "fr": "À quoi s'attendre du test"
           },
-          "anchor": "what-to-expect"
+          "file": "what-to-expect.html"
         },
         {
           "label": {
             "en": "Cascade testing",
             "fr": "Dépistage en cascade"
           },
-          "anchor": "cascade-testing"
+          "file": "cascade-testing.html"
         },
         {
           "label": {
             "en": "Genetic privacy",
             "fr": "Vie privée génétique"
           },
-          "anchor": "genetic-privacy"
+          "file": "genetic-privacy.html"
         }
       ],
       "questionnaires": [
@@ -163,35 +163,35 @@
             "en": "Genetics 101",
             "fr": "La génétique en bref"
           },
-          "anchor": "genetics-101"
+          "file": "genetics-101.html"
         },
         {
           "label": {
             "en": "Triplet repeat expansions",
             "fr": "Expansions de triplets"
           },
-          "anchor": "triplet-repeats"
+          "file": "triplet-repeats.html"
         },
         {
           "label": {
             "en": "What to expect from testing",
             "fr": "À quoi s'attendre du test"
           },
-          "anchor": "what-to-expect"
+          "file": "what-to-expect.html"
         },
         {
           "label": {
             "en": "Cascade testing",
             "fr": "Dépistage en cascade"
           },
-          "anchor": "cascade-testing"
+          "file": "cascade-testing.html"
         },
         {
           "label": {
             "en": "Genetic privacy",
             "fr": "Vie privée génétique"
           },
-          "anchor": "genetic-privacy"
+          "file": "genetic-privacy.html"
         }
       ],
       "questionnaires": [
@@ -236,28 +236,28 @@
             "en": "Genetics 101",
             "fr": "La génétique en bref"
           },
-          "anchor": "genetics-101"
+          "file": "genetics-101.html"
         },
         {
           "label": {
             "en": "What to expect from testing",
             "fr": "À quoi s'attendre du test"
           },
-          "anchor": "what-to-expect"
+          "file": "what-to-expect.html"
         },
         {
           "label": {
             "en": "Cascade testing",
             "fr": "Dépistage en cascade"
           },
-          "anchor": "cascade-testing"
+          "file": "cascade-testing.html"
         },
         {
           "label": {
             "en": "Genetic privacy",
             "fr": "Vie privée génétique"
           },
-          "anchor": "genetic-privacy"
+          "file": "genetic-privacy.html"
         }
       ],
       "questionnaires": [
@@ -302,35 +302,35 @@
             "en": "Genetics 101",
             "fr": "La génétique en bref"
           },
-          "anchor": "genetics-101"
+          "file": "genetics-101.html"
         },
         {
           "label": {
             "en": "What to expect from testing",
             "fr": "À quoi s'attendre du test"
           },
-          "anchor": "what-to-expect"
+          "file": "what-to-expect.html"
         },
         {
           "label": {
             "en": "Cascade testing",
             "fr": "Dépistage en cascade"
           },
-          "anchor": "cascade-testing"
+          "file": "cascade-testing.html"
         },
         {
           "label": {
             "en": "Genetic privacy",
             "fr": "Vie privée génétique"
           },
-          "anchor": "genetic-privacy"
+          "file": "genetic-privacy.html"
         },
         {
           "label": {
             "en": "Possible results",
             "fr": "Résultats possibles"
           },
-          "anchor": "possible-results"
+          "file": "possible-results.html"
         }
       ],
       "questionnaires": [
@@ -389,28 +389,28 @@
             "en": "Genetics 101",
             "fr": "La génétique en bref"
           },
-          "anchor": "genetics-101"
+          "file": "genetics-101.html"
         },
         {
           "label": {
             "en": "What to expect from testing",
             "fr": "À quoi s'attendre du test"
           },
-          "anchor": "what-to-expect"
+          "file": "what-to-expect.html"
         },
         {
           "label": {
             "en": "Cascade testing",
             "fr": "Dépistage en cascade"
           },
-          "anchor": "cascade-testing"
+          "file": "cascade-testing.html"
         },
         {
           "label": {
             "en": "Genetic privacy",
             "fr": "Vie privée génétique"
           },
-          "anchor": "genetic-privacy"
+          "file": "genetic-privacy.html"
         }
       ],
       "questionnaires": [

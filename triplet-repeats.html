@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triplet repeat expansions — Patient guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<style>
+
+  :root{
+    --ink:#15212b; --ink-soft:#3c4a55; --ink-faint:#6a7681;
+    --line:#dde6ec; --line-soft:#eef3f6; --paper:#ffffff; --cream:#f4f9fc;
+    --brand:#0083d0; --brand-dark:#005f9e; --brand-bg:#e3f2fb; --brand-line:#9cd0ef;
+    --accent:#0083d0; --accent-bg:#e3f2fb; --accent-line:#9cd0ef;
+    --amber:#9a5b00; --amber-bg:#fdf0db; --amber-line:#f0a93a;
+    --red:#b3271e; --red-bg:#fcebe9; --red-line:#f0a097;
+    --purple:#3c3489; --purple-bg:#eeedfe; --purple-line:#b3aef0;
+    --radius:14px; --radius-sm:9px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 22px 80px;}
+  .ui{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; line-height:1.2;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* Language toggle */
+  .langbar{
+    position:sticky; top:0; z-index:50; background:var(--paper);
+    border-bottom:1px solid var(--line); padding:10px 22px;
+    display:flex; gap:8px; justify-content:space-between; align-items:center;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  .langbar-left{display:flex; gap:8px; align-items:center;}
+  .langbar-right{display:flex; gap:8px; align-items:center;}
+  .langbar button{
+    border:1px solid var(--brand-line); background:var(--paper); color:var(--brand-dark);
+    padding:7px 18px; border-radius:999px; cursor:pointer; font-size:14px; font-weight:600;
+    letter-spacing:.02em;
+  }
+  .langbar-right button.active{background:var(--brand); color:#fff; border-color:var(--brand);}
+  .langbar .util-btn{border-color:var(--line); color:var(--ink-soft); padding:7px 14px;
+    display:inline-flex; align-items:center; gap:6px;}
+  .langbar .util-btn:hover{background:var(--cream); color:var(--brand-dark); border-color:var(--brand-line);}
+  .langbar .util-btn.active{background:var(--brand-bg); color:var(--brand-dark); border-color:var(--brand-line);}
+  @media(max-width:560px){
+    .langbar{flex-wrap:wrap; gap:8px;}
+    .langbar .util-btn{padding:7px 11px; font-size:13px;}
+  }
+
+  /* Masthead */
+  .masthead{padding:46px 0 26px; border-bottom:3px double var(--line);}
+  .eyebrow{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; text-transform:uppercase;
+    letter-spacing:.16em; font-size:12px; color:var(--brand-dark); font-weight:700;}
+  .masthead h1{font-size:38px; margin:12px 0 8px;}
+  .standfirst{font-size:20px; color:var(--ink-soft); margin:0 0 22px;}
+  .authpanel{
+    background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--brand);
+    border-radius:var(--radius-sm); padding:16px 18px; font-size:15.5px; color:var(--ink-soft);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  .authpanel strong{color:var(--ink);}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .chip{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12.5px;
+    background:var(--brand-bg); color:var(--brand-dark); border:1px solid var(--brand-line);
+    padding:5px 11px; border-radius:999px; font-weight:600;}
+  .legend{display:flex; flex-wrap:wrap; gap:16px; margin-top:18px; font-size:13.5px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--ink-soft);}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .swatch{width:14px; height:14px; border-radius:4px; display:inline-block;}
+
+  /* TOC */
+  .toc{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; margin:30px 0; }
+  .toc h2{font-size:15px; text-transform:uppercase; letter-spacing:.12em; margin:0 0 14px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--brand-dark);}
+  .toc ol{columns:2; column-gap:34px; margin:0; padding-left:20px; font-size:15.5px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .toc li{margin-bottom:8px; break-inside:avoid;}
+  @media(max-width:640px){.toc ol{columns:1;}}
+
+  /* Sections */
+  section{padding:30px 0; border-top:1px solid var(--line-soft);}
+  .secnum{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+    background:var(--brand); color:#fff; border-radius:9px; font-weight:700; font-size:17px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; margin-right:12px; vertical-align:middle;}
+  h2.sec{font-size:27px; margin:0 0 16px; display:flex; align-items:center;}
+  h3{font-size:20px; color:var(--brand-dark); margin:26px 0 8px;}
+
+  /* Patient panel */
+  .patient{background:var(--brand-bg); border:1px solid var(--brand-line);
+    border-radius:var(--radius); padding:18px 20px; margin:14px 0 20px;}
+  .patient .ptag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12px;
+    text-transform:uppercase; letter-spacing:.13em; color:var(--brand-dark); font-weight:700;
+    display:flex; align-items:center; gap:7px; margin-bottom:8px;}
+  .patient p{margin:8px 0; color:#1f3a4d;}
+
+  /* Gene/subtype pill header */
+  .genehead{display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:24px 0 6px;}
+  .genepill{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700;
+    background:var(--ink); color:#fff; padding:6px 14px; border-radius:8px; font-size:15px;}
+  .badge{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12.5px; font-weight:700;
+    padding:4px 11px; border-radius:999px;}
+  .badge.high{background:var(--red-bg); color:var(--red); border:1px solid var(--red-line);}
+  .badge.mod{background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-line);}
+  .badge.low{background:var(--brand-bg); color:var(--brand-dark); border:1px solid var(--brand-line);}
+
+  /* Checklist */
+  .check{list-style:none; padding:0; margin:14px 0;}
+  .check li{display:flex; gap:11px; padding:9px 0; border-bottom:1px solid var(--line-soft);
+    align-items:flex-start;}
+  .check li i{font-size:20px; flex-shrink:0; margin-top:1px;}
+  .ti-check{color:var(--brand);} .ti-minus{color:var(--ink-faint);} .ti-x{color:var(--red);}
+  .tag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:11px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.06em; padding:2px 8px; border-radius:5px; margin-left:6px;
+    white-space:nowrap;}
+  .tag.routine{background:var(--brand-bg); color:var(--brand-dark);}
+  .tag.optional{background:var(--amber-bg); color:var(--amber);}
+  .tag.notrec{background:var(--line-soft); color:var(--ink-faint);}
+
+  /* Tables */
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:15.5px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  th,td{text-align:left; padding:11px 13px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:var(--cream); color:var(--brand-dark); font-size:13px; text-transform:uppercase;
+    letter-spacing:.05em;}
+  .pill{display:inline-block; padding:3px 10px; border-radius:999px; font-size:12.5px; font-weight:700;}
+  .pill.high{background:var(--red-bg); color:var(--red);}
+  .pill.mod{background:var(--amber-bg); color:var(--amber);}
+  .pill.low{background:var(--brand-bg); color:var(--brand-dark);}
+
+  /* Callouts */
+  .rec{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--brand);
+    border-radius:var(--radius-sm); padding:14px 18px; margin:16px 0;}
+  .info{background:var(--brand-bg); border:1px solid var(--brand-line); border-radius:var(--radius-sm);
+    padding:14px 18px; margin:16px 0;}
+  .info .ptag, .emerging .ptag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:12px;
+    text-transform:uppercase; letter-spacing:.13em; font-weight:700; display:flex; align-items:center;
+    gap:7px; margin-bottom:6px;}
+  .info .ptag{color:var(--brand-dark);}
+  .emerging{background:var(--purple-bg); border:1px solid var(--purple-line); border-radius:var(--radius-sm);
+    padding:14px 18px; margin:16px 0;}
+  .emerging .ptag{color:var(--purple);}
+
+  /* Summary cards */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:18px 0;}
+  .card{background:var(--paper); border:1px solid var(--line); border-top:3px solid var(--brand);
+    border-radius:var(--radius-sm); padding:15px 17px; font-size:15px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .card h4{margin:0 0 7px; font-size:15px; color:var(--brand-dark);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .card.amber{border-top-color:var(--amber-line);}
+  .card.amber h4{color:var(--amber);}
+
+  /* References */
+  ol.refs{font-size:14.5px; color:var(--ink-soft); line-height:1.5;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; padding-left:22px;}
+  ol.refs li{margin-bottom:10px;}
+
+  .footer{margin-top:40px; padding-top:18px; border-top:3px double var(--line);
+    font-size:13.5px; color:var(--ink-faint); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+
+  .lang-fr{display:none;}
+
+  /* ============== ON-SCREEN PDF PREVIEW (mirrors print layout) ============== */
+  body.pdf-preview{background:#5b6b78;}
+  body.pdf-preview .wrap{
+    max-width:816px;            /* 8.5in at 96dpi */
+    background:#fff; margin:24px auto 60px;
+    padding:54px 57px;          /* ~ Letter margins */
+    box-shadow:0 6px 28px rgba(0,0,0,.28); border-radius:2px;
+  }
+  body.pdf-preview{font-size:14px; line-height:1.45;}
+  body.pdf-preview .toc{display:none;}
+  body.pdf-preview .masthead{padding:0 0 16px; margin-bottom:6px;}
+  body.pdf-preview .masthead h1{font-size:30px; margin:8px 0 6px;}
+  body.pdf-preview .standfirst{font-size:16px; margin-bottom:16px;}
+  body.pdf-preview section{padding:14px 0;}
+  body.pdf-preview h2.sec{font-size:20px; margin:0 0 9px;}
+  body.pdf-preview .secnum{width:28px; height:28px; font-size:15px; margin-right:10px;}
+  body.pdf-preview h3{font-size:15.5px; margin:14px 0 5px;}
+  body.pdf-preview .patient{margin:9px 0 13px; padding:12px 15px;}
+  body.pdf-preview .patient p{margin:6px 0;}
+  body.pdf-preview .check li{padding:7px 0;}
+  body.pdf-preview table{font-size:12.5px;}
+  body.pdf-preview .rec,
+  body.pdf-preview .info,
+  body.pdf-preview .emerging{font-size:13px; padding:11px 14px;}
+  body.pdf-preview .cards{grid-template-columns:1fr 1fr; gap:11px;}
+  body.pdf-preview .card{font-size:13px;}
+  body.pdf-preview ol.refs{font-size:12.5px;}
+
+  /* ===================== PRINT / PDF ===================== */
+  @page{
+    size:Letter;
+    margin:16mm 15mm 15mm;
+  }
+  @media print{
+    :root{ --cream:#fff; }
+    html,body{background:#fff !important;}
+    body{
+      font-size:10.5pt; line-height:1.4; color:#15212b;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .wrap{max-width:100%; padding:0;}
+
+    /* Hide on-screen UI; print only the active language */
+    .langbar{display:none !important;}
+    .toc{display:none !important;}                 /* TOC not useful in a flat PDF */
+    .lang-fr[style*="block"]{}                      /* respect JS-set display */
+
+    a{color:#15212b !important; text-decoration:none;}
+
+    /* Masthead tightened, centred feel, no oversize gaps */
+    .masthead{padding:0 0 14px; margin-bottom:6px;}
+    .masthead h1{font-size:23pt; margin:8px 0 6px;}
+    .standfirst{font-size:12pt; margin-bottom:14px;}
+    .eyebrow{font-size:8.5pt;}
+    .authpanel{font-size:10pt; padding:10px 12px;}
+    .meta{margin-top:10px;}
+    .chip{font-size:8.5pt; padding:3px 8px;}
+    .legend{font-size:9pt; margin-top:12px; gap:12px;}
+
+    /* Section flow: avoid orphaned headers, keep blocks intact */
+    section{
+      padding:12px 0; border-top:1px solid var(--line-soft);
+      break-inside:auto;
+    }
+    h2.sec{
+      font-size:15pt; margin:0 0 8px;
+      break-after:avoid; page-break-after:avoid;
+    }
+    h3{
+      font-size:11.5pt; margin:12px 0 4px;
+      break-after:avoid; page-break-after:avoid;
+    }
+    .secnum{width:26px; height:26px; font-size:12pt; margin-right:9px;}
+
+    /* Keep cohesive units together */
+    .patient,.rec,.info,.emerging,.card,
+    .genehead,.check li,tr,thead,
+    .cards .card{
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    .genehead{break-after:avoid; page-break-after:avoid;}
+    .patient{margin:8px 0 12px; padding:11px 14px;}
+    .patient p{margin:5px 0;}
+
+    /* Checklists tighter */
+    .check li{padding:6px 0;}
+    .check li i{font-size:13pt;}
+    .tag{font-size:7.5pt; padding:1px 6px;}
+
+    /* Tables print cleanly, headers repeat across page breaks */
+    table{font-size:9pt; margin:10px 0; break-inside:auto;}
+    thead{display:table-header-group;}
+    th,td{padding:6px 8px;}
+    .pill{font-size:8pt; padding:2px 7px;}
+
+    /* Callouts */
+    .rec,.info,.emerging{padding:9px 12px; margin:10px 0; font-size:9.5pt;}
+    .info .ptag,.emerging .ptag,.patient .ptag{font-size:8.5pt; margin-bottom:4px;}
+
+    /* Summary cards: 2-up grid that fits the page width */
+    .cards{
+      grid-template-columns:1fr 1fr; gap:9px; margin:10px 0;
+      break-inside:auto;
+    }
+    .card{padding:10px 12px; font-size:9.5pt;}
+    .card h4{font-size:10pt; margin-bottom:5px;}
+
+    /* References: avoid splitting a single citation across pages */
+    ol.refs{font-size:9pt;}
+    ol.refs li{margin-bottom:6px; break-inside:avoid; page-break-inside:avoid;}
+
+    /* Each major section can start fresh if it would otherwise be cramped;
+       use sparingly: force a fresh page before the summary and references */
+
+    .footer{
+      margin-top:18px; padding-top:12px; font-size:8.5pt;
+      break-inside:avoid;
+    }
+
+    /* Repeating running footer with page numbers */
+    @page{
+      @bottom-center{
+        content:"Triplet repeat expansions";
+        font-family:Helvetica,Arial,sans-serif; font-size:7.5pt; color:#6a7681;
+      }
+      @bottom-right{
+        content:"Page " counter(page) " of " counter(pages);
+        font-family:Helvetica,Arial,sans-serif; font-size:7.5pt; color:#6a7681;
+      }
+    }
+  }
+
+  /* ---- figures (ported from primer, ATM palette) ---- */
+  .fig{margin:18px 0 6px; border:1px solid var(--line); border-radius:var(--radius);
+    background:#fbfdfe; padding:18px 16px 12px;}
+  .fig svg{width:100%; height:auto; display:block;}
+  .fig figcaption{margin-top:10px; font-size:13px; color:var(--ink-faint); line-height:1.45;
+    text-align:center; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .fig-key{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--brand-dark); font-weight:700;}
+  .fig text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  @media print{
+    .fig{break-inside:avoid; page-break-inside:avoid; padding:10px 12px; margin:10px 0 4px;}
+    .fig figcaption{font-size:8.5pt;}
+  }
+
+  /* author panel (shared with protocol pages) */
+  .authorpanel{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:15px 18px; display:flex; gap:14px; align-items:flex-start;
+  }
+  .authorpanel .who{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .authorpanel .name{font-weight:700; font-size:15px; color:var(--ink);}
+  .authorpanel .role{font-size:13.5px; color:var(--ink-faint); line-height:1.5;}
+  .authorpanel i{color:var(--brand); font-size:26px; margin-top:2px;}
+  .authorpanel{margin-top:18px;}
+  #lang-en [data-lang="fr"], #lang-fr [data-lang="en"]{display:none;}
+
+  .lead{font-size:19px; color:var(--ink-soft);}
+  .analogy{font-style:italic; color:var(--ink-soft); margin:12px 0; padding:2px 0 2px 14px; border-left:3px solid var(--brand-line);}
+  .term{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--brand);
+    border-radius:var(--radius-sm); padding:14px 16px; margin:16px 0;}
+  .term h3{margin:0 0 6px;}
+  .term p:last-child{margin-bottom:0;}
+  ol.ll-steps{margin:8px 0 0 22px; padding:0;}
+  ol.ll-steps > li{margin:0 0 10px;}
+  ol.ll-steps ul{margin:6px 0 0 18px;}
+  ol.ll-steps a{word-break:break-word;}
+  .primer-intro{padding-top:6px;}
+  a.primer-link{font-weight:700;}
+
+  section, #lifelabs, #fr-lifelabs{scroll-margin-top:150px;}
+</style>
+<link rel="stylesheet" href="site-banner.css">
+<script src="site-banner.js" defer></script>
+</head>
+<body>
+<div class="langbar ui">
+  <div class="langbar-left">
+    <button id="btn-pdf" class="util-btn" onclick="togglePdfView()" title="Preview the print/PDF layout on screen"><i class="ti ti-file-type-pdf"></i> PDF view</button>
+    <button id="btn-print" class="util-btn" onclick="window.print()" title="Print or save as PDF"><i class="ti ti-printer"></i> Print / Save PDF</button>
+    <a class="util-btn" href="index.html" title="Back to all protocols" style="text-decoration:none"><i class="ti ti-arrow-left"></i> All protocols</a>
+  </div>
+  <div class="langbar-right">
+    <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+    <button id="btn-fr" onclick="setLang('fr')">Français</button>
+  </div>
+</div>
+<div class="wrap">
+<div class="lang-en" id="lang-en">
+<header class="masthead">
+  <div class="eyebrow">Patient Education · Genetics Concepts</div>
+  <h1>Triplet repeat expansions</h1>
+  <p class="standfirst">When a short stretch of repeated DNA grows too long.</p>
+  <div class="authorpanel"><i class="ti ti-stethoscope"></i><div class="who"><div class="name">Dr. Andrew Shuen, MD PhD FRCPC DABMGG</div><div class="role">Medical Genetics · Genaissance</div></div></div>
+  <div class="meta"><span class="chip">Patient primer</span><span class="chip">Learn the basics</span></div>
+</header>
+<nav class="toc ui"><h2>Contents</h2><ol>
+<li><a href="#en1">A repeated unit, copied over and over</a></li><li><a href="#en2">A threshold for disease</a></li><li><a href="#en3">Anticipation: growing across generations</a></li><li><a href="#en4">Why this matters for testing</a></li>
+</ol></nav>
+<div class="primer-intro"><p class="lead">Some genetic conditions are not caused by a spelling change in a gene, but by a short sequence of DNA letters that is repeated too many times. Everyone has these repeats; the question is how many. Beyond a certain number, the gene stops working normally and a condition can appear.</p></div>
+<section id="en1"><h2 class="sec"><span class="secnum">1</span> A repeated unit, copied over and over</h2>
+<p>The repeated unit is usually three letters long, which is why these are called triplet repeats. A common example is CAG, repeated in a row: CAG-CAG-CAG and so on. A typical gene has a modest number of these. In a repeat expansion, the same unit is present many more times than usual.</p>
+<figure class="fig">
+<svg aria-label="A normal-length gene has a short run of CAG repeats; an expanded gene has the same CAG unit repeated many more times." role="img" viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg">
+<!-- normal allele -->
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="12" font-weight="600" x="20" y="34">Normal length</text>
+<g font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600">
+<rect fill="#e8f2fb" height="22" rx="3" stroke="#0083d0" width="34" x="20" y="44"></rect><text fill="#0b3a63" text-anchor="middle" x="37" y="59">CAG</text>
+<rect fill="#e8f2fb" height="22" rx="3" stroke="#0083d0" width="34" x="58" y="44"></rect><text fill="#0b3a63" text-anchor="middle" x="75" y="59">CAG</text>
+<rect fill="#e8f2fb" height="22" rx="3" stroke="#0083d0" width="34" x="96" y="44"></rect><text fill="#0b3a63" text-anchor="middle" x="113" y="59">CAG</text>
+<rect fill="#e8f2fb" height="22" rx="3" stroke="#0083d0" width="34" x="134" y="44"></rect><text fill="#0b3a63" text-anchor="middle" x="151" y="59">CAG</text>
+</g>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="11" x="178" y="59">a handful of copies</text>
+<!-- expanded allele -->
+<text fill="#8a2f1c" font-family="Inter,sans-serif" font-size="12" font-weight="600" x="20" y="104">Expanded</text>
+<g font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600">
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="20" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="31" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="44" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="55" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="68" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="79" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="92" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="103" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="116" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="127" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="140" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="151" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="164" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="175" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="188" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="199" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="212" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="223" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="236" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="247" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="260" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="271" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="284" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="295" y="128">CAG</text>
+</g>
+<text fill="#b5462f" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" x="318" y="127">&hellip;</text>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="11" x="340" y="127">many more copies</text>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="10.5" x="20" y="160">Same three-letter unit. Only the number of copies differs.</text>
+</svg>
+<figcaption>The repeated unit itself is normal. What matters is how many times it is copied: a short run works normally, while a long <span class="fig-key" style="color:#b5462f">expanded</span> run can cause disease.</figcaption>
+</figure>
+</section><section id="en2"><h2 class="sec"><span class="secnum">2</span> A threshold for disease</h2>
+<p>For each repeat condition, the number of copies falls into ranges. A normal range causes no problem. An intermediate range is longer than usual but not yet causing disease, though it can be unstable when passed on. A full expansion is above the disease threshold. The exact numbers differ from one condition to another.</p>
+<figure class="fig">
+<svg aria-label="A scale of repeat number from normal, through an intermediate range, to a full expansion above the disease threshold." role="img" viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg">
+<!-- gradient bar -->
+<rect fill="#2f9e8f" height="26" rx="4" width="230" x="40" y="40"></rect>
+<rect fill="#e7d27a" height="26" width="120" x="270" y="40"></rect>
+<rect fill="#b5462f" height="26" rx="4" width="130" x="390" y="40"></rect>
+<g stroke="#fbfdfc" stroke-width="2">
+<line x1="270" x2="270" y1="40" y2="66"></line>
+<line x1="390" x2="390" y1="40" y2="66"></line>
+</g>
+<!-- threshold marker -->
+<line stroke="#0b3a63" stroke-dasharray="4 3" stroke-width="1.5" x1="390" x2="390" y1="28" y2="74"></line>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="390" y="22">disease threshold</text>
+<!-- labels -->
+<g font-family="Inter,sans-serif" font-size="11" text-anchor="middle">
+<text fill="#0b3a63" font-weight="600" x="155" y="86">Normal</text>
+<text fill="#7a5c00" x="330" y="86">Intermediate</text>
+<text fill="#8a2f1c" font-weight="600" x="455" y="86">Full expansion</text>
+</g>
+<g fill="#5d716c" font-family="Inter,sans-serif" font-size="10">
+<text text-anchor="start" x="40" y="108">fewer repeats</text>
+<text text-anchor="end" x="520" y="108">more repeats</text>
+</g>
+</svg>
+<figcaption>The number of repeats sits on a scale. Below the <span class="fig-key">threshold</span> there is no disease; an intermediate range can be unstable; a full expansion is above the threshold. The exact cut-offs depend on the specific condition.</figcaption>
+</figure>
+</section><section id="en3"><h2 class="sec"><span class="secnum">3</span> Anticipation: growing across generations</h2>
+<p>When a repeat is in the intermediate or expanded range, it can grow longer as it is passed from parent to child. Because a longer repeat often means earlier or more pronounced disease, a condition can appear at a younger age in each successive generation. This pattern is called anticipation, and it is a hallmark of repeat-expansion disorders.</p>
+<figure class="fig">
+<svg aria-label="Across three generations the repeat grows longer and the age of onset becomes earlier." role="img" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg">
+<!-- generation rows: each shows a bar whose length = repeat count -->
+<g font-family="Inter,sans-serif">
+<!-- grandparent -->
+<text fill="#0b3a63" font-size="11" font-weight="600" x="20" y="38">Grandparent</text>
+<rect fill="#2f9e8f" height="18" rx="4" width="90" x="150" y="26"></rect>
+<text fill="#5d716c" font-size="10.5" x="250" y="39">shorter repeat &middot; later onset</text>
+<!-- parent -->
+<text fill="#0b3a63" font-size="11" font-weight="600" x="20" y="98">Parent</text>
+<rect fill="#d99a6c" height="18" rx="4" width="160" x="150" y="86"></rect>
+<text fill="#5d716c" font-size="10.5" x="320" y="99">longer repeat &middot; earlier onset</text>
+<!-- child -->
+<text fill="#0b3a63" font-size="11" font-weight="600" x="20" y="158">Child</text>
+<rect fill="#b5462f" height="18" rx="4" width="250" x="150" y="146"></rect>
+<text fill="#8a2f1c" font-size="10.5" x="410" y="159">longest &middot; earliest onset</text>
+</g>
+<!-- downward arrow showing generations -->
+<path d="M132 26 V164" marker-end="url(#en-gendown)" stroke="#5d716c" stroke-width="1.5"></path>
+<defs>
+<marker id="en-gendown" markerHeight="8" markerWidth="8" orient="auto" refX="3" refY="6">
+<path d="M0 0 L6 0 L3 6 Z" fill="#5d716c"></path>
+</marker>
+</defs>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="10.5" x="20" y="194">As the repeat lengthens down the generations, the condition tends to begin earlier.</text>
+</svg>
+<figcaption>Anticipation: a repeat that grows longer when passed on can lead to <span class="fig-key" style="color:#b5462f">earlier onset</span> in each generation. Not every family shows this, and the change depends on the condition and which parent transmits it.</figcaption>
+</figure>
+</section><section id="en4"><h2 class="sec"><span class="secnum">4</span> Why this matters for testing</h2>
+<p>Because the repeat number can change between generations, a parent in the intermediate range may have a child in the full range. Specialised testing counts the number of repeats rather than reading the spelling of a gene. If a repeat condition runs in your family, your genetics team can explain the specific ranges, what the result means, and the implications for relatives.</p>
+<p style="margin-top:22px;color:var(--muted);font-size:.84rem">This is general education and does not replace a consultation. Repeat ranges and their interpretation are condition-specific and best reviewed with your genetics team.</p>
+</section>
+<div class="footer"><p>This page is a patient information resource intended to support, not replace, individual genetic counselling. Prepared for Medical Genetics · Genaissance.</p><p>© 2026 Dr. Andrew Shuen · Medical Genetics · Genaissance</p></div>
+</div>
+<div class="lang-fr" id="lang-fr">
+<header class="masthead">
+  <div class="eyebrow">Information aux patients · Notions de génétique</div>
+  <h1>Expansions de répétitions de triplets</h1>
+  <p class="standfirst">Quand une courte séquence d&#x27;ADN répétée devient trop longue.</p>
+  <div class="authorpanel"><i class="ti ti-stethoscope"></i><div class="who"><div class="name">Dr. Andrew Shuen, MD PhD FRCPC DABMGG</div><div class="role">Génétique médicale · Genaissance</div></div></div>
+  <div class="meta"><span class="chip">Introduction pour les patients</span><span class="chip">Notions de base</span></div>
+</header>
+<nav class="toc ui"><h2>Sommaire</h2><ol>
+<li><a href="#fr1">Une unité répétée, copiée encore et encore</a></li><li><a href="#fr2">Un seuil pour la maladie</a></li><li><a href="#fr3">Anticipation : s&#x27;allonger au fil des générations</a></li><li><a href="#fr4">Pourquoi cela compte pour le test</a></li>
+</ol></nav>
+<div class="primer-intro"><p class="lead">Certaines maladies g&eacute;n&eacute;tiques ne sont pas caus&eacute;es par un changement d'orthographe dans un g&egrave;ne, mais par une courte s&eacute;quence de lettres d'ADN r&eacute;p&eacute;t&eacute;e un trop grand nombre de fois. Tout le monde poss&egrave;de ces r&eacute;p&eacute;titions; la question est de savoir combien. Au-del&agrave; d'un certain nombre, le g&egrave;ne cesse de fonctionner normalement et une maladie peut appara&icirc;tre.</p></div>
+<section id="fr1"><h2 class="sec"><span class="secnum">1</span> Une unité répétée, copiée encore et encore</h2>
+<p>L'unit&eacute; r&eacute;p&eacute;t&eacute;e fait habituellement trois lettres, d'o&ugrave; le nom de r&eacute;p&eacute;titions de triplets. Un exemple courant est CAG, r&eacute;p&eacute;t&eacute; &agrave; la suite : CAG-CAG-CAG et ainsi de suite. Un g&egrave;ne typique en contient un nombre mod&eacute;r&eacute;. Dans une expansion, la m&ecirc;me unit&eacute; est pr&eacute;sente bien plus de fois que d'habitude.</p>
+<figure class="fig">
+<svg aria-label="A normal-length gene has a short run of CAG repeats; an expanded gene has the same CAG unit repeated many more times." role="img" viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg">
+<!-- normal allele -->
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="12" font-weight="600" x="20" y="34">Longueur normale</text>
+<g font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600">
+<rect fill="#e8f2fb" height="22" rx="3" stroke="#0083d0" width="34" x="20" y="44"></rect><text fill="#0b3a63" text-anchor="middle" x="37" y="59">CAG</text>
+<rect fill="#e8f2fb" height="22" rx="3" stroke="#0083d0" width="34" x="58" y="44"></rect><text fill="#0b3a63" text-anchor="middle" x="75" y="59">CAG</text>
+<rect fill="#e8f2fb" height="22" rx="3" stroke="#0083d0" width="34" x="96" y="44"></rect><text fill="#0b3a63" text-anchor="middle" x="113" y="59">CAG</text>
+<rect fill="#e8f2fb" height="22" rx="3" stroke="#0083d0" width="34" x="134" y="44"></rect><text fill="#0b3a63" text-anchor="middle" x="151" y="59">CAG</text>
+</g>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="11" x="178" y="59">quelques copies</text>
+<!-- expanded allele -->
+<text fill="#8a2f1c" font-family="Inter,sans-serif" font-size="12" font-weight="600" x="20" y="104">Allong&eacute;e</text>
+<g font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600">
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="20" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="31" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="44" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="55" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="68" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="79" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="92" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="103" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="116" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="127" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="140" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="151" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="164" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="175" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="188" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="199" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="212" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="223" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="236" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="247" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="260" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="271" y="128">CAG</text>
+<rect fill="#fdeae5" height="20" rx="2" stroke="#b5462f" width="22" x="284" y="114"></rect><text fill="#8a2f1c" text-anchor="middle" x="295" y="128">CAG</text>
+</g>
+<text fill="#b5462f" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" x="318" y="127">&hellip;</text>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="11" x="340" y="127">beaucoup plus de copies</text>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="10.5" x="20" y="160">M&ecirc;me unit&eacute; de trois lettres. Seul le nombre de copies diff&egrave;re.</text>
+</svg>
+<figcaption>L'unit&eacute; r&eacute;p&eacute;t&eacute;e elle-m&ecirc;me est normale. Ce qui compte, c'est le nombre de copies : une courte s&eacute;rie fonctionne normalement, tandis qu'une longue s&eacute;rie <span class="fig-key" style="color:#b5462f">allong&eacute;e</span> peut causer une maladie.</figcaption>
+</figure>
+</section><section id="fr2"><h2 class="sec"><span class="secnum">2</span> Un seuil pour la maladie</h2>
+<p>Pour chaque maladie &agrave; r&eacute;p&eacute;titions, le nombre de copies se classe en intervalles. Un intervalle normal ne pose aucun probl&egrave;me. Un intervalle interm&eacute;diaire est plus long que d'habitude sans encore causer de maladie, mais il peut &ecirc;tre instable lors de la transmission. Une expansion compl&egrave;te d&eacute;passe le seuil de la maladie. Les nombres exacts varient d'une maladie &agrave; l'autre.</p>
+<figure class="fig">
+<svg aria-label="A scale of repeat number from normal, through an intermediate range, to a full expansion above the disease threshold." role="img" viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg">
+<!-- gradient bar -->
+<rect fill="#2f9e8f" height="26" rx="4" width="230" x="40" y="40"></rect>
+<rect fill="#e7d27a" height="26" width="120" x="270" y="40"></rect>
+<rect fill="#b5462f" height="26" rx="4" width="130" x="390" y="40"></rect>
+<g stroke="#fbfdfc" stroke-width="2">
+<line x1="270" x2="270" y1="40" y2="66"></line>
+<line x1="390" x2="390" y1="40" y2="66"></line>
+</g>
+<!-- threshold marker -->
+<line stroke="#0b3a63" stroke-dasharray="4 3" stroke-width="1.5" x1="390" x2="390" y1="28" y2="74"></line>
+<text fill="#0b3a63" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="390" y="22">seuil de la maladie</text>
+<!-- labels -->
+<g font-family="Inter,sans-serif" font-size="11" text-anchor="middle">
+<text fill="#0b3a63" font-weight="600" x="155" y="86">Normal</text>
+<text fill="#7a5c00" x="330" y="86">Interm&eacute;diaire</text>
+<text fill="#8a2f1c" font-weight="600" x="455" y="86">Expansion compl&egrave;te</text>
+</g>
+<g fill="#5d716c" font-family="Inter,sans-serif" font-size="10">
+<text text-anchor="start" x="40" y="108">moins de r&eacute;p&eacute;titions</text>
+<text text-anchor="end" x="520" y="108">plus de r&eacute;p&eacute;titions</text>
+</g>
+</svg>
+<figcaption>Le nombre de r&eacute;p&eacute;titions se situe sur une &eacute;chelle. Sous le <span class="fig-key">seuil</span>, il n'y a pas de maladie; un intervalle interm&eacute;diaire peut &ecirc;tre instable; une expansion compl&egrave;te d&eacute;passe le seuil. Les valeurs exactes d&eacute;pendent de la maladie en cause.</figcaption>
+</figure>
+</section><section id="fr3"><h2 class="sec"><span class="secnum">3</span> Anticipation : s&#x27;allonger au fil des générations</h2>
+<p>Lorsqu'une r&eacute;p&eacute;tition est dans l'intervalle interm&eacute;diaire ou allong&eacute;, elle peut s'allonger en passant d'un parent &agrave; un enfant. Comme une r&eacute;p&eacute;tition plus longue signifie souvent une maladie plus pr&eacute;coce ou plus marqu&eacute;e, la maladie peut appara&icirc;tre &agrave; un &acirc;ge plus jeune &agrave; chaque g&eacute;n&eacute;ration successive. Ce ph&eacute;nom&egrave;ne s'appelle l'anticipation, et c'est une caract&eacute;ristique des maladies &agrave; expansion de r&eacute;p&eacute;titions.</p>
+<figure class="fig">
+<svg aria-label="Across three generations the repeat grows longer and the age of onset becomes earlier." role="img" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg">
+<!-- generation rows: each shows a bar whose length = repeat count -->
+<g font-family="Inter,sans-serif">
+<!-- grandparent -->
+<text fill="#0b3a63" font-size="11" font-weight="600" x="20" y="38">Grand-parent</text>
+<rect fill="#2f9e8f" height="18" rx="4" width="90" x="150" y="26"></rect>
+<text fill="#5d716c" font-size="10.5" x="250" y="39">r&eacute;p&eacute;tition plus courte &middot; d&eacute;but plus tardif</text>
+<!-- parent -->
+<text fill="#0b3a63" font-size="11" font-weight="600" x="20" y="98">Parent</text>
+<rect fill="#d99a6c" height="18" rx="4" width="160" x="150" y="86"></rect>
+<text fill="#5d716c" font-size="10.5" x="320" y="99">r&eacute;p&eacute;tition plus longue &middot; d&eacute;but plus pr&eacute;coce</text>
+<!-- child -->
+<text fill="#0b3a63" font-size="11" font-weight="600" x="20" y="158">Enfant</text>
+<rect fill="#b5462f" height="18" rx="4" width="250" x="150" y="146"></rect>
+<text fill="#8a2f1c" font-size="10.5" x="410" y="159">la plus longue &middot; d&eacute;but le plus pr&eacute;coce</text>
+</g>
+<!-- downward arrow showing generations -->
+<path d="M132 26 V164" marker-end="url(#fr-gendown)" stroke="#5d716c" stroke-width="1.5"></path>
+<defs>
+<marker id="fr-gendown" markerHeight="8" markerWidth="8" orient="auto" refX="3" refY="6">
+<path d="M0 0 L6 0 L3 6 Z" fill="#5d716c"></path>
+</marker>
+</defs>
+<text fill="#5d716c" font-family="Inter,sans-serif" font-size="10.5" x="20" y="194">&Agrave; mesure que la r&eacute;p&eacute;tition s'allonge au fil des g&eacute;n&eacute;rations, la maladie tend &agrave; d&eacute;buter plus t&ocirc;t.</text>
+</svg>
+<figcaption>Anticipation : une r&eacute;p&eacute;tition qui s'allonge lors de la transmission peut entra&icirc;ner un <span class="fig-key" style="color:#b5462f">d&eacute;but plus pr&eacute;coce</span> &agrave; chaque g&eacute;n&eacute;ration. Ce n'est pas le cas dans toutes les familles, et le changement d&eacute;pend de la maladie et du parent transmetteur.</figcaption>
+</figure>
+</section><section id="fr4"><h2 class="sec"><span class="secnum">4</span> Pourquoi cela compte pour le test</h2>
+<p>Comme le nombre de r&eacute;p&eacute;titions peut changer d'une g&eacute;n&eacute;ration &agrave; l'autre, un parent dans l'intervalle interm&eacute;diaire peut avoir un enfant dans l'intervalle complet. Un test sp&eacute;cialis&eacute; compte le nombre de r&eacute;p&eacute;titions plut&ocirc;t que de lire l'orthographe d'un g&egrave;ne. Si une maladie &agrave; r&eacute;p&eacute;titions touche votre famille, votre &eacute;quipe de g&eacute;n&eacute;tique peut vous expliquer les intervalles pr&eacute;cis, la signification du r&eacute;sultat et les cons&eacute;quences pour les proches.</p>
+<p style="margin-top:22px;color:var(--muted);font-size:.84rem">Ceci est une information g&eacute;n&eacute;rale et ne remplace pas une consultation. Les intervalles de r&eacute;p&eacute;titions et leur interpr&eacute;tation sont propres &agrave; chaque maladie et doivent &ecirc;tre examin&eacute;s avec votre &eacute;quipe de g&eacute;n&eacute;tique.</p>
+</section>
+<div class="footer"><p>Cette page est un document d'information destiné aux patients, visant à soutenir, et non à remplacer, le conseil génétique individuel. Préparé pour la Génétique médicale · Genaissance.</p><p>© 2026 Dr. Andrew Shuen · Génétique médicale · Genaissance</p></div>
+</div>
+</div>
+<script>
+var TITLES = {en:"Triplet repeat expansions — Patient guide",fr:"Expansions de répétitions de triplets — Guide pour les patients"};
+function revealHash(){
+  if((location.hash || "") !== "#lifelabs") return;
+  var id = document.documentElement.lang === "fr" ? "fr-lifelabs" : "lifelabs";
+  var el = document.getElementById(id);
+  if(el) el.scrollIntoView({block:"start"});
+}
+function setLang(l){
+  document.getElementById('lang-en').style.display = (l === 'en') ? 'block' : 'none';
+  document.getElementById('lang-fr').style.display = (l === 'fr') ? 'block' : 'none';
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.getElementById('btn-fr').classList.toggle('active', l === 'fr');
+  document.documentElement.lang = l;
+  document.title = TITLES[l];
+  if((location.hash || "") === "#lifelabs") revealHash();
+  else window.scrollTo(0, 0);
+}
+function togglePdfView(){
+  var on = document.body.classList.toggle('pdf-preview');
+  document.getElementById('btn-pdf').classList.toggle('active', on);
+  window.scrollTo(0, 0);
+}
+setLang('en');
+</script>
+</body>
+</html>
